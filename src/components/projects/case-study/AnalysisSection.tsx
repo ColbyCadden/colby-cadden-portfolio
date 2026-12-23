@@ -6,13 +6,14 @@ interface AnalysisSectionProps {
   section: AnalysisSectionContent;
 }
 
-/** Text panel followed by a full-width chart, sized so axis labels stay readable */
+/** Text panel followed by a full-width chart. With no text, only the chart shows. */
 export function AnalysisSection({ section }: AnalysisSectionProps) {
   const { figure, ...content } = section;
+  const hasText = Boolean(content.body || content.bullets?.length);
 
   return (
-    <div>
-      <TechnicalSection section={content} />
+    <div className={hasText ? undefined : "pt-10 lg:pt-12"}>
+      {hasText && <TechnicalSection section={content} />}
       {figure && (
         <figure className="overflow-hidden rounded-md border border-border-subtle/70 bg-surface-base">
           <Image

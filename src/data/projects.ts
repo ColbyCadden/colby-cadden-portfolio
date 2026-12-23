@@ -192,7 +192,7 @@ export const projects: Project[] = [
   },
   {
     slug: "car-origin-classifier",
-    title: "Car Origin Classifier",
+    title: "Machine Learning kNN Classifier",
     tagline: "Machine learning on vehicle specifications",
     description:
       "ENDG 319 team research project: a k-nearest neighbours model that predicts whether a car is American, European, or Japanese from its specifications.",

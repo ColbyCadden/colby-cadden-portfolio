@@ -193,6 +193,8 @@ export interface CaseStudyContent {
   sections: TechnicalSectionContent[];
   /** Ordered text and chart sections, shown after the spec panel */
   analysisSections?: AnalysisSectionContent[];
+  /** Show the spec panel after this analysis section instead of at the top */
+  specAfterSection?: string;
   versions: VersionEntry[];
   v3Direction: {
     label: string;

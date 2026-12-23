@@ -5,7 +5,7 @@ const base = "/images/projects/car-origin-classifier";
 export const carOriginClassifierCaseStudy: CaseStudyContent = {
   meta: {
     slug: "car-origin-classifier",
-    title: "Car Origin Classifier",
+    title: "Machine Learning kNN Classifier",
     subtitle:
       "ENDG 319 team research project asking whether a car's specifications reveal where it comes from. We trained a k-nearest neighbours (kNN) model on 392 cars from 1970 to 1982 to predict USA, Europe, or Japan from four measurements. It classified 71.4% of unseen cars correctly.",
     subtitleBullets: ["Team project with Feras, Saad, and Yohan."],
@@ -49,21 +49,12 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
 
   sections: [],
 
+  specAfterSection: "results",
+
   analysisSections: [
     {
-      id: "question",
-      label: "Question",
-      body: "The Auto MPG dataset is normally used to predict fuel efficiency, a number. We turned it into a classification problem: given a car's fuel efficiency, horsepower, weight, and acceleration, can a model tell which region it comes from?",
-    },
-    {
-      id: "data",
-      label: "What the Data Showed",
-      bullets: [
-        "Heavier cars had more horsepower and lower fuel efficiency",
-        "Nearly every car above 3,500 lb was American, so heavy cars were easy to separate",
-        "European and Japanese cars overlapped: both were mostly small, light, and efficient",
-        "From this we expected a model to do well on American cars and struggle to tell the other two apart",
-      ],
+      id: "pairplot",
+      label: "Pairplot",
       figure: {
         src: `${base}/pairplot.png`,
         alt: "Pairplot of fuel efficiency, horsepower, weight, and acceleration time. American cars extend into the heavy, high-horsepower range while European and Japanese cars overlap in the light, efficient range.",
@@ -110,6 +101,21 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
         height: 993,
         narrow: true,
       },
+    },
+    {
+      id: "question",
+      label: "Question",
+      body: "The Auto MPG dataset is normally used to predict fuel efficiency, a number. We turned it into a classification problem: given a car's fuel efficiency, horsepower, weight, and acceleration, can a model tell which region it comes from?",
+    },
+    {
+      id: "data",
+      label: "What the Data Showed",
+      bullets: [
+        "Heavier cars had more horsepower and lower fuel efficiency",
+        "Nearly every car above 3,500 lb was American, so heavy cars were easy to separate",
+        "European and Japanese cars overlapped: both were mostly small, light, and efficient",
+        "From this we expected a model to do well on American cars and struggle to tell the other two apart",
+      ],
     },
     {
       id: "limitations",
