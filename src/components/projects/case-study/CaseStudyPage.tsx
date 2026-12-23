@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import type { CaseStudyContent } from "@/types/case-study";
 import { CaseStudyShell } from "@/components/projects/case-study/CaseStudyShell";
 import { EngineeringCaseStudyPage } from "@/components/projects/case-study/EngineeringCaseStudyPage";
@@ -32,7 +31,6 @@ export function CaseStudyPage({ content }: CaseStudyPageProps) {
     spec,
     sections,
     analysisSections,
-    specAfterSection,
     versions,
     v3Direction,
     visuals,
@@ -58,15 +56,10 @@ export function CaseStudyPage({ content }: CaseStudyPageProps) {
   return (
     <CaseStudyShell>
       <ProjectHero meta={meta} explodedCompare={explodedCompare} />
-      {spec.length > 0 && !specAfterSection && <SpecGrid items={spec} />}
+      {spec.length > 0 && <SpecGrid items={spec} />}
 
       {analysisSections?.map((section) => (
-        <Fragment key={section.id}>
-          <AnalysisSection section={section} />
-          {spec.length > 0 && section.id === specAfterSection && (
-            <SpecGrid items={spec} />
-          )}
-        </Fragment>
+        <AnalysisSection key={section.id} section={section} />
       ))}
 
       {engineeringProblem && <TechnicalSection section={engineeringProblem} />}

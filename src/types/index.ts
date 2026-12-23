@@ -15,6 +15,8 @@ export interface ProjectHomeFields {
   metadata: string;
   layout: ProjectPreviewLayout;
   secondaryImage?: string;
+  /** Corner for the small image, bottom left by default */
+  secondaryPosition?: "bottom-left" | "top-right";
   splitImage?: string;
   resultLine?: string;
 }
@@ -67,6 +69,7 @@ export interface ProjectHomePreview {
   thumbnail: string;
   layout: ProjectPreviewLayout;
   secondaryImage?: string;
+  secondaryPosition?: "bottom-left" | "top-right";
   splitImage?: string;
   resultLine?: string;
 }

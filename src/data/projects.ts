@@ -38,6 +38,7 @@ export const projects: Project[] = [
       resultLine: "Schulich Space Rover Team",
       layout: "mechanical",
       secondaryImage: "/images/projects/ssrt-claw/v4-housing-open.jpg",
+      secondaryPosition: "top-right",
     },
   },
   {
@@ -376,6 +377,7 @@ export function toHomePreview(project: Project): ProjectHomePreview {
     thumbnail: project.thumbnail,
     layout: project.home.layout,
     secondaryImage: project.home.secondaryImage,
+    secondaryPosition: project.home.secondaryPosition,
     splitImage: project.home.splitImage,
     resultLine: project.home.resultLine,
   };
@@ -384,7 +386,7 @@ export function toHomePreview(project: Project): ProjectHomePreview {
 /** Large previews on the home page, in order */
 const highlightedSlugs = ["ssrt-claw", "hackathons", "robotic-arm"];
 
-/** Small square cards on the home page, beside "View all projects" */
+/** Row of three small square cards on the home page */
 const moreSlugs = [
   "car-origin-classifier",
   "waterborne-rescue-vessel",

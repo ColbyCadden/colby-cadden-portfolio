@@ -33,22 +33,23 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        <FadeIn className="grid grid-cols-2 gap-x-4 gap-y-8 border-t border-border-subtle py-14 md:grid-cols-4 md:gap-x-5 lg:gap-x-6 lg:py-20">
-          {homeMoreProjects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              sizes="(max-width: 768px) 50vw, 25vw"
-            />
-          ))}
+        <FadeIn className="flex flex-col gap-8 border-t border-border-subtle py-14 lg:flex-row lg:items-center lg:gap-14 lg:py-20">
+          <div className="grid w-full grid-cols-3 gap-3 sm:gap-5 lg:max-w-3xl">
+            {homeMoreProjects.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                sizes="(max-width: 1024px) 33vw, 250px"
+                compact
+              />
+            ))}
+          </div>
           <Link
             href={projectsContent.href}
-            className="group flex aspect-square flex-col justify-between rounded-lg border border-border-strong bg-surface-elevated p-4 transition-colors hover:border-accent-blue/30 hover:bg-surface-card sm:p-5"
+            className="group inline-flex items-center justify-center gap-3 self-start rounded-[5px] border border-border-strong px-4 py-2.5 font-display text-xl tracking-[-0.01em] text-text-primary transition-colors hover:border-accent-blue/30 hover:bg-surface-elevated lg:self-center lg:text-2xl"
           >
-            <ArrowRight className="h-5 w-5 self-end text-text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-text-primary" />
-            <span className="font-display text-xl leading-tight tracking-[-0.01em] text-text-primary sm:text-2xl">
-              {projectsContent.viewAllLabel}
-            </span>
+            {projectsContent.viewAllLabel}
+            <ArrowRight className="h-5 w-5 text-text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-text-primary" />
           </Link>
         </FadeIn>
       </div>

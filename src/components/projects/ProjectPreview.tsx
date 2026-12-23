@@ -6,6 +6,7 @@ import type { ProjectHomePreview } from "@/types";
 import { FadeIn } from "@/components/ui/Reveal";
 import { FirstPlaceMedal } from "@/components/ui/FirstPlaceMedal";
 import { SecondPlaceMedal } from "@/components/ui/SecondPlaceMedal";
+import { cn } from "@/lib/utils";
 
 interface ProjectPreviewProps {
   project: ProjectHomePreview;
@@ -181,7 +182,14 @@ function ProjectVisual({
           />
         </div>
         {project.secondaryImage && (
-          <div className="absolute bottom-4 left-4 w-[38%] overflow-hidden rounded-md shadow-[0_12px_40px_rgba(0,0,0,0.45)] ring-2 ring-background sm:bottom-5 sm:left-5 lg:w-[34%]">
+          <div
+            className={cn(
+              "absolute w-[38%] overflow-hidden rounded-md shadow-[0_12px_40px_rgba(0,0,0,0.45)] ring-2 ring-background lg:w-[34%]",
+              project.secondaryPosition === "top-right"
+                ? "right-4 top-4 sm:right-5 sm:top-5"
+                : "bottom-4 left-4 sm:bottom-5 sm:left-5",
+            )}
+          >
             <div className="relative aspect-[4/3]">
               <Image
                 src={project.secondaryImage}

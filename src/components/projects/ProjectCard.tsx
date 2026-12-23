@@ -6,10 +6,12 @@ import { cn } from "@/lib/utils";
 interface ProjectCardProps {
   project: Project;
   sizes: string;
+  /** Smaller text for narrow cards, with the blurb hidden on phones */
+  compact?: boolean;
 }
 
 /** Square picture with the title and one line of text below */
-export function ProjectCard({ project, sizes }: ProjectCardProps) {
+export function ProjectCard({ project, sizes, compact }: ProjectCardProps) {
   const { card } = project;
 
   return (
@@ -26,10 +28,20 @@ export function ProjectCard({ project, sizes }: ProjectCardProps) {
           sizes={sizes}
         />
       </div>
-      <h3 className="mt-3 font-display text-lg font-normal leading-snug tracking-[-0.01em] text-text-primary sm:text-xl">
+      <h3
+        className={cn(
+          "mt-3 font-display font-normal leading-snug tracking-[-0.01em] text-text-primary",
+          compact ? "text-[15px] sm:text-lg" : "text-lg sm:text-xl",
+        )}
+      >
         {project.title}
       </h3>
-      <p className="mt-1 text-[13px] leading-relaxed text-text-muted">
+      <p
+        className={cn(
+          "mt-1 text-[13px] leading-relaxed text-text-muted",
+          compact && "hidden sm:block",
+        )}
+      >
         {card.blurb}
       </p>
     </Link>
