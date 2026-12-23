@@ -14,7 +14,7 @@ export const projects: Project[] = [
     year: "2026–2027",
     role: "Claw design, CAD, prototyping",
     overview:
-      "Claw for the Schulich Space Rover Team, with one fixed jaw and one moving jaw on a lead screw. V4 CAD is done, printing is next.",
+      "Claw for the Schulich Space Rover Team, with one fixed jaw and one moving jaw on a lead screw. V4 CAD is done and one finger is printed.",
     highlights: [
       "Four versions since October 2026",
       "3D printed rail and steel-ball carriage",

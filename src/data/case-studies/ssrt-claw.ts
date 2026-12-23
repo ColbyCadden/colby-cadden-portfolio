@@ -8,7 +8,7 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     title: "SSRT Rover Claw",
     subtitle:
       "The claw for the Schulich Space Rover Team's 2026-27 robotic arm, going to the Canadian International Rover Challenge (CIRC) in 2027. One jaw stays still, the other rides a lead screw. Four versions so far, all in SolidWorks.",
-    subtitleBullets: ["V4 CAD is done. Next up is printing it."],
+    subtitleBullets: ["V4 CAD is done and I've printed a finger. Next up is the rest of it."],
     status: "In progress / prototyping",
     toolsSummary:
       "Modelled in SolidWorks and prototyped on a 3D printer. The rail, carriage and housing are printed parts, the fingers are designed for TPU, and the screw, nuts, bearings, brackets and motor are bought.",
@@ -118,7 +118,7 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
         { label: "Motor", value: "NEMA 14 stepper, 1:1 mitre gears" },
         { label: "Screw", value: "3/8\"-12 Acme, two nuts, bearing at each end" },
         { label: "Opening", value: "About 90 mm" },
-        { label: "Status", value: "CAD done, not printed yet" },
+        { label: "Status", value: "CAD done, one finger printed" },
       ],
     },
   ],
@@ -144,7 +144,7 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
       largeImages: true,
       images: [
         { id: "print-carriage", src: `${base}/v3-print-carriage.jpg`, alt: "White 3D printed rail with the carriage and moving piece on it", caption: "Printed rail, carriage and moving piece. No finger or screw on it here.", objectFit: "cover" },
-        { id: "print-finger", src: `${base}/print-finger-tpu.jpg`, alt: "Black ribbed TPU finger bending in a hand", caption: "A finger printed in TPU. Push on the flat side and it curls.", objectFit: "cover" },
+        { id: "print-finger", src: `${base}/v4-print-finger.jpg`, alt: "Black ribbed V4 finger printed in TPU, bending in a hand", caption: "A V4 finger printed in TPU. Push on the flat side and it curls.", objectFit: "cover" },
       ],
     },
     {
@@ -177,7 +177,7 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
   v3Direction: {
     label: "What's next",
     focus: [
-      "Print V4 and see if the new joint holds",
+      "Print the rest of V4 and see if the new joint holds",
       "Run it with the real motor",
       "Bolt it to the rest of the arm",
       "Make swappable fingers for specific tasks, like a scoop for soil samples",
