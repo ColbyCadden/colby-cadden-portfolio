@@ -2,6 +2,40 @@ import type { Project, ProjectHomePreview } from "@/types";
 
 export const projects: Project[] = [
   {
+    slug: "ssrt-claw",
+    title: "SSRT Rover Claw",
+    tagline: "Robotic arm claw for a student-built rover",
+    description:
+      "Lead-screw claw for the Schulich Space Rover Team's 2026-27 robotic arm, designed in SolidWorks across four versions.",
+    tags: ["SolidWorks", "3D Printing", "Robotics"],
+    thumbnail: "/images/projects/ssrt-claw/v4-iso.jpg",
+    heroImage: "/images/projects/ssrt-claw/v4-hero.jpg",
+    featured: true,
+    year: "2026–2027",
+    role: "Claw design, CAD, prototyping",
+    overview:
+      "Claw for the Schulich Space Rover Team, with one fixed jaw and one moving jaw on a lead screw. V4 CAD is done, printing is next.",
+    highlights: [
+      "Four versions since October 2026",
+      "3D printed rail and steel-ball carriage",
+      "Swappable fingers on dovetail mounts",
+    ],
+    techStack: ["SolidWorks", "3D printing", "TPU", "NEMA 14 stepper", "Acme lead screw"],
+    images: [
+      "/images/projects/ssrt-claw/v4-hero.jpg",
+      "/images/projects/ssrt-claw/v4-housing-open.jpg",
+      "/images/projects/ssrt-claw/v2-exploded.jpg",
+    ],
+    home: {
+      shortText:
+        "The claw for our rover's robotic arm. One jaw stays still, the other rides a lead screw on a rail I designed and 3D printed.",
+      metadata: "SolidWorks · 3D Printing · Lead Screw · Stepper Motor",
+      resultLine: "Schulich Space Rover Team",
+      layout: "mechanical",
+      secondaryImage: "/images/projects/ssrt-claw/v4-housing-open.jpg",
+    },
+  },
+  {
     slug: "robotic-arm",
     title: "Sensor-Activated Robotic Arm",
     tagline: "Iterative mechatronics prototyping",

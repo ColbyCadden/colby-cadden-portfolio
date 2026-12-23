@@ -16,7 +16,14 @@ export function StorySectionGallery({ section }: StorySectionGalleryProps) {
         level="subsection"
         className="mb-6"
       />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+      <div
+        className={cn(
+          "grid gap-3 sm:gap-4",
+          section.largeImages
+            ? "grid-cols-1 sm:grid-cols-2"
+            : "grid-cols-2 md:grid-cols-3",
+        )}
+      >
         {section.images.map((image) => (
           <figure key={image.id} className="min-w-0">
             <div
@@ -34,9 +41,18 @@ export function StorySectionGallery({ section }: StorySectionGalleryProps) {
                     ? "object-contain p-3"
                     : "object-cover"
                 }
-                sizes="(max-width: 640px) 50vw, 33vw"
+                sizes={
+                  section.largeImages
+                    ? "(max-width: 640px) 100vw, 50vw"
+                    : "(max-width: 640px) 50vw, 33vw"
+                }
               />
             </div>
+            {section.showCaptions && image.caption && (
+              <figcaption className="mt-2 text-[13px] leading-relaxed text-text-muted">
+                {image.caption}
+              </figcaption>
+            )}
           </figure>
         ))}
       </div>

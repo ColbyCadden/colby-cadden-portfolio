@@ -106,6 +106,10 @@ export interface StorySection {
   id: string;
   title: string;
   intro?: string;
+  /** Show each image caption under the photo */
+  showCaptions?: boolean;
+  /** Two bigger columns, for sketches and handwriting */
+  largeImages?: boolean;
   images: CaptionedImage[];
 }
 
