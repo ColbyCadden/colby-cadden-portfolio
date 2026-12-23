@@ -191,6 +191,39 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "car-origin-classifier",
+    title: "Car Origin Classifier",
+    tagline: "Machine learning on vehicle specifications",
+    description:
+      "ENDG 319 team research project: a k-nearest neighbours model that predicts whether a car is American, European, or Japanese from its specifications.",
+    tags: ["Python", "Machine Learning", "Statistics"],
+    thumbnail: "/images/projects/car-origin-classifier/weight-vs-mpg.png",
+    heroImage: "/images/projects/car-origin-classifier/weight-vs-mpg.png",
+    featured: true,
+    year: "2026",
+    role: "Data analysis and model tuning",
+    overview:
+      "Four-person project covering data selection, exploratory analysis, model tuning, and evaluation on 392 cars.",
+    highlights: [
+      "71.4% accuracy on 98 unseen cars",
+      "60 models compared across k and scaling method",
+      "88% of American cars identified correctly",
+    ],
+    techStack: ["Python", "pandas", "scikit-learn", "Matplotlib", "seaborn", "Jupyter"],
+    images: [
+      "/images/projects/car-origin-classifier/pairplot.png",
+      "/images/projects/car-origin-classifier/k-sweep.png",
+      "/images/projects/car-origin-classifier/confusion-matrix.png",
+    ],
+    home: {
+      shortText:
+        "Machine learning model that predicts whether a car is American, European, or Japanese from four specifications, with 71.4% accuracy on unseen cars.",
+      metadata: "Python · scikit-learn · pandas · Data Visualization",
+      resultLine: "ENDG 319 Team Research Project",
+      layout: "data",
+    },
+  },
+  {
     slug: "portfolio-rebuild",
     title: "Portfolio Website",
     tagline: "A custom portfolio built to present engineering, software, and leadership work",

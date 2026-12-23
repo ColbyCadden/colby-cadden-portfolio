@@ -174,10 +174,25 @@ export interface ExplodedCompareContent {
   versionTitle?: string;
 }
 
+/** Text section with an optional full-width chart, for data and analysis projects */
+export interface AnalysisSectionContent extends TechnicalSectionContent {
+  figure?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+    /** Cap the width, for square charts that would otherwise fill the screen */
+    narrow?: boolean;
+  };
+}
+
 export interface CaseStudyContent {
   meta: CaseStudyMeta;
   spec: SpecItem[];
   sections: TechnicalSectionContent[];
+  /** Ordered text and chart sections, shown after the spec panel */
+  analysisSections?: AnalysisSectionContent[];
   versions: VersionEntry[];
   v3Direction: {
     label: string;

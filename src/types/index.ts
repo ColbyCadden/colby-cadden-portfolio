@@ -7,6 +7,7 @@ export type ProjectPreviewLayout =
   | "mechanical"
   | "vessel"
   | "hackathon"
+  | "data"
   | "portfolio";
 
 export interface ProjectHomeFields {

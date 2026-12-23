@@ -2,6 +2,7 @@ import type { CaseStudyContent } from "@/types/case-study";
 import { CaseStudyShell } from "@/components/projects/case-study/CaseStudyShell";
 import { EngineeringCaseStudyPage } from "@/components/projects/case-study/EngineeringCaseStudyPage";
 import { ProjectHero } from "@/components/projects/case-study/ProjectHero";
+import { AnalysisSection } from "@/components/projects/case-study/AnalysisSection";
 import { SpecGrid } from "@/components/projects/case-study/SpecGrid";
 import { TechnicalSection } from "@/components/projects/case-study/TechnicalSection";
 import {
@@ -29,6 +30,7 @@ export function CaseStudyPage({ content }: CaseStudyPageProps) {
     meta,
     spec,
     sections,
+    analysisSections,
     versions,
     v3Direction,
     visuals,
@@ -55,6 +57,10 @@ export function CaseStudyPage({ content }: CaseStudyPageProps) {
     <CaseStudyShell>
       <ProjectHero meta={meta} explodedCompare={explodedCompare} />
       {spec.length > 0 && <SpecGrid items={spec} />}
+
+      {analysisSections?.map((section) => (
+        <AnalysisSection key={section.id} section={section} />
+      ))}
 
       {engineeringProblem && <TechnicalSection section={engineeringProblem} />}
       {overviewSection && <TechnicalSection section={overviewSection} />}
