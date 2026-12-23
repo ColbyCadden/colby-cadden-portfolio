@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/site";
 import { cn, scrollToSection } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,6 +40,8 @@ export function Navbar() {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
+    // Other pages have no sections to scroll to, so let the link go to the home page
+    if (!isHome) return;
     e.preventDefault();
     scrollToSection(href.replace("#", ""));
   };
@@ -51,31 +56,34 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 lg:px-8">
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           onClick={(e) => handleNavClick(e, "#home")}
-          className="text-sm font-semibold tracking-tight text-text-primary"
+          className="whitespace-nowrap text-sm font-semibold tracking-tight text-text-primary"
         >
-          Colby Cadden - Portfolio
-        </a>
+          Colby Cadden
+          <span className="hidden sm:inline"> - Portfolio</span>
+        </Link>
 
-        <ul className="flex items-center gap-6 sm:gap-8">
+        <ul className="flex items-center gap-5 sm:gap-8">
           {siteConfig.navItems.map((item) => {
             const sectionId = item.href.replace("#", "");
-            const isActive = activeSection === sectionId;
+            const isActive = isHome
+              ? activeSection === sectionId
+              : sectionId === "projects";
 
             return (
               <li key={item.href}>
-                <a
-                  href={item.href}
+                <Link
+                  href={`/${item.href}`}
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={cn(
-                    "text-[13px] font-medium transition-colors duration-200",
+                    "whitespace-nowrap text-[13px] font-medium transition-colors duration-200",
                     isActive ? "text-text-primary" : "text-text-muted hover:text-text-primary",
                   )}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             );
           })}

@@ -12,7 +12,7 @@ interface CaseStudyShellProps {
 
 export function CaseStudyShell({
   children,
-  backHref = "/#projects",
+  backHref = "/projects",
   backLabel = "Back to Projects",
 }: CaseStudyShellProps) {
   return (

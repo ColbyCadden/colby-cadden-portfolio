@@ -15,6 +15,8 @@ export const heroContent = {
 
 export const projectsContent = {
   title: "Projects",
+  href: "/projects",
+  viewAllLabel: "View all projects",
 };
 
 export const aboutContent = {

@@ -164,7 +164,7 @@ export function HackathonsProjectPage({ project }: HackathonsProjectPageProps) {
       <header className="relative z-10 border-b border-accent-cyan/10 bg-surface-blueprint/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 lg:px-8">
           <Link
-            href="/#projects"
+            href="/projects"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-accent-cyan"
           >
             <ArrowLeft className="h-4 w-4" />

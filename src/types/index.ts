@@ -19,6 +19,16 @@ export interface ProjectHomeFields {
   resultLine?: string;
 }
 
+/** Square card on the home page and the all projects page */
+export interface ProjectCardContent {
+  image: string;
+  alt: string;
+  /** One short line under the title */
+  blurb: string;
+  /** Use "contain" for charts, so labels are not cropped */
+  objectFit?: "cover" | "contain";
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -36,6 +46,7 @@ export interface Project {
   /** Plain sentence describing the tools used */
   stackSummary?: string;
   images: string[];
+  card: ProjectCardContent;
   home: ProjectHomeFields;
   /** No hero or gallery images, for meta projects like this site */
   textOnly?: boolean;

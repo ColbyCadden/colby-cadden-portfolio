@@ -26,6 +26,11 @@ export const projects: Project[] = [
       "/images/projects/ssrt-claw/v4-housing-open.jpg",
       "/images/projects/ssrt-claw/v2-exploded.jpg",
     ],
+    card: {
+      image: "/images/projects/ssrt-claw/v4-hero.jpg",
+      alt: "CAD render of the rover claw with two red fingers on a lead screw",
+      blurb: "Lead-screw claw for our rover's robotic arm.",
+    },
     home: {
       shortText:
         "The claw for our rover's robotic arm. One jaw stays still, the other rides a lead screw on a rail I designed and 3D printed.",
@@ -66,6 +71,11 @@ export const projects: Project[] = [
       "/images/projects/robotic-arm/gripper-v1-exploded-nano.png",
       "/images/projects/robotic-arm/gripper-v1-iso-2.png",
     ],
+    card: {
+      image: "/images/projects/robotic-arm/gripper-v4-arm-iso.png",
+      alt: "CAD render of the V4 robotic arm and gripper",
+      blurb: "3D printed arm with a sensor-triggered gripper.",
+    },
     home: {
       shortText:
         "In-progress robotic arm prototype focused on end-effector accuracy, torque limits, and mechanical iteration.",
@@ -108,6 +118,11 @@ export const projects: Project[] = [
       "/images/projects/waterborne-rescue-vessel/top-view.png",
       "/images/projects/waterborne-rescue-vessel/gear-propulsion.png",
     ],
+    card: {
+      image: "/images/projects/waterborne-rescue-vessel/hero-pool-navigation.png",
+      alt: "Twin-hull rescue vessel driving in a test pool",
+      blurb: "Remote-controlled twin-hull boat, tested in a pool.",
+    },
     home: {
       shortText:
         "Remote-controlled rescue vessel prototype designed for obstacle navigation, payload transport, buoyancy, and maneuverability.",
@@ -144,6 +159,11 @@ export const projects: Project[] = [
       "/images/projects/bear-spray-quick-release/prototype-worn-hero.png",
       "/images/projects/bear-spray-quick-release/prototype-release-demo.png",
     ],
+    card: {
+      image: "/images/projects/bear-spray-quick-release/prototype-dovetail-magnet.png",
+      alt: "Bear spray canister beside its 3D printed dovetail mount",
+      blurb: "Quick-release mount for a backpack strap.",
+    },
     home: {
       shortText:
         "Dovetail quick-release mount for bear spray. Designed for fast deployment from a backpack shoulder strap.",
@@ -181,6 +201,11 @@ export const projects: Project[] = [
       "/images/projects/hackathons/certificate.png",
       "/images/projects/hackathons/geohacks-code.png",
     ],
+    card: {
+      image: "/images/projects/hackathons/team.png",
+      alt: "Hackathon team holding certificates in front of a G-Hacks screen",
+      blurb: "First place at GeoHacks, second at the IEEE Industry Hackathon.",
+    },
     home: {
       shortText:
         "IEEE Industry Hackathon 2026 · GeoHacks 2026 · Cursor 2026 Hackathon",
@@ -215,6 +240,12 @@ export const projects: Project[] = [
       "/images/projects/car-origin-classifier/k-sweep.png",
       "/images/projects/car-origin-classifier/confusion-matrix.png",
     ],
+    card: {
+      image: "/images/projects/car-origin-classifier/confusion-matrix.png",
+      alt: "Confusion matrix of predicted and actual car origins",
+      blurb: "Predicts a car's origin from four specs, with 71.4% test accuracy.",
+      objectFit: "contain",
+    },
     home: {
       shortText:
         "Machine learning model that predicts whether a car is American, European, or Japanese from four specifications, with 71.4% accuracy on unseen cars.",
@@ -289,6 +320,11 @@ export const projects: Project[] = [
     stackSummary:
       "The site is written in TypeScript with Next.js, styled with Tailwind CSS, animated with Framer Motion, and deployed on Vercel.",
     images: [],
+    card: {
+      image: "/images/projects/portfolio-rebuild/home-square.png",
+      alt: "Home page of this website",
+      blurb: "This site, built with Next.js and TypeScript.",
+    },
     home: {
       shortText:
         "A custom portfolio system built to present engineering, software, finance, and leadership work through interactive storytelling.",
@@ -345,5 +381,29 @@ export function toHomePreview(project: Project): ProjectHomePreview {
   };
 }
 
+/** Large previews on the home page, in order */
+const highlightedSlugs = ["ssrt-claw", "hackathons", "robotic-arm"];
+
+/** Small square cards on the home page, beside "View all projects" */
+const moreSlugs = [
+  "car-origin-classifier",
+  "waterborne-rescue-vessel",
+  "bear-spray-quick-release",
+];
+
+function pickProjects(slugs: string[]): Project[] {
+  return slugs.flatMap((slug) => getProjectBySlug(slug) ?? []);
+}
+
 export const homeProjectPreviews: ProjectHomePreview[] =
-  projects.map(toHomePreview);
+  pickProjects(highlightedSlugs).map(toHomePreview);
+
+export const homeMoreProjects: Project[] = pickProjects(moreSlugs);
+
+/** Every project for the all projects page, home page picks first */
+export const allProjects: Project[] = [
+  ...pickProjects([...highlightedSlugs, ...moreSlugs]),
+  ...projects.filter(
+    ({ slug }) => !highlightedSlugs.includes(slug) && !moreSlugs.includes(slug),
+  ),
+];

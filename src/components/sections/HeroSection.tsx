@@ -25,7 +25,8 @@ export function HeroSection() {
             delay,
           },
         }
-      : {};
+      : // Keep the end state: the server renders the hero hidden, so it must still be shown
+        { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } };
 
   const programsLine = heroContent.programs.join(" + ");
 
