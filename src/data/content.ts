@@ -1,16 +1,11 @@
-import { siteConfig } from "@/data/site";
-
 export const heroContent = {
   name: "Colby Cadden",
   programs: ["Mechanical Engineering", "Finance"],
   school: "University of Calgary",
   distinction: "Schulich Leader Scholar",
   intro:
-    "My name is Colby Cadden, I am a dual degree Mechanical Engineering and Finance student at the University of Calgary, and a Schulich Leader Scholar.\n\nI want the site to display my passion for mechanical systems, robotics, automation, finance, and leadership.",
+    "Hey, welcome to my portfolio, where I share what I've been building lately, from a rover claw to a few hackathon projects.",
   portrait: "/images/hero/portrait-hero-v2.jpg",
-  ctaProjects: { label: "Projects", href: "#projects" },
-  ctaAbout: { label: "About Me", href: "#about" },
-  ctaLinkedIn: { label: "LinkedIn", href: siteConfig.linkedinUrl },
 };
 
 export const projectsContent = {

@@ -1,8 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import type { Achievement } from "@/types";
+import {
+  Award,
+  ChartLine,
+  GraduationCap,
+  Languages,
+  Medal,
+  Star,
+  TrendingUp,
+  Trophy,
+  University,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import type { Achievement, AchievementIcon } from "@/types";
 import { cn } from "@/lib/utils";
+
+const icons: Record<AchievementIcon, LucideIcon> = {
+  graduation: GraduationCap,
+  medal: Medal,
+  university: University,
+  award: Award,
+  trophy: Trophy,
+  chart: ChartLine,
+  star: Star,
+  languages: Languages,
+  economics: TrendingUp,
+  leadership: Users,
+};
 
 interface AchievementProofProps {
   achievement: Achievement;
@@ -10,41 +36,52 @@ interface AchievementProofProps {
 
 export function AchievementProof({ achievement }: AchievementProofProps) {
   const isPremier = achievement.tier === "premier";
+  const Icon = icons[achievement.icon];
 
   return (
     <article
       className={cn(
-        "py-4",
+        "flex items-start gap-4 py-4",
         isPremier && "border-l-2 border-accent-blue/30 pl-4",
       )}
     >
-      <h4
+      <div
         className={cn(
-          "font-medium text-text-primary",
-          isPremier ? "text-[15px]" : "text-sm",
+          "flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border-strong bg-surface-elevated",
+          isPremier ? "text-accent-gold" : "text-accent-cyan",
         )}
       >
-        {achievement.title}
-      </h4>
-      {achievement.subtitle && (
-        <p className="mt-1 text-[13px] text-text-muted">{achievement.subtitle}</p>
-      )}
-      {achievement.description && (
-        <p className="mt-2 text-[13px] leading-relaxed text-text-subtle">
-          {achievement.description}
-        </p>
-      )}
-      {achievement.proofImage && (
-        <div className="mt-3 overflow-hidden rounded-md ring-1 ring-border-subtle">
-          <Image
-            src={achievement.proofImage}
-            alt={`${achievement.title} certificate`}
-            width={480}
-            height={320}
-            className="h-auto w-full max-w-[220px] object-cover"
-          />
-        </div>
-      )}
+        <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden />
+      </div>
+      <div className="min-w-0">
+        <h4
+          className={cn(
+            "font-medium text-text-primary",
+            isPremier ? "text-[15px]" : "text-sm",
+          )}
+        >
+          {achievement.title}
+        </h4>
+        {achievement.subtitle && (
+          <p className="mt-1 text-[13px] text-text-muted">{achievement.subtitle}</p>
+        )}
+        {achievement.description && (
+          <p className="mt-2 text-[13px] leading-relaxed text-text-subtle">
+            {achievement.description}
+          </p>
+        )}
+        {achievement.proofImage && (
+          <div className="mt-3 overflow-hidden rounded-md ring-1 ring-border-subtle">
+            <Image
+              src={achievement.proofImage}
+              alt={`${achievement.title} certificate`}
+              width={480}
+              height={320}
+              className="h-auto w-full max-w-[220px] object-cover"
+            />
+          </div>
+        )}
+      </div>
     </article>
   );
 }

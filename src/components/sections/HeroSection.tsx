@@ -5,8 +5,6 @@ import { heroContent } from "@/data/content";
 import { animationConfig } from "@/config/animation";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { HeroPortraitFrame } from "@/components/sections/HeroPortraitFrame";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { ArrowUpRight } from "lucide-react";
 
 export function HeroSection() {
   const reducedMotion = useReducedMotion();
@@ -31,7 +29,7 @@ export function HeroSection() {
   const programsLine = heroContent.programs.join(" + ");
 
   return (
-    <section id="home" className="border-b border-border-subtle pt-32 pb-16 lg:pt-36 lg:pb-20">
+    <section id="home" className="border-b border-border-subtle pt-28 pb-12 lg:pt-32 lg:pb-14">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="flex flex-row items-start justify-between gap-5 sm:items-center sm:gap-12">
           <motion.div {...fade(0)} className="min-w-0 flex-1">
@@ -65,35 +63,11 @@ export function HeroSection() {
 
         <motion.div
           {...fade(0.14)}
-          className="mt-12 border-t border-border-subtle pt-10 lg:mt-14 lg:pt-12"
+          className="mt-8 border-t border-border-subtle pt-7 lg:mt-10 lg:pt-8"
         >
-          <p className="whitespace-pre-line text-[15px] leading-[1.9] text-text-muted sm:text-[16px] sm:leading-[1.85]">
+          <p className="text-[16px] leading-relaxed text-text-muted sm:text-[17px]">
             {heroContent.intro}
           </p>
-          <div className="mt-10 flex flex-wrap gap-3 lg:mt-12">
-            <ButtonLink href={heroContent.ctaProjects.href} magnetic={false}>
-              {heroContent.ctaProjects.label}
-            </ButtonLink>
-            <ButtonLink
-              href={heroContent.ctaAbout.href}
-              variant="secondary"
-              magnetic={false}
-            >
-              {heroContent.ctaAbout.label}
-            </ButtonLink>
-            <ButtonLink
-              href={heroContent.ctaLinkedIn.href}
-              variant="secondary"
-              magnetic={false}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                {heroContent.ctaLinkedIn.label}
-                <ArrowUpRight className="h-4 w-4" aria-hidden />
-              </span>
-            </ButtonLink>
-          </div>
         </motion.div>
       </div>
     </section>

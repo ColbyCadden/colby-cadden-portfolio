@@ -36,7 +36,6 @@ export function ProjectPreview({ project, index }: ProjectPreviewProps) {
             <p className="mt-2 text-[14px] leading-relaxed text-text-muted sm:text-[15px]">
               {project.shortText}
             </p>
-            <p className="mt-2 text-[12px] text-text-subtle">{project.metadata}</p>
           </div>
           <span className="shrink-0 text-[13px] font-medium text-text-muted transition-colors group-hover:text-text-primary">
             View project →
@@ -114,9 +113,6 @@ function ProjectCopy({
           {project.shortText}
         </p>
       )}
-      <p className="mt-4 text-[13px] leading-relaxed text-text-subtle">
-        {project.metadata}
-      </p>
       <p className="mt-6 text-[13px] font-medium text-text-muted transition-colors group-hover:text-text-primary">
         View project →
       </p>

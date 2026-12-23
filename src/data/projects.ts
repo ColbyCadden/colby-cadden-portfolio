@@ -34,7 +34,6 @@ export const projects: Project[] = [
     home: {
       shortText:
         "The claw for our rover's robotic arm. One jaw stays still, the other rides a lead screw on a rail I designed and 3D printed.",
-      metadata: "SolidWorks · 3D Printing · Lead Screw · Stepper Motor",
       resultLine: "Schulich Space Rover Team",
       layout: "mechanical",
       secondaryImage: "/images/projects/ssrt-claw/v4-housing-open.jpg",
@@ -80,8 +79,6 @@ export const projects: Project[] = [
     home: {
       shortText:
         "In-progress robotic arm prototype focused on end-effector accuracy, torque limits, and mechanical iteration.",
-      metadata:
-        "Fusion 360 · PLA Prototypes · Servo Actuation · ToF Sensors",
       resultLine: "Personal Mechatronics Project",
       layout: "mechanical",
       secondaryImage: "/images/projects/robotic-arm/gripper-v1-assembled-front.png",
@@ -127,8 +124,6 @@ export const projects: Project[] = [
     home: {
       shortText:
         "Remote-controlled rescue vessel prototype designed for obstacle navigation, payload transport, buoyancy, and maneuverability.",
-      metadata:
-        "Fusion 360 · Raspberry Pi · Propeller Dynamics · Bluetooth Integration",
       resultLine: "ENGG 200 Design Project",
       layout: "vessel",
       secondaryImage:
@@ -168,8 +163,6 @@ export const projects: Project[] = [
     home: {
       shortText:
         "Dovetail quick-release mount for bear spray. Designed for fast deployment from a backpack shoulder strap.",
-      metadata:
-        "SolidWorks · PLA Iterations · Velcro Mount",
       resultLine: "ENME 101 Team Mini-Project",
       layout: "mechanical",
       secondaryImage: "/images/projects/bear-spray-quick-release/cad-assembly-iso.png",
@@ -210,8 +203,6 @@ export const projects: Project[] = [
     home: {
       shortText:
         "IEEE Industry Hackathon 2026 · GeoHacks 2026 · Cursor 2026 Hackathon",
-      metadata:
-        "API Integration · LLM Agents · Python · Data Organization · Full-Stack Development",
       layout: "hackathon",
       splitImage: "/images/projects/hackathons/team-tc-banner-fitted.jpg",
     },
@@ -242,15 +233,14 @@ export const projects: Project[] = [
       "/images/projects/car-origin-classifier/confusion-matrix.png",
     ],
     card: {
-      image: "/images/projects/car-origin-classifier/confusion-matrix.png",
-      alt: "Confusion matrix of predicted and actual car origins",
+      image: "/images/projects/car-origin-classifier/pairplot.png",
+      alt: "Pairplot of car fuel efficiency, horsepower, weight, and acceleration, coloured by origin",
       blurb: "Predicts a car's origin from four specs, with 71.4% test accuracy.",
       objectFit: "contain",
     },
     home: {
       shortText:
         "Machine learning model that predicts whether a car is American, European, or Japanese from four specifications, with 71.4% accuracy on unseen cars.",
-      metadata: "Python · scikit-learn · pandas · Data Visualization",
       resultLine: "ENDG 319 Team Research Project",
       layout: "data",
     },
@@ -329,8 +319,6 @@ export const projects: Project[] = [
     home: {
       shortText:
         "A custom portfolio system built to present engineering, software, finance, and leadership work through interactive storytelling.",
-      metadata:
-        "Next.js · TypeScript · Tailwind · Framer Motion · Vercel",
       resultLine: "Personal Software Project",
       layout: "portfolio",
     },
@@ -372,7 +360,6 @@ export function toHomePreview(project: Project): ProjectHomePreview {
     slug: project.slug,
     title: project.title,
     shortText: project.home.shortText,
-    metadata: project.home.metadata,
     href: `/projects/${project.slug}`,
     thumbnail: project.thumbnail,
     layout: project.home.layout,

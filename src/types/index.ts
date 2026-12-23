@@ -12,7 +12,6 @@ export type ProjectPreviewLayout =
 
 export interface ProjectHomeFields {
   shortText: string;
-  metadata: string;
   layout: ProjectPreviewLayout;
   secondaryImage?: string;
   /** Corner for the small image, bottom left by default */
@@ -64,7 +63,6 @@ export interface ProjectHomePreview {
   slug: string;
   title: string;
   shortText: string;
-  metadata: string;
   href: string;
   thumbnail: string;
   layout: ProjectPreviewLayout;
@@ -74,12 +72,25 @@ export interface ProjectHomePreview {
   resultLine?: string;
 }
 
+export type AchievementIcon =
+  | "graduation"
+  | "medal"
+  | "university"
+  | "award"
+  | "trophy"
+  | "chart"
+  | "star"
+  | "languages"
+  | "economics"
+  | "leadership";
+
 export interface Achievement {
   id: string;
   title: string;
   subtitle?: string;
   description?: string;
   tier: "premier" | "standard";
+  icon: AchievementIcon;
   proofImage?: string;
 }
 

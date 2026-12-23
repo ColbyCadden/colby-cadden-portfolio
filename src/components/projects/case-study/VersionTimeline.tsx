@@ -21,7 +21,8 @@ export function VersionTimeline({
   versions,
   label = "Version Timeline",
 }: VersionTimelineProps) {
-  const [activeId, setActiveId] = useState(versions[0]?.id ?? "");
+  // Open on the newest version
+  const [activeId, setActiveId] = useState(versions.at(-1)?.id ?? "");
   const reducedMotion = useReducedMotion();
   const motionEnabled =
     animationConfig.scrollReveals &&

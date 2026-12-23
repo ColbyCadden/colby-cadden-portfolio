@@ -126,7 +126,8 @@ function VersionImageGallery({ version }: { version: DevelopmentVersion }) {
       <TimelineImageCell
         image={images[0]}
         priority
-        className="aspect-[16/10] min-h-[220px] sm:min-h-[280px] lg:aspect-[16/9] lg:min-h-[380px] xl:min-h-[440px]"
+        // Wide strip, so the box matches the picture and never outgrows a phone
+        className="aspect-[1024/266] min-h-0 sm:min-h-0"
       />
     );
   }
@@ -234,7 +235,8 @@ function VersionDetail({ version }: { version: DevelopmentVersion }) {
 }
 
 export function DevelopmentTimeline({ versions }: DevelopmentTimelineProps) {
-  const [activeId, setActiveId] = useState(versions[0]?.id ?? "");
+  // Open on the newest version
+  const [activeId, setActiveId] = useState(versions.at(-1)?.id ?? "");
   const reducedMotion = useReducedMotion();
   const motionEnabled =
     animationConfig.scrollReveals &&

@@ -8,6 +8,7 @@ export const achievements: Achievement[] = [
     description:
       "Canada's largest undergraduate STEM scholarship ($120,000), recognizing academic excellence, entrepreneurship, and leadership.",
     tier: "premier",
+    icon: "graduation",
   },
   {
     id: "governor-general",
@@ -16,6 +17,7 @@ export const achievements: Achievement[] = [
     description:
       "Awarded to the student graduating with the highest academic average in their high school.",
     tier: "premier",
+    icon: "medal",
   },
   {
     id: "presidents-admission",
@@ -23,6 +25,7 @@ export const achievements: Achievement[] = [
     subtitle: "University of Calgary · Jan 2025",
     description: "Awarded to incoming students with a 95%+ admission average.",
     tier: "premier",
+    icon: "university",
   },
   {
     id: "bc-district-authority",
@@ -31,6 +34,7 @@ export const achievements: Achievement[] = [
     description:
       "Recognizes graduating students for excellence in a chosen area of study or service to the community.",
     tier: "premier",
+    icon: "award",
   },
   {
     id: "bc-achievement",
@@ -39,6 +43,7 @@ export const achievements: Achievement[] = [
     description:
       "Awarded to top-performing BC secondary graduates based on their graduation results.",
     tier: "premier",
+    icon: "trophy",
   },
   {
     id: "gpa-4",
@@ -47,6 +52,7 @@ export const achievements: Achievement[] = [
     description:
       "Cumulative GPA in the dual Mechanical Engineering and Finance program.",
     tier: "standard",
+    icon: "chart",
   },
   {
     id: "deans-list",
@@ -54,6 +60,7 @@ export const achievements: Achievement[] = [
     subtitle: "University of Calgary · Sep 2026",
     description: "Recognized for academic excellence in the 2025-26 academic year.",
     tier: "standard",
+    icon: "star",
   },
   {
     id: "delf-b2",
@@ -62,6 +69,7 @@ export const achievements: Achievement[] = [
     description:
       "Internationally recognized French certification at the independent-user level.",
     tier: "standard",
+    icon: "languages",
   },
   {
     id: "economic-leadership",
@@ -70,6 +78,7 @@ export const achievements: Achievement[] = [
     description:
       "Program on market economics and public policy for student leaders.",
     tier: "standard",
+    icon: "economics",
   },
   {
     id: "engineering-leadership",
@@ -78,5 +87,6 @@ export const achievements: Achievement[] = [
     description:
       "Schulich program focused on teamwork, communication, and leading engineering projects.",
     tier: "standard",
+    icon: "leadership",
   },
 ];
