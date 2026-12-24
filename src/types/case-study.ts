@@ -110,6 +110,8 @@ export interface StorySection {
   showCaptions?: boolean;
   /** Two bigger columns, for sketches and handwriting */
   largeImages?: boolean;
+  /** Tap a picture to open it full screen, for pictures with small labels */
+  zoomable?: boolean;
   images: CaptionedImage[];
 }
 

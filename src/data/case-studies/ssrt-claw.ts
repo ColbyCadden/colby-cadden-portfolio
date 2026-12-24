@@ -152,10 +152,15 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
       title: "The ball carriage",
       intro: "Steel balls rolling in printed plastic. This is the part that held up in testing.",
       showCaptions: true,
+      largeImages: true,
+      zoomable: true,
       images: [
-        { id: "cap-inside", src: `${base}/v2-cap-inside.jpg`, alt: "Inside face of a carriage end cap with ball channels", caption: "Inside of an end cap. The balls come out of one hole, turn around and go back in the other.", objectFit: "contain" },
-        { id: "carriage-side", src: `${base}/v2-side.jpg`, alt: "V2 finger, moving piece and carriage on the rail, side view", caption: "V2 from the side. Tall finger, short carriage, so it really wants to tip. That's why there are two loops per side.", objectFit: "contain" },
-        { id: "carriage-section", src: `${base}/v4-section-carriage.jpg`, alt: "V4 carriage cross-section on the rail", caption: "V4 cut in half. Black is the rail, the round pockets are the ball channels.", objectFit: "contain" },
+        { id: "carriage-see-through", src: `${base}/carriage/01-carriage-see-through.png`, alt: "CAD render of the V4 carriage drawn see-through on the rail, with four loops of balls inside, orange where they carry load and silver where they roll back", caption: "See-through carriage. Orange balls are carrying load, silver ones are rolling back around.", objectFit: "contain" },
+        { id: "carriage-cross-section", src: `${base}/carriage/02-cross-section.png`, alt: "CAD cross-section of the V4 carriage around the rail, with loaded balls in two rows on each side, 28.0 mm apart across the rail and 8.5 mm apart in height", caption: "Cut across the rail. Four rows hold on from the top and from below, so it can't lift off.", objectFit: "contain" },
+        { id: "carriage-ball-groove", src: `${base}/carriage/03-ball-in-groove.png`, alt: "CAD close-up of a 4.00 mm ball between the rail and carriage grooves, with a 0.12 mm gap around the ball and 0.5 mm between the rail and carriage", caption: "4 mm ball in a 4.24 mm groove. The rail and carriage grooves share the same centre.", objectFit: "contain" },
+        { id: "carriage-ball-loop", src: `${base}/carriage/04-ball-loop.png`, alt: "CAD view from above, cut through two of the ball loops, with 40 mm of each loop carrying load and a 3.4 mm turn at each end", caption: "One full lap. 24 balls per loop, with a bit of spare room so they don't jam.", objectFit: "contain" },
+        { id: "carriage-rows", src: `${base}/carriage/06-which-rows-work.png`, alt: "Four diagrams of which ball rows take the load when the carriage is pushed down, lifted, shoved sideways or tipped by the finger", caption: "Which rows work depends on the push. Tipping is the big one because the finger is tall.", objectFit: "contain" },
+        { id: "carriage-math", src: `${base}/carriage/07-the-math.png`, alt: "Worked estimates for how many balls fit in a loop, how hard the finger tips the carriage and the load on the hardest-working ball", caption: "Rough numbers: about 24 N on the hardest-working ball at a 50 N squeeze.", objectFit: "contain" },
       ],
     },
     {
@@ -163,7 +168,9 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
       title: "Inside V4",
       intro: "Section views, because all the good stuff is hidden now.",
       showCaptions: true,
+      zoomable: true,
       images: [
+        { id: "carriage-exploded", src: `${base}/carriage/05-exploded.png`, alt: "CAD render of the V4 carriage lifted off the rail with one end cap pulled away, showing all 96 balls in four loops of 24", caption: "Carriage lifted off the rail. V4 is 60 mm long, down from 70 mm, with 13% less plastic.", objectFit: "contain" },
         { id: "tech-iso", src: `${base}/v4-technical-iso.jpg`, alt: "V4 claw in grey-blue technical colours", caption: "Working colours. Grey-blue is printed, silver is bought.", objectFit: "contain" },
         { id: "section-drive", src: `${base}/v4-section-drive.jpg`, alt: "Section view along the V4 lead screw", caption: "Motor on the left, screw along the bottom, moving jaw in the middle.", objectFit: "contain" },
         { id: "section-motor", src: `${base}/v4-section-motor.jpg`, alt: "Section view of the V4 motor and mitre gears", caption: "The corner where the motor meets the screw.", objectFit: "contain" },
