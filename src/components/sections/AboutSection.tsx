@@ -89,11 +89,6 @@ export function AboutSection() {
                 documentUrl={siteConfig.resumeUrl}
                 previewImage={siteConfig.resumePreviewImage}
               />
-              <DocumentPreview
-                title="Reference Letter"
-                documentUrl={siteConfig.referenceLetterUrl}
-                detail={siteConfig.referenceLetterDetail}
-              />
             </div>
           </FadeIn>
         </div>

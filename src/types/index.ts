@@ -109,8 +109,6 @@ export interface SiteConfig {
   location: string;
   resumeUrl: string;
   resumePreviewImage?: string;
-  referenceLetterUrl: string;
-  referenceLetterDetail?: string;
   linkedinUrl: string;
   githubUrl: string;
   navItems: NavItem[];
