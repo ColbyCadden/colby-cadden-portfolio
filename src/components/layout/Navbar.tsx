@@ -92,6 +92,17 @@ export function Navbar() {
               </li>
             );
           })}
+          <li className="hidden sm:block">
+            <a
+              href={siteConfig.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-medium text-text-muted transition-colors duration-200 hover:text-text-primary"
+            >
+              Resume
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+            </a>
+          </li>
           <li>
             <a
               href={siteConfig.linkedinUrl}

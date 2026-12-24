@@ -21,6 +21,33 @@ export const aboutContent = {
   identity: [
     "Apart from my studies I enjoy athletics, hiking, and building my own projects.",
   ],
+  experience: [
+    {
+      role: "Incoming Supply Chain Co-op",
+      place: "PepsiCo Canada",
+      dates: "May – Aug 2027",
+    },
+    {
+      role: "Mechanical Arm Team Member",
+      place: "Schulich Space Rover Team",
+      dates: "Oct 2026 – Present",
+      detail: "Designing a lead-screw claw for the rover arm.",
+    },
+    {
+      role: "Production Labourer",
+      place: "Canoe Forest Products",
+      dates: "June – Aug 2026",
+      detail:
+        "Ran production machinery across 4 stations, averaging about 95% uptime against an 85% target.",
+    },
+    {
+      role: "Student Representative",
+      place: "University of Calgary",
+      dates: "2025 – 2026",
+      detail:
+        "Represented 200+ first-year engineering students and worked with faculty to improve a new course.",
+    },
+  ],
   education: [
     {
       school: "University of Calgary",

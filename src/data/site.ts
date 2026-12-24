@@ -8,6 +8,7 @@ export const siteConfig: SiteConfig = {
   email: "colby.cadden@icloud.com",
   location: "Calgary, AB · Okanagan, BC",
   resumeUrl: "/resume.pdf",
+  resumePreviewImage: "/images/resume/resume-preview.png",
   linkedinUrl: "https://www.linkedin.com/in/colby-cadden-361b5436b/",
   githubUrl: "https://github.com/colbycadden",
   navItems: [

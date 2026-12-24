@@ -108,7 +108,8 @@ export interface SiteConfig {
   email: string;
   location: string;
   resumeUrl: string;
-  resumePreviewImage?: string;
+  /** Picture of the resume page, replace it whenever the PDF changes */
+  resumePreviewImage: string;
   linkedinUrl: string;
   githubUrl: string;
   navItems: NavItem[];

@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { achievements } from "@/data/achievements";
 import { aboutContent } from "@/data/content";
-import { siteConfig } from "@/data/site";
 import { FadeIn } from "@/components/ui/Reveal";
 import { AchievementList } from "@/components/ui/AchievementProof";
-import { DocumentPreview } from "@/components/ui/DocumentPreview";
+import { ResumeCard } from "@/components/ui/ResumeCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
@@ -36,6 +35,37 @@ export function AboutSection() {
 
         <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[1fr_minmax(300px,380px)] lg:gap-12">
           <div className="space-y-12 lg:space-y-14">
+            <FadeIn delay={0.05}>
+              <div>
+                <SectionHeading title="Experience" level="subsection" />
+                <ul className="mt-5 space-y-5">
+                  {aboutContent.experience.map((entry) => (
+                    <li
+                      key={entry.role}
+                      className="border-l border-border-strong pl-4"
+                    >
+                      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                        <p className="text-sm font-medium leading-snug text-text-primary">
+                          {entry.role}
+                        </p>
+                        <p className="shrink-0 text-[12px] text-text-subtle">
+                          {entry.dates}
+                        </p>
+                      </div>
+                      <p className="mt-1 text-[13px] leading-relaxed text-accent-gold">
+                        {entry.place}
+                      </p>
+                      {entry.detail && (
+                        <p className="mt-1 text-[13px] leading-relaxed text-text-muted">
+                          {entry.detail}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FadeIn>
+
             <FadeIn delay={0.05}>
               <div>
                 <SectionHeading title="Education" level="subsection" />
@@ -82,14 +112,11 @@ export function AboutSection() {
             </FadeIn>
           </div>
 
-          <FadeIn delay={0.08} className="lg:sticky lg:top-24 lg:self-start">
-            <div className="mx-auto flex max-w-lg flex-col gap-3 lg:mx-0 lg:max-w-none">
-              <DocumentPreview
-                title="Resume"
-                documentUrl={siteConfig.resumeUrl}
-                previewImage={siteConfig.resumePreviewImage}
-              />
-            </div>
+          <FadeIn
+            delay={0.08}
+            className="order-first lg:sticky lg:top-24 lg:order-none lg:self-start"
+          >
+            <ResumeCard />
           </FadeIn>
         </div>
 
