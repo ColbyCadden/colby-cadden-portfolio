@@ -204,6 +204,8 @@ export interface CaseStudyContent {
   logbook?: LogbookContent;
   overviewImages?: CaptionedImage[];
   storySections?: StorySection[];
+  /** Show the build text just above this story section instead of above all of them */
+  buildBeforeStory?: string;
   finalResult?: FinalResultContent;
   /** Interactive V1–V4 (or similar) development timeline */
   developmentVersions?: DevelopmentVersion[];

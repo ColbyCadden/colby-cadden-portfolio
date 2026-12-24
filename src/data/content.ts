@@ -4,7 +4,7 @@ export const heroContent = {
   school: "University of Calgary",
   distinction: "Schulich Leader Scholar",
   intro:
-    "Hey, welcome to my portfolio, where I share what I've been building lately, from a rover claw to a few hackathon projects.",
+    "Hey, welcome to my portfolio, I've been working on a range of projects from a space rover's robotic arm to a few hackathons, feel free to reach out if you have any questions!",
   portrait: "/images/hero/portrait-hero-v2.jpg",
 };
 

@@ -7,11 +7,10 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     slug: "ssrt-claw",
     title: "SSRT Rover Claw",
     subtitle:
-      "The claw for the Schulich Space Rover Team's 2026-27 robotic arm, going to the Canadian International Rover Challenge (CIRC) in 2027. One jaw stays still, the other rides a lead screw. Four versions so far, all in SolidWorks.",
-    subtitleBullets: ["V4 CAD is done and I've printed a finger. Next up is the rest of it."],
+      "The claw for the Schulich Space Rover Team's 2026-27 robotic arm, going to the Canadian International Rover Challenge (CIRC) in 2027. I've modelled all parts and assemblies in SolidWorks and prototyped on a 3D printer.",
     status: "In progress / prototyping",
     toolsSummary:
-      "Modelled in SolidWorks and prototyped on a 3D printer. The rail, carriage and housing are printed parts, the fingers are designed for TPU, and the screw, nuts, bearings, brackets and motor are bought.",
+      "This design focuses on lightweight, printed parts, and TPU claws to allow for a wide range of applications. As I continue with this project, I plan on working with the entire Mech Arm assembly, and running FEA to ensure the design specs meet competition requirements.",
     projectType: "Schulich Space Rover Team · Claw team",
     heroImage: `${base}/v4-hero.jpg`,
     heroAlt: "V4 rover claw CAD render with black body and red fingers",
@@ -123,17 +122,21 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     },
   ],
 
+  buildBeforeStory: "sketches",
+
   storySections: [
     {
-      id: "sketches",
-      title: "Sketches",
-      intro: "Pages from my OneNote, roughly in order.",
+      id: "ball-carriage",
+      title: "The ball carriage",
+      intro: "Steel balls rolling in printed plastic. This is the part that held up in testing.",
       showCaptions: true,
       largeImages: true,
+      zoomable: true,
       images: [
-        { id: "sketch-drive", src: `${base}/sketch-01-drive-ideas.jpg`, alt: "Handwritten notes and sketches of the lead screw, motor box and two claw layouts", caption: "October. Working out how the motor turns the screw and how the jaw moves.", objectFit: "contain" },
-        { id: "sketch-ball-grooves", src: `${base}/sketch-02-ball-grooves.jpg`, alt: "Sketched cross-sections of the rail, carriage and steel balls", caption: "How the balls sit between the parts. Rail in black, carriage in purple, balls in blue.", objectFit: "contain" },
-        { id: "sketch-mounts-housing", src: `${base}/sketch-03-mounts-and-housing.jpg`, alt: "CAD screenshots with hand-drawn finger mounts, motor housing and dimensions on top", caption: "Drawing the finger mounts and motor housing right on top of the CAD.", objectFit: "contain" },
+        { id: "carriage-see-through", src: `${base}/carriage/01-carriage-see-through.png`, alt: "CAD render of the V4 carriage drawn see-through on the rail, with four loops of balls inside, orange where they carry load and silver where they roll back", caption: "See-through carriage. Orange balls are carrying load, silver ones are rolling back around.", objectFit: "contain" },
+        { id: "carriage-ball-groove", src: `${base}/carriage/03-ball-in-groove.png`, alt: "CAD close-up of a 4.00 mm ball between the rail and carriage grooves, with a 0.12 mm gap around the ball and 0.5 mm between the rail and carriage", caption: "4 mm ball in a 4.24 mm groove. The rail and carriage grooves share the same centre.", objectFit: "contain" },
+        { id: "carriage-ball-loop", src: `${base}/carriage/04-ball-loop.png`, alt: "CAD view from above, cut through two of the ball loops, with 40 mm of each loop carrying load and a 3.4 mm turn at each end", caption: "One full lap. 24 balls per loop, with a bit of spare room so they don't jam.", objectFit: "contain" },
+        { id: "carriage-rows", src: `${base}/carriage/06-which-rows-work.png`, alt: "Four diagrams of which ball rows take the load when the carriage is pushed down, lifted, shoved sideways or tipped by the finger", caption: "Which rows work depends on the push. Tipping is the big one because the finger is tall.", objectFit: "contain" },
       ],
     },
     {
@@ -145,22 +148,6 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
       images: [
         { id: "print-carriage", src: `${base}/v3-print-carriage.jpg`, alt: "White 3D printed rail with the carriage and moving piece on it", caption: "Printed rail, carriage and moving piece. No finger or screw on it here.", objectFit: "cover" },
         { id: "print-finger", src: `${base}/v4-print-finger.jpg`, alt: "Black ribbed V4 finger printed in TPU, bending in a hand", caption: "A V4 finger printed in TPU. Push on the flat side and it curls.", objectFit: "cover" },
-      ],
-    },
-    {
-      id: "ball-carriage",
-      title: "The ball carriage",
-      intro: "Steel balls rolling in printed plastic. This is the part that held up in testing.",
-      showCaptions: true,
-      largeImages: true,
-      zoomable: true,
-      images: [
-        { id: "carriage-see-through", src: `${base}/carriage/01-carriage-see-through.png`, alt: "CAD render of the V4 carriage drawn see-through on the rail, with four loops of balls inside, orange where they carry load and silver where they roll back", caption: "See-through carriage. Orange balls are carrying load, silver ones are rolling back around.", objectFit: "contain" },
-        { id: "carriage-cross-section", src: `${base}/carriage/02-cross-section.png`, alt: "CAD cross-section of the V4 carriage around the rail, with loaded balls in two rows on each side, 28.0 mm apart across the rail and 8.5 mm apart in height", caption: "Cut across the rail. Four rows hold on from the top and from below, so it can't lift off.", objectFit: "contain" },
-        { id: "carriage-ball-groove", src: `${base}/carriage/03-ball-in-groove.png`, alt: "CAD close-up of a 4.00 mm ball between the rail and carriage grooves, with a 0.12 mm gap around the ball and 0.5 mm between the rail and carriage", caption: "4 mm ball in a 4.24 mm groove. The rail and carriage grooves share the same centre.", objectFit: "contain" },
-        { id: "carriage-ball-loop", src: `${base}/carriage/04-ball-loop.png`, alt: "CAD view from above, cut through two of the ball loops, with 40 mm of each loop carrying load and a 3.4 mm turn at each end", caption: "One full lap. 24 balls per loop, with a bit of spare room so they don't jam.", objectFit: "contain" },
-        { id: "carriage-rows", src: `${base}/carriage/06-which-rows-work.png`, alt: "Four diagrams of which ball rows take the load when the carriage is pushed down, lifted, shoved sideways or tipped by the finger", caption: "Which rows work depends on the push. Tipping is the big one because the finger is tall.", objectFit: "contain" },
-        { id: "carriage-math", src: `${base}/carriage/07-the-math.png`, alt: "Worked estimates for how many balls fit in a loop, how hard the finger tips the carriage and the load on the hardest-working ball", caption: "Rough numbers: about 24 N on the hardest-working ball at a 50 N squeeze.", objectFit: "contain" },
       ],
     },
     {
@@ -179,17 +166,21 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
         { id: "iso", src: `${base}/v4-iso.jpg`, alt: "V4 claw in black and red, isometric view", caption: "Same claw in black and red.", objectFit: "contain" },
       ],
     },
+    {
+      id: "sketches",
+      title: "Sketches",
+      intro: "Pages from my OneNote, roughly in order.",
+      showCaptions: true,
+      largeImages: true,
+      images: [
+        { id: "sketch-drive", src: `${base}/sketch-01-drive-ideas.jpg`, alt: "Handwritten notes and sketches of the lead screw, motor box and two claw layouts", caption: "October. Working out how the motor turns the screw and how the jaw moves.", objectFit: "contain" },
+        { id: "sketch-ball-grooves", src: `${base}/sketch-02-ball-grooves.jpg`, alt: "Sketched cross-sections of the rail, carriage and steel balls", caption: "How the balls sit between the parts. Rail in black, carriage in purple, balls in blue.", objectFit: "contain" },
+        { id: "sketch-mounts-housing", src: `${base}/sketch-03-mounts-and-housing.jpg`, alt: "CAD screenshots with hand-drawn finger mounts, motor housing and dimensions on top", caption: "Drawing the finger mounts and motor housing right on top of the CAD.", objectFit: "contain" },
+      ],
+    },
   ],
 
-  v3Direction: {
-    label: "What's next",
-    focus: [
-      "Print the rest of V4 and see if the new joint holds",
-      "Run it with the real motor",
-      "Bolt it to the rest of the arm",
-      "Make swappable fingers for specific tasks, like a scoop for soil samples",
-    ],
-  },
+  v3Direction: { label: "", focus: [] },
 
   visuals: [],
 };

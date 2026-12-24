@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { CaseStudyContent } from "@/types/case-study";
 import { CaseStudyShell } from "@/components/projects/case-study/CaseStudyShell";
 import { EngineeringCaseStudyPage } from "@/components/projects/case-study/EngineeringCaseStudyPage";
@@ -38,6 +39,7 @@ export function CaseStudyPage({ content }: CaseStudyPageProps) {
     explodedCompare,
     overviewImages,
     storySections,
+    buildBeforeStory,
     finalResult,
   } = content;
 
@@ -86,11 +88,18 @@ export function CaseStudyPage({ content }: CaseStudyPageProps) {
 
       {visuals.length > 0 && <VisualGallery assets={visuals} />}
 
-      {cadSection && <TechnicalSection section={cadSection} />}
+      {cadSection && !buildBeforeStory && (
+        <TechnicalSection section={cadSection} />
+      )}
       {embeddedSection && <TechnicalSection section={embeddedSection} />}
 
       {storySections?.map((section) => (
-        <StorySectionGallery key={section.id} section={section} />
+        <Fragment key={section.id}>
+          {cadSection && section.id === buildBeforeStory && (
+            <TechnicalSection section={cadSection} />
+          )}
+          <StorySectionGallery section={section} />
+        </Fragment>
       ))}
 
       {finalResult && <FinalResultGallery content={finalResult} />}
