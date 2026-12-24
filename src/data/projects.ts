@@ -196,8 +196,8 @@ export const projects: Project[] = [
       "/images/projects/hackathons/geohacks-code.png",
     ],
     card: {
-      image: "/images/projects/hackathons/team.png",
-      alt: "Hackathon team holding certificates in front of a G-Hacks screen",
+      image: "/images/projects/hackathons/dashboard-presentation-closeup.jpg",
+      alt: "Presenting on stage with a microphone at the IEEE Industry Hackathon",
       blurb: "First place at GeoHacks, second at the IEEE Industry Hackathon.",
     },
     home: {
