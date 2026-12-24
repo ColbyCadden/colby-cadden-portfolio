@@ -8,7 +8,6 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
     title: "Machine Learning kNN Classifier",
     subtitle:
       "ENDG 319 team research project asking whether a car's specifications reveal where it comes from. We trained a k-nearest neighbours (kNN) model on 392 cars from 1970 to 1982 to predict USA, Europe, or Japan from four measurements. It classified 71.4% of unseen cars correctly.",
-    subtitleBullets: ["Team project with Feras, Saad, and Yohan."],
     status: "Completed",
     statusTone: "success",
     toolsSummary:

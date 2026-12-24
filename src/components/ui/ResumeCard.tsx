@@ -3,7 +3,7 @@ import { Download, Maximize2 } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-/** Picture of the resume page that opens the PDF. Phones see the top of the page only. */
+/** Top of the resume page, fading out, that opens the full PDF */
 export function ResumeCard() {
   return (
     <div>
@@ -14,16 +14,16 @@ export function ResumeCard() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open resume PDF"
-        className="group relative mt-5 block aspect-[4/3] overflow-hidden rounded-lg border border-border-strong bg-surface-elevated sm:aspect-[2/1] lg:aspect-[17/22]"
+        className="group relative mt-5 block aspect-[4/3] overflow-hidden rounded-lg border border-border-strong bg-surface-elevated sm:aspect-[2/1] lg:aspect-[5/2]"
       >
         <Image
           src={siteConfig.resumePreviewImage}
           alt="First page of Colby Cadden's resume"
           fill
           className="object-cover object-top opacity-90 transition-opacity duration-300 group-hover:opacity-100"
-          sizes="(max-width: 1024px) 92vw, 380px"
+          sizes="(max-width: 1152px) 92vw, 1088px"
         />
-        <span className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/80 to-transparent lg:hidden" />
+        <span className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background/85 to-transparent sm:h-32" />
         <span className="absolute bottom-2 right-2 rounded-md bg-background/80 p-1.5 text-text-muted ring-1 ring-border-strong transition-colors group-hover:text-text-primary">
           <Maximize2 className="h-3.5 w-3.5" aria-hidden />
         </span>

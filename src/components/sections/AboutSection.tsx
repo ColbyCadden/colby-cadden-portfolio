@@ -33,8 +33,8 @@ export function AboutSection() {
           </div>
         </FadeIn>
 
-        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[1fr_minmax(300px,380px)] lg:gap-12">
-          <div className="space-y-12 lg:space-y-14">
+        <div className="mt-12 space-y-12 lg:mt-16 lg:space-y-14">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn delay={0.05}>
               <div>
                 <SectionHeading title="Experience" level="subsection" />
@@ -101,21 +101,16 @@ export function AboutSection() {
                 </div>
               </div>
             </FadeIn>
-
-            <FadeIn delay={0.1}>
-              <div>
-                <SectionHeading title="Achievements" level="subsection" />
-                <div className="mt-6">
-                  <AchievementList achievements={achievements} />
-                </div>
-              </div>
-            </FadeIn>
           </div>
 
-          <FadeIn
-            delay={0.08}
-            className="order-first lg:sticky lg:top-24 lg:order-none lg:self-start"
-          >
+          <FadeIn delay={0.1}>
+            <SectionHeading title="Achievements" level="subsection" />
+            <div className="mt-6">
+              <AchievementList achievements={achievements} />
+            </div>
+          </FadeIn>
+
+          <FadeIn>
             <ResumeCard />
           </FadeIn>
         </div>

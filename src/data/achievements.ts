@@ -25,6 +25,7 @@ export const achievements: Achievement[] = [
     subtitle: "University of Calgary · Jan 2025",
     description: "Awarded to incoming students with a 95%+ admission average.",
     tier: "premier",
+    logo: "/images/education/ucalgary-logo.png",
     icon: "university",
   },
   {
@@ -52,6 +53,7 @@ export const achievements: Achievement[] = [
     description:
       "Cumulative GPA in the dual Mechanical Engineering and Finance program.",
     tier: "standard",
+    logo: "/images/education/ucalgary-logo.png",
     icon: "chart",
   },
   {
@@ -60,6 +62,7 @@ export const achievements: Achievement[] = [
     subtitle: "University of Calgary · Sep 2026",
     description: "Recognized for academic excellence in the 2025-26 academic year.",
     tier: "standard",
+    logo: "/images/education/ucalgary-logo.png",
     icon: "star",
   },
   {
@@ -87,6 +90,7 @@ export const achievements: Achievement[] = [
     description:
       "Schulich program focused on teamwork, communication, and leading engineering projects.",
     tier: "standard",
+    logo: "/images/education/ucalgary-logo.png",
     icon: "leadership",
   },
 ];

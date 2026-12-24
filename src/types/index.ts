@@ -90,6 +90,9 @@ export interface Achievement {
   subtitle?: string;
   description?: string;
   tier: "premier" | "standard";
+  /** Logo of the organization, shown instead of the icon */
+  logo?: string;
+  /** Used until there is a logo */
   icon: AchievementIcon;
   proofImage?: string;
 }

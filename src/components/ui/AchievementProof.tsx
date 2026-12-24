@@ -45,14 +45,26 @@ export function AchievementProof({ achievement }: AchievementProofProps) {
         isPremier && "border-l-2 border-accent-blue/30 pl-4",
       )}
     >
-      <div
-        className={cn(
-          "flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border-strong bg-surface-elevated",
-          isPremier ? "text-accent-gold" : "text-accent-cyan",
-        )}
-      >
-        <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden />
-      </div>
+      {achievement.logo ? (
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-white/95 p-1.5">
+          <Image
+            src={achievement.logo}
+            alt=""
+            width={48}
+            height={48}
+            className="max-h-full w-full object-contain"
+          />
+        </div>
+      ) : (
+        <div
+          className={cn(
+            "flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-border-strong bg-surface-elevated",
+            isPremier ? "text-accent-gold" : "text-accent-cyan",
+          )}
+        >
+          <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden />
+        </div>
+      )}
       <div className="min-w-0">
         <h4
           className={cn(
