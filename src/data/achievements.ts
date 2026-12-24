@@ -8,7 +8,7 @@ export const achievements: Achievement[] = [
     description:
       "Canada's largest undergraduate STEM scholarship ($120,000), recognizing academic excellence, entrepreneurship, and leadership.",
     tier: "premier",
-    icon: "graduation",
+    logo: "/images/logos/schulich-leaders.png",
   },
   {
     id: "governor-general",
@@ -17,7 +17,7 @@ export const achievements: Achievement[] = [
     description:
       "Awarded to the student graduating with the highest academic average in their high school.",
     tier: "premier",
-    icon: "medal",
+    logo: "/images/logos/governor-general.png",
   },
   {
     id: "presidents-admission",
@@ -25,8 +25,7 @@ export const achievements: Achievement[] = [
     subtitle: "University of Calgary · Jan 2025",
     description: "Awarded to incoming students with a 95%+ admission average.",
     tier: "premier",
-    logo: "/images/education/ucalgary-logo.png",
-    icon: "university",
+    logo: "/images/logos/ucalgary.png",
   },
   {
     id: "bc-district-authority",
@@ -35,7 +34,7 @@ export const achievements: Achievement[] = [
     description:
       "Recognizes graduating students for excellence in a chosen area of study or service to the community.",
     tier: "premier",
-    icon: "award",
+    logo: "/images/logos/sd83.png",
   },
   {
     id: "bc-achievement",
@@ -44,7 +43,7 @@ export const achievements: Achievement[] = [
     description:
       "Awarded to top-performing BC secondary graduates based on their graduation results.",
     tier: "premier",
-    icon: "trophy",
+    logo: "/images/logos/british-columbia.png",
   },
   {
     id: "gpa-4",
@@ -53,8 +52,7 @@ export const achievements: Achievement[] = [
     description:
       "Cumulative GPA in the dual Mechanical Engineering and Finance program.",
     tier: "standard",
-    logo: "/images/education/ucalgary-logo.png",
-    icon: "chart",
+    logo: "/images/logos/ucalgary.png",
   },
   {
     id: "deans-list",
@@ -62,8 +60,7 @@ export const achievements: Achievement[] = [
     subtitle: "University of Calgary · Sep 2026",
     description: "Recognized for academic excellence in the 2025-26 academic year.",
     tier: "standard",
-    logo: "/images/education/ucalgary-logo.png",
-    icon: "star",
+    logo: "/images/logos/ucalgary.png",
   },
   {
     id: "delf-b2",
@@ -72,7 +69,7 @@ export const achievements: Achievement[] = [
     description:
       "Internationally recognized French certification at the independent-user level.",
     tier: "standard",
-    icon: "languages",
+    logo: "/images/logos/republique-francaise.png",
   },
   {
     id: "economic-leadership",
@@ -81,7 +78,7 @@ export const achievements: Achievement[] = [
     description:
       "Program on market economics and public policy for student leaders.",
     tier: "standard",
-    icon: "economics",
+    logo: "/images/logos/fraser-institute.png",
   },
   {
     id: "engineering-leadership",
@@ -90,7 +87,6 @@ export const achievements: Achievement[] = [
     description:
       "Schulich program focused on teamwork, communication, and leading engineering projects.",
     tier: "standard",
-    logo: "/images/education/ucalgary-logo.png",
-    icon: "leadership",
+    logo: "/images/logos/ucalgary.png",
   },
 ];

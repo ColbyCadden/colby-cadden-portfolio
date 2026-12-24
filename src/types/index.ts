@@ -72,28 +72,14 @@ export interface ProjectHomePreview {
   resultLine?: string;
 }
 
-export type AchievementIcon =
-  | "graduation"
-  | "medal"
-  | "university"
-  | "award"
-  | "trophy"
-  | "chart"
-  | "star"
-  | "languages"
-  | "economics"
-  | "leadership";
-
 export interface Achievement {
   id: string;
   title: string;
   subtitle?: string;
   description?: string;
   tier: "premier" | "standard";
-  /** Logo of the organization, shown instead of the icon */
-  logo?: string;
-  /** Used until there is a logo */
-  icon: AchievementIcon;
+  /** Square logo of the organization that gives it */
+  logo: string;
   proofImage?: string;
 }
 

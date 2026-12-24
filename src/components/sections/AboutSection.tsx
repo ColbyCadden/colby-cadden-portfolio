@@ -34,74 +34,41 @@ export function AboutSection() {
         </FadeIn>
 
         <div className="mt-12 space-y-12 lg:mt-16 lg:space-y-14">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <FadeIn delay={0.05}>
-              <div>
-                <SectionHeading title="Experience" level="subsection" />
-                <ul className="mt-5 space-y-5">
-                  {aboutContent.experience.map((entry) => (
-                    <li
-                      key={entry.role}
-                      className="border-l border-border-strong pl-4"
-                    >
-                      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                        <p className="text-sm font-medium leading-snug text-text-primary">
-                          {entry.role}
-                        </p>
-                        <p className="shrink-0 text-[12px] text-text-subtle">
-                          {entry.dates}
-                        </p>
+          <FadeIn delay={0.05}>
+            <div>
+              <SectionHeading title="Education" level="subsection" />
+              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:gap-x-16">
+                {aboutContent.education.map((entry) => (
+                  <div
+                    key={entry.school}
+                    className="flex items-start gap-4 border-l border-border-strong pl-4"
+                  >
+                    {entry.logo && (
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-white/95 p-1.5 sm:h-14 sm:w-14 sm:p-2">
+                        <Image
+                          src={entry.logo}
+                          alt={`${entry.school} logo`}
+                          width={48}
+                          height={48}
+                          className="h-auto w-full object-contain"
+                        />
                       </div>
-                      <p className="mt-1 text-[13px] leading-relaxed text-accent-gold">
-                        {entry.place}
+                    )}
+                    <div className="min-w-0 pt-0.5">
+                      <p className="text-sm font-medium leading-snug text-text-primary">
+                        {entry.degree}
                       </p>
-                      {entry.detail && (
-                        <p className="mt-1 text-[13px] leading-relaxed text-text-muted">
-                          {entry.detail}
-                        </p>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.05}>
-              <div>
-                <SectionHeading title="Education" level="subsection" />
-                <div className="mt-5 space-y-5">
-                  {aboutContent.education.map((entry) => (
-                    <div
-                      key={entry.school}
-                      className="flex items-start gap-4 border-l border-border-strong pl-4"
-                    >
-                      {entry.logo && (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-white/95 p-1.5 sm:h-14 sm:w-14 sm:p-2">
-                          <Image
-                            src={entry.logo}
-                            alt={`${entry.school} logo`}
-                            width={48}
-                            height={48}
-                            className="h-auto w-full object-contain"
-                          />
-                        </div>
-                      )}
-                      <div className="min-w-0 pt-0.5">
-                        <p className="text-sm font-medium leading-snug text-text-primary">
-                          {entry.degree}
-                        </p>
-                        <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">
-                          {entry.detail
-                            ? `${entry.school} · ${entry.detail}`
-                            : entry.school}
-                        </p>
-                      </div>
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">
+                        {entry.detail
+                          ? `${entry.school} · ${entry.detail}`
+                          : entry.school}
+                      </p>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
-            </FadeIn>
-          </div>
+            </div>
+          </FadeIn>
 
           <FadeIn delay={0.1}>
             <SectionHeading title="Achievements" level="subsection" />
@@ -112,6 +79,37 @@ export function AboutSection() {
 
           <FadeIn>
             <ResumeCard />
+          </FadeIn>
+
+          <FadeIn delay={0.05}>
+            <div>
+              <SectionHeading title="Experience" level="subsection" />
+              <ul className="mt-5 grid gap-x-16 gap-y-6 lg:grid-cols-2">
+                {aboutContent.experience.map((entry) => (
+                  <li
+                    key={entry.role}
+                    className="border-l border-border-strong pl-4"
+                  >
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                      <p className="text-sm font-medium leading-snug text-text-primary">
+                        {entry.role}
+                      </p>
+                      <p className="shrink-0 text-[12px] text-text-subtle">
+                        {entry.dates}
+                      </p>
+                    </div>
+                    <p className="mt-1 text-[13px] leading-relaxed text-accent-gold">
+                      {entry.place}
+                    </p>
+                    {entry.detail && (
+                      <p className="mt-1 text-[13px] leading-relaxed text-text-muted">
+                        {entry.detail}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </FadeIn>
         </div>
 

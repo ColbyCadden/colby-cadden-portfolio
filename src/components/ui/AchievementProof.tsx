@@ -1,34 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import {
-  Award,
-  ChartLine,
-  GraduationCap,
-  Languages,
-  Medal,
-  Star,
-  TrendingUp,
-  Trophy,
-  University,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import type { Achievement, AchievementIcon } from "@/types";
+import type { Achievement } from "@/types";
 import { cn } from "@/lib/utils";
-
-const icons: Record<AchievementIcon, LucideIcon> = {
-  graduation: GraduationCap,
-  medal: Medal,
-  university: University,
-  award: Award,
-  trophy: Trophy,
-  chart: ChartLine,
-  star: Star,
-  languages: Languages,
-  economics: TrendingUp,
-  leadership: Users,
-};
 
 interface AchievementProofProps {
   achievement: Achievement;
@@ -36,7 +10,6 @@ interface AchievementProofProps {
 
 export function AchievementProof({ achievement }: AchievementProofProps) {
   const isPremier = achievement.tier === "premier";
-  const Icon = icons[achievement.icon];
 
   return (
     <article
@@ -45,26 +18,13 @@ export function AchievementProof({ achievement }: AchievementProofProps) {
         isPremier && "border-l-2 border-accent-blue/30 pl-4",
       )}
     >
-      {achievement.logo ? (
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-white/95 p-1.5">
-          <Image
-            src={achievement.logo}
-            alt=""
-            width={48}
-            height={48}
-            className="max-h-full w-full object-contain"
-          />
-        </div>
-      ) : (
-        <div
-          className={cn(
-            "flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-border-strong bg-surface-elevated",
-            isPremier ? "text-accent-gold" : "text-accent-cyan",
-          )}
-        >
-          <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden />
-        </div>
-      )}
+      <Image
+        src={achievement.logo}
+        alt=""
+        width={48}
+        height={48}
+        className="h-12 w-12 shrink-0 rounded-md"
+      />
       <div className="min-w-0">
         <h4
           className={cn(
