@@ -15,7 +15,6 @@ export const roboticArm: Story = {
   more: {
     text: [
       "Every part is modelled in Fusion 360 and 3D printed in PLA. The control code is written in C++ with PlatformIO in VS Code and runs on an ESP32 and an Arduino Nano, with a time-of-flight distance sensor triggering the gripper and servos driving each joint.",
-      "It's still a prototype. After the next print I'll tune how close something has to be before it grabs, and tighten the fit of the jaws.",
     ],
   },
   steps: [
