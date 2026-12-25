@@ -187,8 +187,4 @@ export const hackathons: Story = {
       },
     },
   ],
-  outcome: {
-    title: "Results",
-    text: "First place at GeoHacks, second out of more than 200 people at the IEEE Industry Hackathon, and a working app at the Cursor hackathon.",
-  },
 };
