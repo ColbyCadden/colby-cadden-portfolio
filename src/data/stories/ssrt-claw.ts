@@ -103,7 +103,6 @@ export const ssrtClaw: Story = {
       text: "We won't know what the rover has to pick up until we get there. So I aimed for something simple: it opens about 90 mm, is designed for 2.5 kg, and has soft fingers that bend around whatever they grab.",
       media: {
         kind: "pictures",
-        layout: "lead",
         shots: [
           {
             src: `${img}/cutouts/v4-hero.webp`,
@@ -160,41 +159,12 @@ export const ssrtClaw: Story = {
       title: "Print and testing",
       text: "I printed version 3 and pushed on it from every angle I could, and the balls kept rolling. The weak spot was the piece that joins the finger to the rail, so I redesigned it. Then I ran the finger in simulation. No real weight has been hung on it yet.",
       media: {
-        kind: "pictures",
-        layout: "even",
+        kind: "shots",
         shots: [
-          {
-            src: `${img}/v3-print-carriage.jpg`,
-            alt: "White 3D printed rail with the carriage and moving piece on it",
-            caption: "Printed rail, carriage and moving piece. No finger or screw on it here.",
-            position: "42% 60%",
-          },
-          {
-            src: `${img}/v4-print-finger.jpg`,
-            alt: "Black ribbed V4 finger printed in TPU, bending in a hand",
-            caption: "A V4 finger printed in TPU. Push on the flat side and it curls.",
-          },
           {
             src: `${img}/fea/fea-real-vs-simulated.png`,
             alt: "Photo of the printed TPU finger bent by hand, above a simulation of the same finger bending the same way under a 49 N squeeze",
             caption: "My hand on top, simulation below. The ribs fold into the same S shape.",
-          },
-          {
-            src: `${img}/fea/fea-solidworks.jpg`,
-            alt: "SolidWorks displacement plot of the TPU finger with 49 N on the middle, peaking at 22 mm",
-            caption:
-              "SolidWorks FEA with 49 N on the middle. That's the squeeze for 2.5 kg with a safety factor of 2. It moves 22 mm.",
-          },
-          {
-            src: `${img}/fea/fea-two-grips.png`,
-            alt: "Two simulated fingers, one squeezed in the middle with the tip curling over, one squeezed at the tip and leaning back",
-            caption: "Same force, two spots. The middle bends more than the tip.",
-          },
-          {
-            src: `${img}/fea/fea-weight-map.png`,
-            alt: "Simulated weight limits at eight heights on the finger for 20, 40 and 60 mm wide objects, from 0.9 to 3.0 kg",
-            caption:
-              "Weight limits by grip height. The small motor caps it at 3 kg. Dusty objects drop that to 1.8 kg.",
           },
         ],
       },
@@ -221,6 +191,35 @@ export const ssrtClaw: Story = {
             src: `${img}/v3-drive-closeup.jpg`,
             alt: "The version 3 motor and gears, before they had a housing",
             caption: "The version 3 motor and gears, before they had a housing.",
+          },
+          {
+            src: `${img}/v3-print-carriage.jpg`,
+            alt: "White 3D printed rail with the carriage and moving piece on it",
+            caption: "Printed rail, carriage and moving piece. No finger or screw on it here.",
+            position: "42% 60%",
+          },
+          {
+            src: `${img}/v4-print-finger.jpg`,
+            alt: "Black ribbed V4 finger printed in TPU, bending in a hand",
+            caption: "A V4 finger printed in TPU. Push on the flat side and it curls.",
+          },
+          {
+            src: `${img}/fea/fea-solidworks.jpg`,
+            alt: "SolidWorks displacement plot of the TPU finger with 49 N on the middle, peaking at 22 mm",
+            caption:
+              "SolidWorks FEA with 49 N on the middle. That's the squeeze for 2.5 kg with a safety factor of 2. It moves 22 mm.",
+          },
+          {
+            src: `${img}/fea/fea-two-grips.png`,
+            alt: "Two simulated fingers, one squeezed in the middle with the tip curling over, one squeezed at the tip and leaning back",
+            caption: "Same force, two spots. The middle bends more than the tip.",
+          },
+          {
+            src: `${img}/fea/fea-weight-map.png`,
+            alt: "Simulated weight limits at eight heights on the finger for 20, 40 and 60 mm wide objects, from 0.9 to 3.0 kg",
+            caption:
+              "Weight limits by grip height. The small motor caps it at 3 kg. Dusty objects drop that to 1.8 kg.",
+            fit: "whole",
           },
         ],
       },

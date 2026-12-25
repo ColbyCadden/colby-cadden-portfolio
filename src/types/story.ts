@@ -29,8 +29,8 @@ export interface StoryVersion {
 export type StepMedia =
   /** One picture, or a few to swipe through */
   | { kind: "shots"; shots: Shot[]; tall?: boolean }
-  /** A few pictures with captions, all in view. "even" runs the full width of the page. */
-  | { kind: "pictures"; layout: "lead" | "even"; shots: Shot[] }
+  /** One large picture with smaller ones under it, all in view */
+  | { kind: "pictures"; shots: Shot[] }
   | { kind: "video"; src: string; poster: string; alt: string }
   /** The claw coming apart */
   | { kind: "explode" }

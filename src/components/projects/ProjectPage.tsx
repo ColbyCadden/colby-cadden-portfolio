@@ -28,7 +28,6 @@ function StoryPart({ step }: { step: StoryStep }) {
       title={title}
       text={text}
       shape={shapeOf(media)}
-      wide={media.kind === "pictures" && media.layout === "even"}
       more={more && <MoreContent more={more} />}
     >
       <StepMedia media={media} sizes={SIZES} />

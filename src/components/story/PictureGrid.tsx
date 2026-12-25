@@ -12,15 +12,13 @@ interface PictureGridProps {
   /**
    * "small": a row of small pictures, for "More".
    * "lead": one large picture with the others under it.
-   * "even": all the same size, three across on larger screens.
    */
-  layout?: "small" | "lead" | "even";
+  layout?: "small" | "lead";
 }
 
 const sizes = {
   small: "(max-width: 1023px) 46vw, 380px",
   lead: "(max-width: 1023px) 46vw, 340px",
-  even: "(max-width: 1023px) 46vw, 410px",
 };
 
 /** Pictures with their captions, all in view. Tap one to open it full screen. */

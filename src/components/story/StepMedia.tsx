@@ -20,7 +20,7 @@ export function StepMedia({ media, sizes }: StepMediaProps) {
     case "shots":
       return <Shots shots={media.shots} sizes={sizes} />;
     case "pictures":
-      return <PictureGrid shots={media.shots} layout={media.layout} />;
+      return <PictureGrid shots={media.shots} layout="lead" />;
     case "versions":
       return <Versions versions={media.versions} sizes={sizes} />;
     case "explode":
