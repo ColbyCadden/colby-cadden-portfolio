@@ -23,7 +23,14 @@ function shapeOf(media: Media): React.CSSProperties {
 function StoryPart({ step }: { step: StoryStep }) {
   const { id, title, text, media, more } = step;
   return (
-    <Part id={id} title={title} text={text} shape={shapeOf(media)} more={more && <MoreContent more={more} />}>
+    <Part
+      id={id}
+      title={title}
+      text={text}
+      shape={shapeOf(media)}
+      wide={media.kind === "pictures" && media.layout === "even"}
+      more={more && <MoreContent more={more} />}
+    >
       <StepMedia media={media} sizes={SIZES} />
     </Part>
   );
@@ -40,10 +47,12 @@ export function ProjectPage({ story }: { story: Story }) {
             <StoryPart key={step.id} step={step} />
           ))}
 
-          <section className="border-t border-line pt-8 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-14 lg:pt-12">
-            <h2 className="display h-part">{story.outcome.title}</h2>
-            <p className="mt-3 text-xl leading-normal lg:mt-1">{story.outcome.text}</p>
-          </section>
+          {story.outcome && (
+            <section className="border-t border-line pt-8 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-14 lg:pt-12">
+              <h2 className="display h-part">{story.outcome.title}</h2>
+              <p className="mt-3 text-xl leading-normal lg:mt-1">{story.outcome.text}</p>
+            </section>
+          )}
         </div>
       </article>
     </PageShell>

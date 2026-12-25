@@ -1,15 +1,22 @@
 import Image from "next/image";
-import { achievementGroups } from "@/components/achievements/groups";
+import { achievements } from "@/data/achievements";
+import type { AchievementGroup } from "@/types";
 
-/** Option 2. Three groups in even rows: logo, what it is, who gave it and when. */
+const groups: [AchievementGroup, string][] = [
+  ["awards", "Scholarships and awards"],
+  ["academics", "Academics"],
+  ["certificates", "Certificates"],
+];
+
+/** Three groups in even rows: logo, what it is, who gave it and when */
 export function AchievementList() {
   return (
     <div className="space-y-10 lg:space-y-12">
-      {achievementGroups.map(({ id, title, items }) => (
-        <section key={id}>
+      {groups.map(([group, title]) => (
+        <section key={group}>
           <h4 className="border-b border-line pb-3 font-semibold text-gold">{title}</h4>
           <ul className="rule-list">
-            {items.map((item) => (
+            {achievements.filter((item) => item.group === group).map((item) => (
               <li
                 key={item.id}
                 className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 py-4 leading-snug md:grid-cols-[2.75rem_minmax(0,1fr)_15rem] md:gap-x-5"

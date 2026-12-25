@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { aboutContent } from "@/data/content";
-import { AchievementBlock } from "@/components/achievements/AchievementBlock";
 import { AboutBlock } from "@/components/sections/AboutBlock";
+import { AchievementList } from "@/components/sections/AchievementList";
 import { ResumeCard } from "@/components/ui/ResumeCard";
 
 export function AboutSection() {
@@ -39,7 +39,9 @@ export function AboutSection() {
           </ul>
         </AboutBlock>
 
-        <AchievementBlock />
+        <AboutBlock title="Achievements">
+          <AchievementList />
+        </AboutBlock>
 
         <div className="mt-14 border-t border-line pt-8 lg:mt-16 lg:pt-10">
           <h3 className="display h-part mb-6">Resume</h3>

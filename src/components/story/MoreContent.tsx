@@ -1,5 +1,5 @@
 import type { More } from "@/types/story";
-import { MorePictures } from "@/components/story/MorePictures";
+import { PictureGrid } from "@/components/story/PictureGrid";
 import { cn } from "@/lib/utils";
 
 /** Text, technical points and extra pictures, in that order */
@@ -29,7 +29,7 @@ export function MoreContent({ more }: { more: More }) {
           ))}
         </ul>
       )}
-      {pictures.length > 0 && <MorePictures shots={pictures} />}
+      {pictures.length > 0 && <PictureGrid shots={pictures} />}
     </div>
   );
 }

@@ -497,6 +497,14 @@ dd {
   margin-top: 0.75rem;
 }
 
+.part.is-wide .part-text {
+  margin: 0 0 1.5rem;
+}
+
+.part-button {
+  margin-top: 1.5rem;
+}
+
 .more {
   margin-top: 1rem;
   border-radius: 0.5rem;
@@ -506,13 +514,13 @@ dd {
   animation: more 260ms ease-out;
 }
 
-.more-pictures {
+.pictures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 0.875rem;
 }
 
-.more-picture {
+.picture {
   position: relative;
   display: block;
   width: 100%;
@@ -521,24 +529,44 @@ dd {
   border-radius: 0.5rem;
 }
 
+.pictures.is-lead > li:first-child {
+  grid-column: span 2;
+}
+
+.pictures.is-lead > li:first-child .picture {
+  aspect-ratio: 16 / 10;
+}
+
 @media (max-width: 1023px) {
-  .more-pictures > li:last-child:nth-child(odd) {
+  .part-media:has(.pictures) + .part-text {
+    margin-top: 1.25rem;
+  }
+
+  .pictures.is-small > li:last-child:nth-child(odd) {
     grid-column: span 2;
   }
 
-  .more-pictures > li:last-child:nth-child(odd) .more-picture {
+  .pictures.is-small > li:last-child:nth-child(odd) .picture {
     aspect-ratio: 16 / 10;
   }
 }
 
 @media (min-width: 1024px) {
-  .more-pictures {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .pictures {
     gap: 1.25rem;
   }
 
+  .pictures.is-small {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pictures.is-even {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+
   /* One or two pictures get more room */
-  .more-pictures:not(:has(> li:nth-child(3))) {
+  .pictures.is-small:not(:has(> li:nth-child(3))) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -575,9 +603,31 @@ dd {
     align-self: end;
   }
 
-  .part-text {
+  .part .part-text {
     grid-area: text;
     margin-top: 0;
+  }
+
+  .part-button {
+    grid-area: button;
+  }
+
+  .part.is-wide {
+    grid-template-areas:
+      "title text"
+      "picture picture"
+      "button button"
+      "more more";
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto;
+  }
+
+  .part.is-wide .part-title {
+    align-self: start;
+  }
+
+  .part.is-wide .part-text {
+    margin: 0.25rem 0 2.5rem;
   }
 
   .more {

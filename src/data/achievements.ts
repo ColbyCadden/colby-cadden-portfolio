@@ -1,6 +1,6 @@
 import type { Achievement } from "@/types";
 
-/** Most important first inside each group. The order of the groups is in components/achievements/groups.ts. */
+/** Most important first inside each group. The groups are named and ordered in AchievementList.tsx. */
 export const achievements: Achievement[] = [
   {
     id: "schulich-leader",

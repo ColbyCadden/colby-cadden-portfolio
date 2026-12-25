@@ -15,67 +15,10 @@ export const ssrtClaw: Story = {
   more: {
     text: [
       "I'm on the claw team. I've modelled all the parts and assemblies in SolidWorks and prototyped on a 3D printer.",
-      "This design focuses on lightweight, printed parts, and TPU claws to allow for a wide range of applications. As I continue with this project, I plan on working with the entire Mech Arm assembly, and running FEA to ensure the design specs meet competition requirements.",
+      "This design focuses on lightweight, printed parts, and TPU claws to allow for a wide range of applications. As I continue with this project, I plan on working with the entire Mech Arm assembly, and running FEA on the rest of the claw to ensure the design specs meet competition requirements.",
     ],
   },
   steps: [
-    {
-      id: "job",
-      title: "What the claw has to do",
-      text: "We won't know what the rover has to pick up until we get there. So I aimed for something simple: it opens about 90 mm, is designed to hold 2.5 kg, and has soft fingers that bend around whatever they grab.",
-      media: {
-        kind: "shots",
-        shots: [
-          {
-            src: `${img}/cutouts/v4-hero.webp`,
-            alt: "The claw from above with both fingers pointing down",
-            caption: "Version 4, the current design.",
-          },
-          {
-            src: `${img}/cutouts/v4-underside.webp`,
-            alt: "The claw from behind, showing the rail and lead screw",
-            caption: "From behind, with the rail it slides on.",
-          },
-          {
-            src: `${img}/v4-print-finger.jpg`,
-            alt: "Black ribbed finger bending in a hand",
-            caption: "A printed finger. Push on the flat side and it curls.",
-          },
-        ],
-      },
-      more: {
-        points: [
-          "Competition: Canadian International Rover Challenge (CIRC) 2027",
-          "Budget: the whole claw has to come in under about $400",
-          "Fingers printed in TPU, each on a dovetail so they can be swapped",
-          "Ribs inside each finger let it bend around whatever it grabs, instead of only touching at one point",
-          "The finger went from 140 mm long in version 1 to 112 mm in version 2",
-          "The 2.5 kg load is a design target. Stress analysis (FEA) still has to confirm it",
-        ],
-        pictures: [
-          {
-            src: `${img}/sketch-01-drive-ideas.jpg`,
-            alt: "First notes on how the motor turns the screw and how the jaw moves",
-            caption: "First notes on how the motor turns the screw and how the jaw moves.",
-          },
-          {
-            src: `${img}/sketch-03-mounts-and-housing.jpg`,
-            alt: "Finger mounts and motor housing, drawn right on top of the CAD",
-            caption: "Finger mounts and motor housing, drawn right on top of the CAD.",
-          },
-          {
-            src: `${img}/v1-side.jpg`,
-            alt: "The ribbed finger in version 1",
-            caption: "The ribbed finger in version 1.",
-          },
-          {
-            src: `${img}/v4-technical-iso.jpg`,
-            alt: "Version 4. Grey-blue parts are printed, silver ones are bought",
-            caption: "Version 4. Grey-blue parts are printed, silver ones are bought.",
-          },
-        ],
-      },
-    },
     {
       id: "apart",
       title: "How the claw opens and closes",
@@ -155,22 +98,103 @@ export const ssrtClaw: Story = {
       },
     },
     {
-      id: "print",
-      title: "First print and testing",
-      text: "I printed version 3 and pushed on it from every angle I could, and the balls kept rolling. The weak spot was the piece that joins the finger to the rail, so I redesigned it.",
+      id: "job",
+      title: "What the claw has to do",
+      text: "We won't know what the rover has to pick up until we get there. So I aimed for something simple: it opens about 90 mm, is designed for 2.5 kg, and has soft fingers that bend around whatever they grab.",
       media: {
-        kind: "shots",
+        kind: "pictures",
+        layout: "lead",
+        shots: [
+          {
+            src: `${img}/cutouts/v4-hero.webp`,
+            alt: "The claw from above with both fingers pointing down",
+            caption: "Version 4, the current design.",
+          },
+          {
+            src: `${img}/cutouts/v4-underside.webp`,
+            alt: "The claw from behind, showing the rail and lead screw",
+            caption: "From behind, with the rail it slides on.",
+          },
+          {
+            src: `${img}/v4-section-full.jpg`,
+            alt: "The claw cut in half and seen from above, with the ribs inside both fingers showing",
+            caption: "Cut in half, to show the ribs that let the fingers bend.",
+          },
+        ],
+      },
+      more: {
+        points: [
+          "Competition: Canadian International Rover Challenge (CIRC) 2027",
+          "Budget: the whole claw has to come in under about $400",
+          "Fingers printed in TPU, each on a dovetail so they can be swapped",
+          "Ribs inside each finger let it bend around whatever it grabs, instead of only touching at one point",
+          "The finger went from 140 mm long in version 1 to 112 mm in version 2",
+          "The 2.5 kg load is a design target. Only the finger has been simulated so far, and no real weight has been hung on it yet",
+        ],
+        pictures: [
+          {
+            src: `${img}/sketch-01-drive-ideas.jpg`,
+            alt: "First notes on how the motor turns the screw and how the jaw moves",
+            caption: "First notes on how the motor turns the screw and how the jaw moves.",
+          },
+          {
+            src: `${img}/sketch-03-mounts-and-housing.jpg`,
+            alt: "Finger mounts and motor housing, drawn right on top of the CAD",
+            caption: "Finger mounts and motor housing, drawn right on top of the CAD.",
+          },
+          {
+            src: `${img}/v1-side.jpg`,
+            alt: "The ribbed finger in version 1",
+            caption: "The ribbed finger in version 1.",
+          },
+          {
+            src: `${img}/v4-technical-iso.jpg`,
+            alt: "Version 4. Grey-blue parts are printed, silver ones are bought",
+            caption: "Version 4. Grey-blue parts are printed, silver ones are bought.",
+          },
+        ],
+      },
+    },
+    {
+      id: "print",
+      title: "Print and testing",
+      text: "I printed version 3 and pushed on it from every angle I could, and the balls kept rolling. The weak spot was the piece that joins the finger to the rail, so I redesigned it. Then I ran the finger in simulation. No real weight has been hung on it yet.",
+      media: {
+        kind: "pictures",
+        layout: "even",
         shots: [
           {
             src: `${img}/v3-print-carriage.jpg`,
             alt: "White 3D printed rail with the carriage and moving piece on it",
-            caption: "Printed rail, carriage and moving piece.",
+            caption: "Printed rail, carriage and moving piece. No finger or screw on it here.",
             position: "42% 60%",
           },
           {
-            src: `${img}/v4-moving-jaw.jpg`,
-            alt: "Close-up of the redesigned moving jaw",
-            caption: "The redesigned joint in version 4.",
+            src: `${img}/v4-print-finger.jpg`,
+            alt: "Black ribbed V4 finger printed in TPU, bending in a hand",
+            caption: "A V4 finger printed in TPU. Push on the flat side and it curls.",
+          },
+          {
+            src: `${img}/fea/fea-real-vs-simulated.png`,
+            alt: "Photo of the printed TPU finger bent by hand, above a simulation of the same finger bending the same way under a 49 N squeeze",
+            caption: "My hand on top, simulation below. The ribs fold into the same S shape.",
+          },
+          {
+            src: `${img}/fea/fea-solidworks.jpg`,
+            alt: "SolidWorks displacement plot of the TPU finger with 49 N on the middle, peaking at 22 mm",
+            caption:
+              "SolidWorks FEA with 49 N on the middle. That's the squeeze for 2.5 kg with a safety factor of 2. It moves 22 mm.",
+          },
+          {
+            src: `${img}/fea/fea-two-grips.png`,
+            alt: "Two simulated fingers, one squeezed in the middle with the tip curling over, one squeezed at the tip and leaning back",
+            caption: "Same force, two spots. The middle bends more than the tip.",
+          },
+          {
+            src: `${img}/fea/fea-weight-map.png`,
+            alt: "Simulated weight limits at eight heights on the finger for 20, 40 and 60 mm wide objects, from 0.9 to 3.0 kg",
+            caption:
+              "Weight limits by grip height. The small motor caps it at 3 kg. Dusty objects drop that to 1.8 kg.",
           },
         ],
       },
@@ -181,6 +205,11 @@ export const ssrtClaw: Story = {
           "What failed: the joint where the moving piece meets the finger was too weak",
           "What changed in version 4: a stronger joint, a shorter carriage and a smoother turn inside the ball loop",
           "One version 4 finger is printed in TPU so far",
+          "The simulation is the finger only, not the whole claw. The TPU stiffness is assumed (solid 95A, 26 MPa), not measured",
+          "In SolidWorks, 49 N on the middle moves the finger 22.2 mm. The same force at the tip moves it 15.6 mm",
+          "The weight limits at eight heights were run in CalculiX, which matched SolidWorks within 3%",
+          "Those limits use a safety factor of 2, friction of 0.5 and an estimated 60 N clamp from the NEMA 14. At a friction of 0.3, the 3.0 kg limit drops to 1.8 kg",
+          "I didn't measure how hard I was pushing in the photo, so it only compares the shape",
         ],
         pictures: [
           {
@@ -241,16 +270,12 @@ export const ssrtClaw: Story = {
             caption: "The V2 carriage with both end caps off.",
           },
           {
-            src: `${img}/v4-section-full.jpg`,
-            alt: "V4 cut in half, seen from above",
-            caption: "V4 cut in half, seen from above.",
+            src: `${img}/v4-moving-jaw.jpg`,
+            alt: "Close-up of the redesigned moving jaw in V4",
+            caption: "The stronger joint in V4.",
           },
         ],
       },
     },
   ],
-  outcome: {
-    title: "What's next",
-    text: "The version 4 CAD is done and one finger is printed. Next I'll run a stress analysis and fit the claw to the rest of the rover's arm.",
-  },
 };

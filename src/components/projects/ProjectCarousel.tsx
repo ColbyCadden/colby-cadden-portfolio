@@ -9,7 +9,7 @@ import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
 const SPEED = 75; // pixels per second
-const HOVER_SPEED = 45;
+const HOVER_SPEED = 30;
 const COPIES = [0, 1, 2];
 
 const arrow =

@@ -5,6 +5,7 @@ import { Chain } from "@/components/story/Chain";
 import { Clip } from "@/components/story/Clip";
 import { Coverage } from "@/components/story/Coverage";
 import { Neighbours } from "@/components/story/Neighbours";
+import { PictureGrid } from "@/components/story/PictureGrid";
 import { Versions } from "@/components/story/Versions";
 import { Shots } from "@/components/story/Shots";
 
@@ -18,6 +19,8 @@ export function StepMedia({ media, sizes }: StepMediaProps) {
   switch (media.kind) {
     case "shots":
       return <Shots shots={media.shots} sizes={sizes} />;
+    case "pictures":
+      return <PictureGrid shots={media.shots} layout={media.layout} />;
     case "versions":
       return <Versions versions={media.versions} sizes={sizes} />;
     case "explode":
