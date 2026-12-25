@@ -19,49 +19,6 @@ export const roboticArm: Story = {
   },
   steps: [
     {
-      id: "arm",
-      title: "Arm on a sliding rail",
-      text: "This is the current version, and the one I'm proudest of. Instead of being bolted to one spot, the whole arm rides along a track, so it can reach far more of the table.",
-      media: {
-        kind: "shots",
-        shots: [
-          {
-            src: `${img}/gripper-v4-arm-front.png`,
-            alt: "The arm on its rail, from the front",
-            caption: "The arm on its rail.",
-          },
-        ],
-      },
-      more: {
-        points: [
-          "Belt-driven rail with a stepper motor",
-          "The rail adds a third direction of movement, on top of the shoulder and elbow",
-          "RDS3225 25 kg servos at the shoulder and elbow",
-          "X-braced links stay stiff while using less material, which means less weight for the servos to lift",
-          "U-shaped brackets hold the servos at each joint",
-          "The code is C++, written with PlatformIO in VS Code",
-          "The base plate is engraved with the arm's name, TIMOTHY",
-        ],
-      },
-      below: [
-        {
-          src: `${img}/gripper-v4-gripper-iso.png`,
-          alt: "Close-up of the gripper with the rail behind it",
-          caption: "The gripper up close.",
-        },
-        {
-          src: `${img}/gripper-v4-arm-side.png`,
-          alt: "The arm from the side",
-          caption: "Side view.",
-        },
-        {
-          src: `${img}/gripper-v4-sensor-closeup.png`,
-          alt: "The palm sensor and linkage",
-          caption: "The palm sensor and linkage.",
-        },
-      ],
-    },
-    {
       id: "grip",
       title: "How it grabs",
       text: "A distance sensor in the palm tells the gripper when something is close enough, and it closes on its own. The clip is my first gripper prototype, before it had an arm.",
@@ -105,22 +62,65 @@ export const roboticArm: Story = {
       },
       below: [
         {
+          video: "/videos/robotic-arm/gripper-moving.mp4",
+          src: `${img}/gripper-moving-poster.jpg`,
+          alt: "A blue printed gripper opening and closing as keys are pressed on a laptop",
+          caption: "Moving the printed gripper from my laptop, with the signals coming up on screen.",
+        },
+        {
           video: "/videos/robotic-arm/sensor-test.mp4",
           src: `${img}/sensor-test-poster.jpg`,
           alt: "A hand moving over a distance sensor while a red servo turns",
           caption: "Testing the sensor and a servo on my desk. The servo follows my hand.",
         },
         {
-          video: "/videos/robotic-arm/gripper-moving.mp4",
-          src: `${img}/gripper-moving-poster.jpg`,
-          alt: "A blue printed gripper opening and closing",
-          caption: "A printed gripper opening and closing.",
-        },
-        {
           video: "/videos/robotic-arm/motion-study.mp4",
           src: `${img}/motion-study-poster.jpg`,
           alt: "The arm bending and gripping in a Fusion 360 motion study",
           caption: "Working out how the arm should move in Fusion 360.",
+        },
+      ],
+    },
+    {
+      id: "arm",
+      title: "Arm on a sliding rail",
+      text: "This is the current version, and the one I'm proudest of. Instead of being bolted to one spot, the whole arm rides along a track, so it can reach far more of the table.",
+      media: {
+        kind: "shots",
+        shots: [
+          {
+            src: `${img}/gripper-v4-arm-front.png`,
+            alt: "The arm on its rail, from the front",
+            caption: "The arm on its rail.",
+          },
+        ],
+      },
+      more: {
+        points: [
+          "Belt-driven rail with a stepper motor",
+          "The rail adds a third direction of movement, on top of the shoulder and elbow",
+          "RDS3225 25 kg servos at the shoulder and elbow",
+          "X-braced links stay stiff while using less material, which means less weight for the servos to lift",
+          "U-shaped brackets hold the servos at each joint",
+          "The code is C++, written with PlatformIO in VS Code",
+          "The base plate is engraved with the arm's name, TIMOTHY",
+        ],
+      },
+      below: [
+        {
+          src: `${img}/gripper-v4-gripper-iso.png`,
+          alt: "Close-up of the gripper with the rail behind it",
+          caption: "The gripper up close.",
+        },
+        {
+          src: `${img}/gripper-v4-arm-side.png`,
+          alt: "The arm from the side",
+          caption: "Side view.",
+        },
+        {
+          src: `${img}/gripper-v4-sensor-closeup.png`,
+          alt: "The palm sensor and linkage",
+          caption: "The palm sensor and linkage.",
         },
       ],
     },

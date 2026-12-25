@@ -2,7 +2,7 @@ import type { More } from "@/types/story";
 import { PictureGrid } from "@/components/story/PictureGrid";
 import { cn } from "@/lib/utils";
 
-/** Text, technical points and extra pictures, in that order */
+/** Text, extra pictures and technical points, in that order */
 export function MoreContent({ more }: { more: More }) {
   const { text = [], points = [], pictures = [] } = more;
 
@@ -15,6 +15,7 @@ export function MoreContent({ more }: { more: More }) {
           ))}
         </div>
       )}
+      {pictures.length > 0 && <PictureGrid shots={pictures} />}
       {points.length > 0 && (
         <ul
           className={cn(
@@ -29,7 +30,6 @@ export function MoreContent({ more }: { more: More }) {
           ))}
         </ul>
       )}
-      {pictures.length > 0 && <PictureGrid shots={pictures} />}
     </div>
   );
 }
