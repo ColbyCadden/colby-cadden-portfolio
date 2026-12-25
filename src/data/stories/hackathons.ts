@@ -148,7 +148,7 @@ export const hackathons: Story = {
       },
       links: [
         { label: "Try the app", href: "https://cursor-hackathon-eight-iota.vercel.app/" },
-        { label: "See the code", href: "https://github.com/ColbyCadden/Cursor_Hackathon" },
+        { label: "Code", href: "https://github.com/ColbyCadden/Cursor_Hackathon" },
       ],
       more: {
         points: [
