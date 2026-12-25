@@ -12,12 +12,6 @@ export const ssrtClaw: Story = {
     src: `${img}/cutouts/v4-iso.webp`,
     alt: "Render of the claw, black body with two red fingers",
   },
-  more: {
-    text: [
-      "I'm on the claw team. I've modelled all the parts and assemblies in SolidWorks and prototyped on a 3D printer.",
-      "This design focuses on lightweight, printed parts, and TPU claws to allow for a wide range of applications. As I continue with this project, I plan on working with the entire Mech Arm assembly, and running FEA on the rest of the claw to ensure the design specs meet competition requirements.",
-    ],
-  },
   steps: [
     {
       id: "apart",
