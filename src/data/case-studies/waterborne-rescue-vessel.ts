@@ -7,58 +7,15 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
     slug: "waterborne-rescue-vessel",
     title: "Waterborne Rescue Vessel",
     subtitle: "",
-    status: "Completed Project",
-    statusTone: "success",
     projectType: "ENGG 200 design project",
-    tools: [
-      "Fusion 360",
-      "3D printing",
-      "Raspberry Pi Pico",
-      "Bluetooth control",
-      "Servo actuation",
-      "Propeller testing",
-    ],
-    heroImage: `${base}/hero-pool-navigation.png`,
-    heroAlt:
-      "Twin-hull rescue vessel navigating a test pool with simulated obstacles",
-    hideHeroImage: true,
+    hero: {
+      src: `${base}/hero-pool-navigation.png`,
+      alt: "Twin-hull rescue vessel navigating a test pool with simulated obstacles",
+      position: "60% 60%",
+    },
     toolsSummary:
       "The hull, roof, and propulsion were modelled in Fusion 360 and 3D printed for each iteration. The electronics run on a Raspberry Pi Pico programmed in Python, with Bluetooth remote control, servo actuation, and hand-soldered wiring for the motors and drivers.",
-    tags: [
-      "Fusion 360",
-      "3D Printing",
-      "Raspberry Pi Pico",
-      "Bluetooth",
-      "Servo actuation",
-      "Soldering",
-      "Python",
-    ],
   },
-
-  spec: [
-    { label: "Course", value: "ENGG 200, engineering design project" },
-    { label: "Hull", value: "Twin-hull catamaran for stability and buoyancy" },
-    {
-      label: "Iterations",
-      value: "4 major versions, concept through pool demo",
-    },
-    {
-      label: "Electronics",
-      value: "Raspberry Pi Pico, motor drivers, sealed compartments",
-    },
-    { label: "Control", value: "Bluetooth remote with onboard power switching" },
-    {
-      label: "Role",
-      value: "Hull/roof CAD, propulsion iteration, assembly, pool testing",
-    },
-  ],
-
-  quickHighlights: [
-    "Twin-hull layout for stability and rescue-vessel proportions",
-    "Sealed electronics compartment with routed wire tunnels",
-    "Iterative FDM prints from Fusion 360 models",
-    "Pool obstacle navigation with working propulsion",
-  ],
 
   sections: [
     {
@@ -74,21 +31,18 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
       src: `${base}/build-vessel-controller-side.png`,
       alt: "Completed twin-hull prototype with Bluetooth controller on the desk",
       caption: "",
-      objectFit: "cover",
     },
     {
       id: "objective-vessel-top",
       src: `${base}/build-vessel-controller-top.png`,
       alt: "Top-down view of the completed prototype with dual propellers and controller",
       caption: "",
-      objectFit: "cover",
     },
     {
       id: "objective-pool-demo",
-      src: `${base}/objective-pool-demo.png`,
-      alt: "V4 prototype in the test pool, rear propellers, deck electronics, and obstacle navigation",
+      src: `${base}/pool-run-close.png`,
+      alt: "V4 prototype in the test pool with its propellers running next to floating obstacles",
       caption: "",
-      objectFit: "contain",
     },
   ],
 
@@ -114,12 +68,16 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
       ],
       lesson:
         "Hardware iteration is sequential, buoyancy, waterproofing, and propulsion can't be solved in isolation. Layout and compartment sizing have to be locked in CAD before the first hull is committed.",
-      image: `${base}/design-early-sketch.png`,
-      imageAlt: "Hand-drawn Power Catamaran concept sketch with dimension notes",
-      objectFit: "contain",
-      secondaryImage: `${base}/design-twin-hull-layout.png`,
-      secondaryImageAlt: "CAD layout showing twin hull dimensions and payload area",
-      secondaryObjectFit: "contain",
+      images: [
+        {
+          src: `${base}/design-early-sketch.png`,
+          alt: "Hand-drawn Power Catamaran concept sketch with dimension notes",
+        },
+        {
+          src: `${base}/design-twin-hull-layout.png`,
+          alt: "CAD layout showing twin hull dimensions and payload area",
+        },
+      ],
     },
     {
       id: "v2",
@@ -142,14 +100,16 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
       ],
       lesson:
         "First prints are diagnostic tools, plan for at least one throwaway geometry pass. They reveal volume constraints that CAD screenshots hide.",
-      image: `${base}/v2-fusion-views.png`,
-      imageAlt:
-        "Fusion 360 orthographic and isometric views of the first hull geometry",
-      objectFit: "contain",
-      secondaryImage: `${base}/v2-compartment-plan.png`,
-      secondaryImageAlt:
-        "Annotated twin-hull compartment plan with payload, motor pods, and sealed electronics zones",
-      secondaryObjectFit: "contain",
+      images: [
+        {
+          src: `${base}/v2-fusion-views.png`,
+          alt: "Fusion 360 orthographic and isometric views of the first hull geometry",
+        },
+        {
+          src: `${base}/v2-compartment-plan.png`,
+          alt: "Annotated twin-hull compartment plan with payload, motor pods, and sealed electronics zones",
+        },
+      ],
     },
     {
       id: "v3",
@@ -173,21 +133,22 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
       ],
       lesson:
         "Sealed compartments need CAD-level features, lips, tunnels, and drain paths, not tape-and-sealant fixes on the hull seam.",
-      image: `${base}/test-v7-bench-prototype.png`,
-      imageAlt:
-        "V7 physical prototype on the bench with servo, power switch, and geared propulsion",
-      objectFit: "contain",
-      secondaryImage: `${base}/v3-iso.png`,
-      secondaryImageAlt: "V3 CAD isometric view of the hull with roof and propulsion",
-      secondaryObjectFit: "contain",
-      tertiaryImage: `${base}/v3-interior.png`,
-      tertiaryImageAlt: "V3 CAD view of the hull interior compartments",
-      tertiaryObjectFit: "contain",
-      extraImages: [
+      images: [
+        {
+          src: `${base}/test-v7-bench-prototype.png`,
+          alt: "V7 physical prototype on the bench with servo, power switch, and geared propulsion",
+        },
+        {
+          src: `${base}/v3-iso.png`,
+          alt: "V3 CAD isometric view of the hull with roof and propulsion",
+        },
+        {
+          src: `${base}/v3-interior.png`,
+          alt: "V3 CAD view of the hull interior compartments",
+        },
         {
           src: `${base}/v3-front.png`,
           alt: "V3 CAD front profile showing the twin pontoons",
-          objectFit: "contain",
         },
       ],
     },
@@ -213,10 +174,20 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
       ],
       lesson:
         "Propulsion clearance and thrust tuning deserve the same rigor as hull aesthetics. A working demo in realistic conditions (pool + obstacles) validates more than bench tests alone.",
-      image: `${base}/timeline-v4-propulsion-demo.png`,
-      imageAlt:
-        "V4 prototype on bench with controller and in-pool obstacle navigation run",
-      objectFit: "contain",
+      images: [
+        {
+          src: `${base}/build-vessel-controller-side.png`,
+          alt: "Side view of the V4 prototype on the bench with its controller",
+        },
+        {
+          src: `${base}/build-vessel-controller-top.png`,
+          alt: "V4 prototype on the bench, seen from above, with both propellers and the controller",
+        },
+        {
+          src: `${base}/hero-pool-navigation.png`,
+          alt: "V4 prototype steering around obstacles in the test pool",
+        },
+      ],
     },
   ],
 
@@ -241,69 +212,54 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
               src: `${base}/design-early-sketch.png`,
               alt: "Hand-drawn early concept sketch of the twin-hull vessel",
               caption: "",
-              objectFit: "contain",
             },
             {
               id: "design-compartments",
               src: `${base}/design-compartment-plan.png`,
               alt: "Annotated CAD plan for sealed electronics and motor compartments",
               caption: "",
-              objectFit: "contain",
             },
             {
               id: "design-propeller",
               src: `${base}/design-propeller-cad.png`,
               alt: "CAD model of propeller variants for thrust testing",
               caption: "",
-              objectFit: "contain",
             },
           ],
         },
         {
           id: "design-cad-developments",
           title: "CAD Developments",
-          grid: { columns: 4, rows: 2 },
           images: [
             {
               id: "design-late-assembly",
               src: `${base}/rear-45.png`,
               alt: "Fusion 360 render of the twin-hull vessel with roof and propulsion detail",
               caption: "",
-              objectFit: "contain",
-              gridCell: { colStart: 1, rowStart: 1 },
             },
             {
               id: "design-with-roof",
               src: `${base}/with-roof.png`,
               alt: "CAD render of the vessel with roof and payload pocket",
               caption: "",
-              objectFit: "contain",
-              gridCell: { colStart: 2, rowStart: 1 },
             },
             {
               id: "design-top-view",
               src: `${base}/top-view.png`,
               alt: "Top-down CAD view of the completed vessel layout",
               caption: "",
-              objectFit: "contain",
-              gridCell: { colStart: 3, rowStart: 1 },
             },
             {
               id: "design-propulsion",
               src: `${base}/gear-propulsion.png`,
               alt: "Close-up CAD of propulsion assembly",
               caption: "",
-              aspectRatio: "portrait",
-              objectFit: "contain",
-              gridCell: { colStart: 4, rowStart: 1, rowSpan: 2 },
             },
             {
               id: "design-v7-three-view",
               src: `${base}/design-v7-three-view.png`,
               alt: "V7 CAD three-view of final hull with roof, payload pocket, and propulsion",
               caption: "",
-              objectFit: "contain",
-              gridCell: { colStart: 1, rowStart: 2, colSpan: 3 },
             },
           ],
         },
@@ -399,7 +355,6 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
           alt: "Finished vessel navigating around obstacles in a test pool",
           caption:
             "Final pool run, stable twin-hull flotation and working propulsion through an obstacle layout.",
-          aspectRatio: "wide",
         },
         {
           id: "test-buoyancy",
@@ -412,7 +367,6 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
           src: `${base}/test-pool-obstacles.png`,
           alt: "Vessel navigating around obstacles during pool testing",
           caption: "Obstacle navigation run during final pool validation.",
-          aspectRatio: "wide",
         },
         {
           id: "test-controller",
@@ -433,6 +387,5 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
     label: "Outcome",
     statusNote:
       "Reached a working pool demo with improved buoyancy, sealed electronics, and obstacle navigation after four major hull and propulsion revisions.",
-    nextSteps: [],
   },
 };

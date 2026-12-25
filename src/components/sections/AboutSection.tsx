@@ -1,120 +1,82 @@
 import Image from "next/image";
 import { achievements } from "@/data/achievements";
 import { aboutContent } from "@/data/content";
-import { FadeIn } from "@/components/ui/Reveal";
 import { AchievementList } from "@/components/ui/AchievementProof";
 import { ResumeCard } from "@/components/ui/ResumeCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative border-t border-border-subtle">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-surface-base/60 to-transparent" />
-
-      <div className="relative mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
-        <FadeIn>
-          <div>
-            <h2 className="font-display text-2xl font-normal tracking-[-0.01em] text-text-primary sm:text-3xl">
-              {aboutContent.headline}
-            </h2>
-            <div className="mt-4 h-px w-12 bg-border-strong" />
-            <p className="mt-5 text-[15px] leading-relaxed text-text-muted sm:text-base">
-              {aboutContent.subheadline}
-            </p>
-            {aboutContent.identity.map((line) => (
-              <p
-                key={line}
-                className="mt-4 text-[16px] leading-[1.85] text-text-muted lg:text-[17px] lg:leading-[1.8]"
-              >
-                {line}
-              </p>
-            ))}
-          </div>
-        </FadeIn>
-
-        <div className="mt-12 space-y-12 lg:mt-16 lg:space-y-14">
-          <FadeIn delay={0.05}>
-            <div>
-              <SectionHeading title="Education" level="subsection" />
-              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:gap-x-16">
-                {aboutContent.education.map((entry) => (
-                  <div
-                    key={entry.school}
-                    className="flex items-start gap-4 border-l border-border-strong pl-4"
-                  >
-                    {entry.logo && (
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-white/95 p-1.5 sm:h-14 sm:w-14 sm:p-2">
-                        <Image
-                          src={entry.logo}
-                          alt={`${entry.school} logo`}
-                          width={48}
-                          height={48}
-                          className="h-auto w-full object-contain"
-                        />
-                      </div>
-                    )}
-                    <div className="min-w-0 pt-0.5">
-                      <p className="text-sm font-medium leading-snug text-text-primary">
-                        {entry.degree}
-                      </p>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">
-                        {entry.detail
-                          ? `${entry.school} · ${entry.detail}`
-                          : entry.school}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
-            <SectionHeading title="Achievements" level="subsection" />
-            <div className="mt-6">
-              <AchievementList achievements={achievements} />
-            </div>
-          </FadeIn>
-
-          <FadeIn>
-            <ResumeCard />
-          </FadeIn>
-
-          <FadeIn delay={0.05}>
-            <div>
-              <SectionHeading title="Experience" level="subsection" />
-              <ul className="mt-5 grid gap-x-16 gap-y-6 lg:grid-cols-2">
-                {aboutContent.experience.map((entry) => (
-                  <li
-                    key={entry.role}
-                    className="border-l border-border-strong pl-4"
-                  >
-                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                      <p className="text-sm font-medium leading-snug text-text-primary">
-                        {entry.role}
-                      </p>
-                      <p className="shrink-0 text-[12px] text-text-subtle">
-                        {entry.dates}
-                      </p>
-                    </div>
-                    <p className="mt-1 text-[13px] leading-relaxed text-accent-gold">
-                      {entry.place}
-                    </p>
-                    {entry.detail && (
-                      <p className="mt-1 text-[13px] leading-relaxed text-text-muted">
-                        {entry.detail}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </FadeIn>
+    <section id="about" className="border-t border-line">
+      <div className="wrap py-16 lg:py-24">
+        <h2 className="display h-section">{aboutContent.headline}</h2>
+        <div className="mt-6 grid gap-x-16 gap-y-4 text-xl leading-normal md:grid-cols-2 lg:text-[1.375rem]">
+          <p>{aboutContent.subheadline}</p>
+          {aboutContent.identity.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
         </div>
 
-        <SiteFooter />
+        <AboutBlock title="Education">
+          <ul className="grid gap-8 sm:grid-cols-2">
+            {aboutContent.education.map((entry) => (
+              <li key={entry.school} className="flex items-center gap-5">
+                <span className="grid h-20 w-20 shrink-0 place-items-center bg-white p-2.5">
+                  <Image
+                    src={entry.logo}
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="max-h-full w-full object-contain"
+                  />
+                </span>
+                <div className="min-w-0 leading-snug">
+                  <p className="font-bold">{entry.degree}</p>
+                  <p className="mt-1 text-paper-muted">{entry.school}</p>
+                  {entry.detail && <p className="text-paper-muted">{entry.detail}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </AboutBlock>
+
+        <AboutBlock title="Achievements">
+          <AchievementList achievements={achievements} />
+        </AboutBlock>
+
+        <div className="mt-14 border-t border-line pt-8 lg:mt-16 lg:pt-10">
+          <h3 className="display h-part mb-6">Resume</h3>
+          <ResumeCard />
+        </div>
+
+        <AboutBlock title="Experience">
+          <ul className="rule-list">
+            {aboutContent.experience.map((entry) => (
+              <li
+                key={entry.role}
+                className="grid gap-x-8 gap-y-1 py-5 leading-snug first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto]"
+              >
+                <div>
+                  <p className="text-xl font-bold">{entry.role}</p>
+                  <p className="mt-1">{entry.place}</p>
+                  {entry.detail && <p className="mt-2 text-paper-muted">{entry.detail}</p>}
+                </div>
+                <p className="text-paper-muted max-sm:order-first max-sm:text-base sm:pt-1">
+                  {entry.dates}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </AboutBlock>
       </div>
     </section>
+  );
+}
+
+function AboutBlock({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="mt-14 border-t border-line pt-8 lg:mt-16 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-x-12 lg:pt-10">
+      <h3 className="display h-part max-lg:mb-6">{title}</h3>
+      <div className="min-w-0">{children}</div>
+    </div>
   );
 }

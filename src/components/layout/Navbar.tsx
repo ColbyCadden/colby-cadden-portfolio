@@ -7,85 +7,71 @@ import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { cn, scrollToSection } from "@/lib/utils";
 
+const sectionIds = siteConfig.navItems.map((item) => item.href.replace("#", ""));
+
+/** Same menu on every page */
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const isHome = usePathname() === "/";
 
   useEffect(() => {
+    if (!isHome) return;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
-
-      const sections = siteConfig.navItems.map((item) =>
-        item.href.replace("#", ""),
-      );
-
-      for (const id of [...sections].reverse()) {
+      const current = sectionIds.findLast((id) => {
         const element = document.getElementById(id);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 120) {
-            setActiveSection(id);
-            break;
-          }
-        }
-      }
+        return element && element.getBoundingClientRect().top <= 120;
+      });
+      if (current) setActiveSection(current);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHome]);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-  ) => {
-    // Other pages have no sections to scroll to, so let the link go to the home page
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    // Other pages have no sections to scroll to, so let the link work normally
     if (!isHome) return;
     e.preventDefault();
-    scrollToSection(href.replace("#", ""));
+    scrollToSection(id);
   };
 
+  const linkClass = (active: boolean) =>
+    cn(
+      "inline-flex min-h-11 items-center gap-1 whitespace-nowrap font-semibold underline-offset-[0.4em] decoration-2 transition-colors",
+      active ? "text-paper underline" : "text-paper-muted hover:text-paper",
+    );
+
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-[100] transition-colors duration-300",
-        scrolled
-          ? "border-b border-border-subtle bg-background/95 backdrop-blur-md"
-          : "border-b border-transparent bg-background/85 backdrop-blur-sm",
-      )}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 lg:px-8">
+    <header className="sticky top-0 z-50 bg-ground">
+      <a
+        href="#main"
+        className="sr-only bg-paper font-bold text-ground focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-10 focus:px-4 focus:py-3"
+      >
+        Skip to content
+      </a>
+      <nav aria-label="Main" className="wrap flex h-16 items-center justify-between gap-4 text-base max-[480px]:gap-2 max-[480px]:text-[0.9375rem] max-[359px]:text-[0.75rem]">
         <Link
-          href="/#home"
-          onClick={(e) => handleNavClick(e, "#home")}
-          className="whitespace-nowrap text-sm font-semibold tracking-tight text-text-primary max-[359px]:text-[13px]"
+          href="/"
+          onClick={(e) => handleNavClick(e, "home")}
+          className="inline-flex min-h-11 items-center whitespace-nowrap font-bold"
         >
-          Colby Cadden
-          <span className="hidden sm:inline"> - Portfolio</span>
+          {siteConfig.name}
         </Link>
 
-        <ul className="flex items-center gap-4 max-[359px]:gap-2.5 sm:gap-8">
-          {siteConfig.navItems.map((item) => {
-            const sectionId = item.href.replace("#", "");
-            const isActive = isHome
-              ? activeSection === sectionId
-              : sectionId === "projects";
+        <ul className="flex items-center gap-4 max-[480px]:gap-3 max-[359px]:gap-2 sm:gap-8">
+          {siteConfig.navItems.map((item, index) => {
+            const id = sectionIds[index];
+            const href = !isHome && id === "projects" ? "/projects" : `/${item.href}`;
 
             return (
               // The name already links home, so phones have room for LinkedIn
-              <li
-                key={item.href}
-                className={cn(sectionId === "home" && "hidden sm:block")}
-              >
+              <li key={id} className={cn(id === "home" && "hidden sm:block")}>
                 <Link
-                  href={`/${item.href}`}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={cn(
-                    "whitespace-nowrap text-[13px] font-medium transition-colors duration-200 max-[359px]:text-[12px]",
-                    isActive ? "text-text-primary" : "text-text-muted hover:text-text-primary",
-                  )}
+                  href={id === "home" ? "/" : href}
+                  onClick={(e) => handleNavClick(e, id)}
+                  className={linkClass(isHome ? activeSection === id : id === "projects")}
                 >
                   {item.label}
                 </Link>
@@ -97,10 +83,10 @@ export function Navbar() {
               href={siteConfig.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-medium text-text-muted transition-colors duration-200 hover:text-text-primary max-[359px]:text-[12px]"
+              className={linkClass(false)}
             >
               LinkedIn
-              <ArrowUpRight className="h-3.5 w-3.5 max-[359px]:hidden" aria-hidden />
+              <ArrowUpRight className="h-4 w-4 max-[480px]:hidden" aria-hidden />
             </a>
           </li>
         </ul>

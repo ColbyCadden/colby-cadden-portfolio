@@ -3,6 +3,7 @@ import type { SiteConfig } from "@/types";
 export const siteConfig: SiteConfig = {
   name: "Colby Cadden",
   title: "Colby Cadden, Portfolio",
+  url: "https://colbycadden.com",
   description:
     "Schulich Leader and Mechanical Engineering + Finance student building robotics from CAD to embedded control.",
   email: "colby.cadden@icloud.com",

@@ -122,6 +122,14 @@ export const hackathons: HackathonEntry[] = [
         src: "/images/projects/hackathons/team.png",
         alt: "GeoHacks 2026 team photo",
       },
+      {
+        src: "/images/projects/hackathons/certificate.png",
+        alt: "GeoHacks 2026 first place certificate",
+      },
+      {
+        src: "/images/projects/hackathons/geohacks-code.png",
+        alt: "GeoHacks geodetic coordinate conversion code",
+      },
     ],
   },
   {

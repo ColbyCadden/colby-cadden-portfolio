@@ -28,6 +28,14 @@ export interface ProjectCardContent {
   blurb: string;
   /** Use "contain" for charts, so labels are not cropped */
   objectFit?: "cover" | "contain";
+  /** Part of the picture to keep in view when it is cropped, like "50% 30%" */
+  position?: string;
+  /** Put a CAD render with a white background on the light studio backdrop */
+  backdrop?: "bay";
+  /** Another photo sharing the card, shown first */
+  secondImage?: string;
+  secondAlt?: string;
+  secondPosition?: string;
 }
 
 export interface Project {
@@ -58,17 +66,12 @@ export interface Project {
   specs?: { label: string; value: string }[];
 }
 
-/** @deprecated Prefer Project.home, kept for ProjectPreview props */
+/** What the home page shows for a highlighted project */
 export interface ProjectHomePreview {
   slug: string;
   title: string;
   shortText: string;
   href: string;
-  thumbnail: string;
-  layout: ProjectPreviewLayout;
-  secondaryImage?: string;
-  secondaryPosition?: "bottom-left" | "top-right";
-  splitImage?: string;
   resultLine?: string;
 }
 
@@ -83,16 +86,11 @@ export interface Achievement {
   proofImage?: string;
 }
 
-export interface GalleryItem {
-  id: string;
-  src: string;
-  alt: string;
-  aspectRatio?: "square" | "portrait" | "landscape" | "wide";
-}
-
 export interface SiteConfig {
   name: string;
   title: string;
+  /** Live address, used for link previews and the sitemap */
+  url: string;
   description: string;
   email: string;
   location: string;

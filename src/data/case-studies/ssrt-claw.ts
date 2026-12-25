@@ -8,16 +8,15 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     title: "SSRT Rover Claw",
     subtitle:
       "The claw for the Schulich Space Rover Team's 2026-27 robotic arm, going to the Canadian International Rover Challenge (CIRC) in 2027. I've modelled all parts and assemblies in SolidWorks and prototyped on a 3D printer.",
-    status: "In progress / prototyping",
     toolsSummary:
       "This design focuses on lightweight, printed parts, and TPU claws to allow for a wide range of applications. As I continue with this project, I plan on working with the entire Mech Arm assembly, and running FEA to ensure the design specs meet competition requirements.",
     projectType: "Schulich Space Rover Team · Claw team",
-    heroImage: `${base}/v4-hero.jpg`,
-    heroAlt: "V4 rover claw CAD render with black body and red fingers",
-    hideHeroImage: true,
+    hero: {
+      src: `${base}/cutouts/v4-iso.webp`,
+      alt: "V4 rover claw CAD render with black body and red fingers",
+      backdrop: "bay",
+    },
   },
-
-  spec: [],
 
   sections: [
     {
@@ -31,6 +30,7 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     {
       id: "v1",
       version: "V1",
+      date: "October",
       title: "Bought rail, one finger",
       bullets: [
         "October 2026. First time the whole idea was in one assembly.",
@@ -39,10 +39,10 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
         "Printed a small-scale copy to see how the parts fit together. No motor yet.",
       ],
       gallery: [
-        { src: `${base}/v1-iso.jpg`, alt: "V1 claw CAD, isometric view with one finger on a bought rail", objectFit: "contain" },
-        { src: `${base}/v1-exploded.jpg`, alt: "V1 claw exploded view with finger, moving piece, rail and lead screw", objectFit: "contain" },
-        { src: `${base}/v1-side.jpg`, alt: "V1 claw side view showing the ribbed finger", objectFit: "contain" },
-        { src: `${base}/v1-back.jpg`, alt: "V1 claw rear view showing the flat gripping face", objectFit: "contain" },
+        { src: `${base}/v1-iso.jpg`, alt: "V1 claw CAD, isometric view with one finger on a bought rail" },
+        { src: `${base}/v1-exploded.jpg`, alt: "V1 claw exploded view with finger, moving piece, rail and lead screw" },
+        { src: `${base}/v1-side.jpg`, alt: "V1 claw side view showing the ribbed finger" },
+        { src: `${base}/v1-back.jpg`, alt: "V1 claw rear view showing the flat gripping face" },
       ],
       spec: [
         { label: "Rail", value: "Bought, McMaster-Carr" },
@@ -54,6 +54,7 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     {
       id: "v2",
       version: "V2",
+      date: "Early November",
       title: "Printed ball-bearing carriage",
       bullets: [
         "Early November 2026. Dropped the bought rail and drew my own.",
@@ -62,10 +63,10 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
         "Finger went from 140 mm down to 112 mm.",
       ],
       gallery: [
-        { src: `${base}/v2-iso.jpg`, alt: "V2 claw CAD, isometric view on the printed rail", objectFit: "contain" },
-        { src: `${base}/v2-exploded.jpg`, alt: "V2 printed parts exploded: finger, moving piece, end caps, carriage and rail", objectFit: "contain" },
-        { src: `${base}/v2-carriage-exploded.jpg`, alt: "V2 carriage with both end caps pulled off", objectFit: "contain" },
-        { src: `${base}/v2-carriage-end.jpg`, alt: "V2 carriage and rail, end view showing the ball channels", objectFit: "contain" },
+        { src: `${base}/v2-iso.jpg`, alt: "V2 claw CAD, isometric view on the printed rail" },
+        { src: `${base}/v2-exploded.jpg`, alt: "V2 printed parts exploded: finger, moving piece, end caps, carriage and rail" },
+        { src: `${base}/v2-carriage-exploded.jpg`, alt: "V2 carriage with both end caps pulled off" },
+        { src: `${base}/v2-carriage-end.jpg`, alt: "V2 carriage and rail, end view showing the ball channels" },
       ],
       spec: [
         { label: "Rail", value: "3D printed, 180 mm long" },
@@ -77,6 +78,7 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     {
       id: "v3",
       version: "V3",
+      date: "Mid November",
       title: "Motor, gears and first real print",
       bullets: [
         "Mid November 2026. Added a stepper motor and a pair of mitre gears.",
@@ -85,9 +87,9 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
         "Found the weak spot: where the moving piece connects.",
       ],
       gallery: [
-        { src: `${base}/v3-print-carriage-crop.jpg`, alt: "Printed V3 rail, carriage and moving piece on a desk", objectFit: "cover" },
-        { src: `${base}/v3-iso.jpg`, alt: "V3 claw CAD, isometric view with motor and mitre gears exposed", objectFit: "contain" },
-        { src: `${base}/v3-drive-closeup.jpg`, alt: "V3 stepper motor and mitre gears driving the lead screw", objectFit: "contain" },
+        { src: `${base}/v3-print-carriage-crop.jpg`, alt: "Printed V3 rail, carriage and moving piece on a desk" },
+        { src: `${base}/v3-iso.jpg`, alt: "V3 claw CAD, isometric view with motor and mitre gears exposed" },
+        { src: `${base}/v3-drive-closeup.jpg`, alt: "V3 stepper motor and mitre gears driving the lead screw" },
       ],
       spec: [
         { label: "Motor", value: "Stepper with 1:1 mitre gears" },
@@ -99,6 +101,7 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     {
       id: "v4",
       version: "V4",
+      date: "December",
       title: "Two fingers, closed housing",
       bullets: [
         "December 2026. Nearly every part got redrawn.",
@@ -108,10 +111,10 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
         "Motor and gears sit inside a housing with a lid. Metal L-brackets tie it to the rail.",
       ],
       gallery: [
-        { src: `${base}/v4-hero.jpg`, alt: "V4 claw CAD render, black body with red fingers", objectFit: "contain" },
-        { src: `${base}/v4-underside.jpg`, alt: "V4 claw from behind showing the rail and L-brackets", objectFit: "contain" },
-        { src: `${base}/v4-housing-open.jpg`, alt: "V4 housing with the lid off showing the motor and mitre gears", objectFit: "contain" },
-        { src: `${base}/v4-section-full.jpg`, alt: "V4 claw cut in half from above, showing both fingers and the lead screw", objectFit: "contain" },
+        { src: `${base}/v4-hero.jpg`, alt: "V4 claw CAD render, black body with red fingers" },
+        { src: `${base}/cutouts/v4-underside.webp`, alt: "V4 claw from behind showing the rail and L-brackets" },
+        { src: `${base}/v4-housing-open.jpg`, alt: "V4 housing with the lid off showing the motor and mitre gears" },
+        { src: `${base}/v4-section-full.jpg`, alt: "V4 claw cut in half from above, showing both fingers and the lead screw" },
       ],
       spec: [
         { label: "Motor", value: "NEMA 14 stepper, 1:1 mitre gears" },
@@ -122,21 +125,23 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     },
   ],
 
+  explodedView: "Drag the slider to take V4 apart, down to the bolts.",
+
   buildBeforeStory: "sketches",
 
   storySections: [
     {
       id: "ball-carriage",
+      interactive: "ball-carriage",
       title: "The ball carriage",
       intro: "Steel balls rolling in printed plastic. This is the part that held up in testing.",
       showCaptions: true,
       largeImages: true,
-      zoomable: true,
       images: [
-        { id: "carriage-see-through", src: `${base}/carriage/01-carriage-see-through.png`, alt: "CAD render of the V4 carriage drawn see-through on the rail, with four loops of balls inside, orange where they carry load and silver where they roll back", caption: "See-through carriage. Orange balls are carrying load, silver ones are rolling back around.", objectFit: "contain" },
-        { id: "carriage-ball-groove", src: `${base}/carriage/03-ball-in-groove.png`, alt: "CAD close-up of a 4.00 mm ball between the rail and carriage grooves, with a 0.12 mm gap around the ball and 0.5 mm between the rail and carriage", caption: "4 mm ball in a 4.24 mm groove. The rail and carriage grooves share the same centre.", objectFit: "contain" },
-        { id: "carriage-ball-loop", src: `${base}/carriage/04-ball-loop.png`, alt: "CAD view from above, cut through two of the ball loops, with 40 mm of each loop carrying load and a 3.4 mm turn at each end", caption: "One full lap. 24 balls per loop, with a bit of spare room so they don't jam.", objectFit: "contain" },
-        { id: "carriage-rows", src: `${base}/carriage/06-which-rows-work.png`, alt: "Four diagrams of which ball rows take the load when the carriage is pushed down, lifted, shoved sideways or tipped by the finger", caption: "Which rows work depends on the push. Tipping is the big one because the finger is tall.", objectFit: "contain" },
+        { id: "carriage-see-through", src: `${base}/carriage/01-carriage-see-through.png`, alt: "CAD render of the V4 carriage drawn see-through on the rail, with four loops of balls inside, orange where they carry load and silver where they roll back", caption: "See-through carriage. Orange balls are carrying load, silver ones are rolling back around." },
+        { id: "carriage-ball-groove", src: `${base}/carriage/03-ball-in-groove.png`, alt: "CAD close-up of a 4.00 mm ball between the rail and carriage grooves, with a 0.12 mm gap around the ball and 0.5 mm between the rail and carriage", caption: "4 mm ball in a 4.24 mm groove. The rail and carriage grooves share the same centre." },
+        { id: "carriage-ball-loop", src: `${base}/carriage/04-ball-loop.png`, alt: "CAD view from above, cut through two of the ball loops, with 40 mm of each loop carrying load and a 3.4 mm turn at each end", caption: "One full lap. 24 balls per loop, with a bit of spare room so they don't jam." },
+        { id: "carriage-rows", src: `${base}/carriage/06-which-rows-work.png`, alt: "Four diagrams of which ball rows take the load when the carriage is pushed down, lifted, shoved sideways or tipped by the finger", caption: "Which rows work depends on the push. Tipping is the big one because the finger is tall." },
       ],
     },
     {
@@ -146,8 +151,8 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
       showCaptions: true,
       largeImages: true,
       images: [
-        { id: "print-carriage", src: `${base}/v3-print-carriage.jpg`, alt: "White 3D printed rail with the carriage and moving piece on it", caption: "Printed rail, carriage and moving piece. No finger or screw on it here.", objectFit: "cover" },
-        { id: "print-finger", src: `${base}/v4-print-finger.jpg`, alt: "Black ribbed V4 finger printed in TPU, bending in a hand", caption: "A V4 finger printed in TPU. Push on the flat side and it curls.", objectFit: "cover" },
+        { id: "print-carriage", src: `${base}/v3-print-carriage.jpg`, alt: "White 3D printed rail with the carriage and moving piece on it", caption: "Printed rail, carriage and moving piece. No finger or screw on it here." },
+        { id: "print-finger", src: `${base}/v4-print-finger.jpg`, alt: "Black ribbed V4 finger printed in TPU, bending in a hand", caption: "A V4 finger printed in TPU. Push on the flat side and it curls." },
       ],
     },
     {
@@ -155,15 +160,14 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
       title: "Inside V4",
       intro: "Section views, because all the good stuff is hidden now.",
       showCaptions: true,
-      zoomable: true,
       images: [
-        { id: "carriage-exploded", src: `${base}/carriage/05-exploded.png`, alt: "CAD render of the V4 carriage lifted off the rail with one end cap pulled away, showing all 96 balls in four loops of 24", caption: "Carriage lifted off the rail. V4 is 60 mm long, down from 70 mm, with 13% less plastic.", objectFit: "contain" },
-        { id: "tech-iso", src: `${base}/v4-technical-iso.jpg`, alt: "V4 claw in grey-blue technical colours", caption: "Working colours. Grey-blue is printed, silver is bought.", objectFit: "contain" },
-        { id: "section-drive", src: `${base}/v4-section-drive.jpg`, alt: "Section view along the V4 lead screw", caption: "Motor on the left, screw along the bottom, moving jaw in the middle.", objectFit: "contain" },
-        { id: "section-motor", src: `${base}/v4-section-motor.jpg`, alt: "Section view of the V4 motor and mitre gears", caption: "The corner where the motor meets the screw.", objectFit: "contain" },
-        { id: "section-nuts", src: `${base}/v4-section-nuts.jpg`, alt: "Section view of two Acme nuts on the V4 lead screw", caption: "Two nuts instead of one, so the jaw wobbles less.", objectFit: "contain" },
-        { id: "moving-jaw", src: `${base}/v4-moving-jaw.jpg`, alt: "Close-up of the V4 moving jaw and finger dovetail", caption: "The new moving piece. This is the joint that was weak before.", objectFit: "contain" },
-        { id: "iso", src: `${base}/v4-iso.jpg`, alt: "V4 claw in black and red, isometric view", caption: "Same claw in black and red.", objectFit: "contain" },
+        { id: "carriage-exploded", src: `${base}/carriage/05-exploded.png`, alt: "CAD render of the V4 carriage lifted off the rail with one end cap pulled away, showing all 96 balls in four loops of 24", caption: "Carriage lifted off the rail. V4 is 60 mm long, down from 70 mm, with 13% less plastic." },
+        { id: "tech-iso", src: `${base}/v4-technical-iso.jpg`, alt: "V4 claw in grey-blue technical colours", caption: "Working colours. Grey-blue is printed, silver is bought." },
+        { id: "section-drive", src: `${base}/v4-section-drive.jpg`, alt: "Section view along the V4 lead screw", caption: "Motor on the left, screw along the bottom, moving jaw in the middle." },
+        { id: "section-motor", src: `${base}/v4-section-motor.jpg`, alt: "Section view of the V4 motor and mitre gears", caption: "The corner where the motor meets the screw." },
+        { id: "section-nuts", src: `${base}/v4-section-nuts.jpg`, alt: "Section view of two Acme nuts on the V4 lead screw", caption: "Two nuts instead of one, so the jaw wobbles less." },
+        { id: "moving-jaw", src: `${base}/v4-moving-jaw.jpg`, alt: "Close-up of the V4 moving jaw and finger dovetail", caption: "The new moving piece. This is the joint that was weak before." },
+        { id: "iso", src: `${base}/cutouts/v4-iso.webp`, alt: "V4 claw in black and red, isometric view", caption: "Same claw in black and red." },
       ],
     },
     {
@@ -173,9 +177,9 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
       showCaptions: true,
       largeImages: true,
       images: [
-        { id: "sketch-drive", src: `${base}/sketch-01-drive-ideas.jpg`, alt: "Handwritten notes and sketches of the lead screw, motor box and two claw layouts", caption: "October. Working out how the motor turns the screw and how the jaw moves.", objectFit: "contain" },
-        { id: "sketch-ball-grooves", src: `${base}/sketch-02-ball-grooves.jpg`, alt: "Sketched cross-sections of the rail, carriage and steel balls", caption: "How the balls sit between the parts. Rail in black, carriage in purple, balls in blue.", objectFit: "contain" },
-        { id: "sketch-mounts-housing", src: `${base}/sketch-03-mounts-and-housing.jpg`, alt: "CAD screenshots with hand-drawn finger mounts, motor housing and dimensions on top", caption: "Drawing the finger mounts and motor housing right on top of the CAD.", objectFit: "contain" },
+        { id: "sketch-drive", src: `${base}/sketch-01-drive-ideas.jpg`, alt: "Handwritten notes and sketches of the lead screw, motor box and two claw layouts", caption: "October. Working out how the motor turns the screw and how the jaw moves." },
+        { id: "sketch-ball-grooves", src: `${base}/sketch-02-ball-grooves.jpg`, alt: "Sketched cross-sections of the rail, carriage and steel balls", caption: "How the balls sit between the parts. Rail in black, carriage in purple, balls in blue." },
+        { id: "sketch-mounts-housing", src: `${base}/sketch-03-mounts-and-housing.jpg`, alt: "CAD screenshots with hand-drawn finger mounts, motor housing and dimensions on top", caption: "Drawing the finger mounts and motor housing right on top of the CAD." },
       ],
     },
   ],

@@ -1,111 +1,34 @@
-import Link from "next/link";
-import { ArrowLeft, Home } from "lucide-react";
 import type { Project } from "@/types";
-import { getProjectNavigation } from "@/data/projects";
-import { BlueprintFrame } from "@/components/projects/case-study/BlueprintFrame";
-import { ProjectCTA } from "@/components/projects/case-study/ProjectCTA";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageShell } from "@/components/layout/PageShell";
+import { ProjectHero } from "@/components/projects/case-study/ProjectHero";
+import { ProjectSection, SpecList } from "@/components/projects/case-study/ProjectSection";
 
-interface PortfolioProjectPageProps {
-  project: Project;
-}
-
-export function PortfolioProjectPage({ project }: PortfolioProjectPageProps) {
-  const specs = project.specs ?? [];
-  const projectNav = getProjectNavigation(project.slug);
-
+export function PortfolioProjectPage({ project }: { project: Project }) {
   return (
-    <div className="min-h-screen bg-surface-blueprint">
+    <PageShell>
+      <article>
+        <ProjectHero
+          title={project.title}
+          role={project.role}
+          image={{ src: project.card.image, alt: project.card.alt, backdrop: "frame" }}
+        >
+          <p>{project.writeup}</p>
+        </ProjectHero>
 
-      <header className="relative z-10 border-b border-accent-cyan/10 bg-surface-blueprint/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 lg:px-8">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-accent-cyan"
+        <div className="py-4 lg:py-6">
+          <ProjectSection
+            id="architecture"
+            title="Site architecture"
+            intro={project.architectureIntro}
+            layout="beside"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Projects
-          </Link>
-          <Link
-            href="/#home"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-accent-cyan"
-          >
-            <Home className="h-4 w-4" />
-            Home
-          </Link>
+            <SpecList items={project.specs ?? []} />
+          </ProjectSection>
+          <ProjectSection id="stack" title="Stack" layout="beside">
+            <p>{project.stackSummary ?? project.techStack.join(", ")}</p>
+          </ProjectSection>
         </div>
-      </header>
-
-      <main className="relative z-10 mx-auto max-w-5xl px-6 py-12 lg:px-8 lg:py-16">
-        <div className="space-y-4">
-          <h1 className="text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
-            {project.title}
-          </h1>
-          <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs text-text-muted">
-            <span>
-              Role: <span className="text-accent-cyan">{project.role}</span>
-            </span>
-            <span className="text-border-subtle">|</span>
-            <span>
-              Year: <span className="text-accent-cyan">{project.year}</span>
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-12 space-y-10">
-          <section>
-            <SectionHeading title="Writeup" level="subsection" className="mb-4" />
-            {project.writeup ? (
-              <p className="text-[15px] leading-relaxed text-text-muted lg:text-base lg:leading-[1.8]">
-                {project.writeup}
-              </p>
-            ) : (
-              <div className="rounded-lg border border-dashed border-border-strong bg-surface-elevated/30 px-5 py-6">
-                <p className="text-[14px] leading-relaxed text-text-subtle">
-                  Your project writeup goes here, a short paragraph on why you
-                  rebuilt the site, what you optimized for, and what you learned.
-                </p>
-              </div>
-            )}
-          </section>
-
-          <section>
-            <SectionHeading title="Site Architecture" level="subsection" className="mb-4" />
-            <BlueprintFrame variant="panel">
-              {project.architectureIntro && (
-                <p className="spec-panel-intro">{project.architectureIntro}</p>
-              )}
-              <dl className="spec-panel-rows divide-y divide-white/[0.06]">
-                {specs.map((item) => (
-                  <div
-                    key={item.label}
-                    className="spec-panel-row grid gap-1 sm:grid-cols-[minmax(0,11rem)_1fr] sm:items-baseline sm:gap-6"
-                  >
-                    <dt className="text-[10px] font-medium uppercase tracking-[0.1em] text-accent-gold/70">
-                      {item.label}
-                    </dt>
-                    <dd className="text-[14px] leading-[1.6] text-text-primary/92">
-                      {item.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </BlueprintFrame>
-          </section>
-
-          <section>
-            <SectionHeading title="Stack" level="subsection" className="mb-4" />
-            <p className="text-[14px] leading-[1.7] text-text-muted">
-              {project.stackSummary ?? project.techStack.join(", ")}
-            </p>
-          </section>
-        </div>
-
-        <ProjectCTA
-          previousProject={projectNav.previousProject}
-          nextProject={projectNav.nextProject}
-        />
-      </main>
-    </div>
+      </article>
+    </PageShell>
   );
 }

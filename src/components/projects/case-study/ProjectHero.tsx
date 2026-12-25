@@ -1,71 +1,67 @@
-import type { CaseStudyMeta, ExplodedCompareContent } from "@/types/case-study";
-import { BlueprintFrame } from "@/components/projects/case-study/BlueprintFrame";
-import { HeroCollage } from "@/components/projects/case-study/HeroCollage";
-import { ExplodedCompareSlider } from "@/components/projects/case-study/ExplodedCompareSlider";
+import Image from "next/image";
+import type { ProjectHeroImage } from "@/types/case-study";
+import { imageSize } from "@/lib/gallery-layout";
+import { cn } from "@/lib/utils";
 
 interface ProjectHeroProps {
-  meta: CaseStudyMeta;
-  compact?: boolean;
-  explodedCompare?: ExplodedCompareContent;
+  title: string;
+  kicker?: string;
+  /** Plain list of what Colby did on the project */
+  role?: string;
+  image: ProjectHeroImage;
+  children?: React.ReactNode;
 }
 
-export function ProjectHero({ meta, compact, explodedCompare }: ProjectHeroProps) {
+/** Text on the left, one big picture running off the right edge */
+export function ProjectHero({ title, kicker, role, image, children }: ProjectHeroProps) {
+  const isPhoto = !image.backdrop;
+
   return (
-    <section
-      className={
-        compact
-          ? "border-b border-accent-cyan/10 py-10 lg:py-12"
-          : "border-b border-accent-cyan/10 py-12 lg:py-16"
-      }
-    >
-      <div className="space-y-5">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-text-muted/60">
-          {meta.projectType}
-        </p>
+    <header>
+      <div className="lg:grid lg:min-h-[34rem] lg:grid-cols-2">
+        <div className="flex flex-col justify-center px-5 pt-8 pb-10 md:px-10 lg:py-14 lg:pr-14 lg:pl-[max(2.5rem,calc((100vw-82rem)/2+2.5rem))]">
+          {kicker && <p className="mb-3 font-semibold text-paper-muted">{kicker}</p>}
+          <h1 className="display text-[clamp(3.25rem,6.2vw,6rem)]">{title}</h1>
+          <div className="mt-6 space-y-4">{children}</div>
+          {role && (
+            <p className="mt-5 border-t border-line pt-4 text-paper-muted">
+              <span className="font-bold text-paper">My role: </span>
+              {role}
+            </p>
+          )}
+        </div>
 
-        <h1 className="text-2xl font-semibold leading-tight tracking-tight text-text-primary sm:text-3xl lg:text-4xl">
-          {meta.title}
-        </h1>
-
-        {meta.subtitle && (
-          <p className="text-sm leading-relaxed text-text-muted sm:text-base">
-            {meta.subtitle}
-          </p>
-        )}
-
-        {meta.subtitleBullets && meta.subtitleBullets.length > 0 && (
-          <ul className="space-y-1.5 text-sm leading-relaxed text-text-muted sm:text-base">
-            {meta.subtitleBullets.map((bullet) => (
-              <li key={bullet} className="flex items-start gap-2.5">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent-gold/70" />
-                {bullet}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {meta.endEffectorTitle && (
-          <h2 className="pt-1 font-display text-xl font-normal tracking-tight text-accent-gold sm:text-2xl">
-            {meta.endEffectorTitle}
-          </h2>
-        )}
-
-        {meta.toolsSummary && (
-          <p className="text-sm leading-relaxed text-text-muted sm:text-base">
-            {meta.toolsSummary}
-          </p>
-        )}
+        <div
+          className={cn(
+            "relative overflow-hidden",
+            isPhoto && "aspect-[4/3] lg:aspect-auto",
+            image.backdrop === "bay" && "bay grid place-items-center p-[4%]",
+            image.backdrop === "frame" && "bay grid place-items-center p-[7%]",
+            image.backdrop === "dark" && "grid place-items-center px-5 md:px-10 lg:pl-0",
+          )}
+        >
+          {isPhoto ? (
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              preload
+              sizes="(max-width: 1023px) 100vw, 52vw"
+              className="object-cover"
+              style={{ objectPosition: image.position }}
+            />
+          ) : (
+            <Image
+              src={image.src}
+              alt={image.alt}
+              {...imageSize(image.src)}
+              preload
+              sizes="(max-width: 1023px) 100vw, 52vw"
+              className={cn("h-auto max-h-[38rem] w-full object-contain", image.backdrop === "bay" && "on-bay")}
+            />
+          )}
+        </div>
       </div>
-
-      {explodedCompare ? (
-        <ExplodedCompareSlider {...explodedCompare} embedded />
-      ) : (
-        !meta.hideHeroImage && (
-          <BlueprintFrame label="FIG.01, HERO" className={compact ? "mt-8" : "mt-10"}>
-            <HeroCollage meta={meta} compact={compact} />
-          </BlueprintFrame>
-        )
-      )}
-    </section>
+    </header>
   );
 }

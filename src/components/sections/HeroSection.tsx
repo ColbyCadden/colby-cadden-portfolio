@@ -1,75 +1,34 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { heroContent } from "@/data/content";
-import { animationConfig } from "@/config/animation";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { HeroPortraitFrame } from "@/components/sections/HeroPortraitFrame";
 
 export function HeroSection() {
-  const reducedMotion = useReducedMotion();
-  const motionEnabled =
-    animationConfig.scrollReveals &&
-    !(animationConfig.reducedMotionFallback && reducedMotion);
-
-  const fade = (delay: number) =>
-    motionEnabled
-      ? {
-          initial: { opacity: 0, y: 14 },
-          animate: { opacity: 1, y: 0 },
-          transition: {
-            duration: 0.55,
-            ease: [0.25, 0.1, 0.25, 1] as const,
-            delay,
-          },
-        }
-      : // Keep the end state: the server renders the hero hidden, so it must still be shown
-        { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } };
-
-  const programsLine = heroContent.programs.join(" + ");
-
   return (
-    <section id="home" className="border-b border-border-subtle pt-28 pb-12 lg:pt-32 lg:pb-14">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="flex flex-row items-start justify-between gap-5 sm:items-center sm:gap-12">
-          <motion.div {...fade(0)} className="min-w-0 flex-1">
-            <h1 className="font-display text-[2rem] font-normal leading-[1.05] uppercase tracking-[0.03em] text-text-primary sm:text-[2.65rem] lg:text-[3.6rem]">
-              {heroContent.name}
-            </h1>
-
-            <div className="mt-5 h-px w-12 bg-border-strong lg:mt-6 lg:w-24" />
-
-            <p className="mt-5 text-[15px] leading-relaxed text-text-muted lg:mt-6 lg:text-[17px]">
-              {programsLine}
-              <span className="mx-2 text-text-subtle">·</span>
-              {heroContent.school}
-            </p>
-
-            <p className="mt-3 font-display text-lg leading-snug text-text-primary sm:text-xl lg:text-2xl">
-              {heroContent.distinction}
-            </p>
-          </motion.div>
-
-          <motion.div
-            {...fade(0.08)}
-            className="flex shrink-0 justify-end"
-          >
-            <HeroPortraitFrame
-              src={heroContent.portrait}
-              alt="Portrait of Colby Cadden"
-            />
-          </motion.div>
+    <section id="home" className="wrap pt-10 pb-14 lg:pt-20 lg:pb-20">
+      <div className="flex items-center justify-between gap-6 lg:gap-16">
+        <div className="min-w-0">
+          <h1 className="display text-[clamp(3.25rem,9.4vw,8.5rem)] leading-[0.92]">
+            {heroContent.name}
+          </h1>
+          <div className="mt-6 text-paper-muted lg:mt-9 lg:text-xl">
+            <p>{heroContent.programs.join(" + ")}</p>
+            <p>{heroContent.school}</p>
+            <p className="mt-2 text-gold">{heroContent.distinction}</p>
+          </div>
         </div>
-
-        <motion.div
-          {...fade(0.14)}
-          className="mt-8 border-t border-border-subtle pt-7 lg:mt-10 lg:pt-8"
-        >
-          <p className="text-[16px] leading-relaxed text-text-muted sm:text-[17px]">
-            {heroContent.intro}
-          </p>
-        </motion.div>
+        <div className="relative aspect-[4/5] w-32 shrink-0 overflow-hidden rounded-lg sm:w-52 lg:w-[22rem]">
+          <Image
+            src={heroContent.portrait}
+            alt="Portrait of Colby Cadden"
+            fill
+            preload
+            sizes="(max-width: 639px) 130px, (max-width: 1023px) 208px, 352px"
+            className="object-cover object-[50%_25%]"
+          />
+        </div>
       </div>
+      <p className="mt-10 border-t border-line pt-8 lg:mt-16 lg:max-w-[48rem] lg:border-0 lg:pt-0 lg:text-[1.3125rem] lg:leading-relaxed">
+        {heroContent.intro}
+      </p>
     </section>
   );
 }

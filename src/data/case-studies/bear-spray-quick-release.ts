@@ -11,17 +11,15 @@ export const bearSprayQuickReleaseCaseStudy: CaseStudyContent = {
     subtitleBullets: [
       "Team project with Tyson, Daniel, and Bennett.",
     ],
-    status: "Completed prototype",
-    statusTone: "success",
     toolsSummary:
       "We modelled the holder in SolidWorks and printed the prototype in PLA, designing each part to print without supports. The mount attaches to a shoulder strap with Velcro and releases through a dovetail joint.",
     projectType: "ENME 101 · Team mini-project",
-    heroImage: `${base}/prototype-worn-hero.png`,
-    heroAlt: "Prototype bear spray quick-release holder mounted on a backpack shoulder strap",
-    hideHeroImage: true,
+    hero: {
+      src: `${base}/prototype-worn-hero.png`,
+      alt: "Colby wearing the bear spray holder on a backpack shoulder strap",
+      position: "50% 6%",
+    },
   },
-
-  spec: [],
 
   sections: [
     {
@@ -61,41 +59,38 @@ export const bearSprayQuickReleaseCaseStudy: CaseStudyContent = {
           src: `${base}/cad-assembly-front.png`,
           alt: "SolidWorks render of full assembly, front view",
           caption: "Full assembly, front view",
-          objectFit: "contain",
         },
         {
           id: "cad-assembly-iso",
           src: `${base}/cad-assembly-iso.png`,
           alt: "SolidWorks render of assembly, isometric view",
           caption: "Full assembly, isometric view",
-          objectFit: "contain",
         },
         {
           id: "cad-mounting-base",
           src: `${base}/cad-mounting-base.png`,
           alt: "CAD render of mounting base with strap slots and dovetail channel",
           caption: "Mounting base: strap slots and dovetail channel",
-          objectFit: "contain",
         },
         {
           id: "cad-canister-holder",
           src: `${base}/cad-canister-holder.png`,
           alt: "CAD render of canister holder with dovetail rail and weight-reduction cutouts",
           caption: "Canister holder: dovetail rail and weight-reduction cutouts",
-          objectFit: "contain",
         },
         {
           id: "cad-dovetail-section",
           src: `${base}/cad-dovetail-section.png`,
           alt: "Cross-section CAD showing dovetail joint between mounting base and canister holder",
           caption: "Cross-section through the dovetail joint",
-          objectFit: "contain",
         },
       ],
     },
     {
       id: "prototype",
       title: "Real-Life Prototype",
+      largeImages: true,
+      showCaptions: true,
       intro:
         "PLA prototype printed and field-tested on a backpack shoulder strap.",
       images: [

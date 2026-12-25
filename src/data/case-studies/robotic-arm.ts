@@ -9,16 +9,15 @@ export const roboticArmCaseStudy: CaseStudyContent = {
     subtitleBullets: [
       "Working on the end effector accuracy and CAD redesign.",
     ],
-    status: "In progress / prototyping",
     toolsSummary:
       "Every part is modelled in Fusion 360 and 3D printed in PLA. The control code is written in C++ with PlatformIO in VS Code and runs on an ESP32 and an Arduino Nano, with a time-of-flight distance sensor triggering the gripper and servos driving each joint.",
     projectType: "Passion project / mechatronics prototype",
-    heroImage: "/images/projects/robotic-arm/gripper-v1-assembled-front.png",
-    heroAlt: "Fusion 360 render of V1 robotic gripper with VL53L0X sensor",
-    hideHeroImage: true,
+    hero: {
+      src: "/images/projects/robotic-arm/gripper-v4-arm-iso.png",
+      alt: "CAD render of the V4 robotic arm standing on its linear rail",
+      backdrop: "bay",
+    },
   },
-
-  spec: [],
 
   sections: [
     {
@@ -43,22 +42,18 @@ export const roboticArmCaseStudy: CaseStudyContent = {
         {
           src: "/images/projects/robotic-arm/gripper-v1-assembled-front.png",
           alt: "V1 gripper CAD render, assembled front view",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v1-exploded-nano.png",
           alt: "V1 gripper exploded view with Arduino Nano and gear train",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v1-top-down.png",
           alt: "V1 gripper top-down view with MS24 servo and gear linkage",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v1-gear-closeup.png",
           alt: "V1 gripper gear train close-up with MS24 digital servo",
-          objectFit: "contain",
         },
       ],
       spec: [
@@ -82,17 +77,14 @@ export const roboticArmCaseStudy: CaseStudyContent = {
         {
           src: "/images/projects/robotic-arm/gripper-v2-iso.png",
           alt: "V2 gripper CAD render, isometric view with parallel jaws open",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v2-linkage.png",
           alt: "V2 gripper CAD showing rack-and-pinion and four-bar linkage",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v2-front.png",
           alt: "V2 gripper CAD front view with parallel jaw geometry",
-          objectFit: "contain",
         },
       ],
       spec: [
@@ -125,22 +117,18 @@ export const roboticArmCaseStudy: CaseStudyContent = {
         {
           src: "/images/projects/robotic-arm/gripper-v3-arm-front.png",
           alt: "V3 robotic arm CAD, front view with RDS3225 servos and gripper",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v3-arm-iso.png",
           alt: "V3 robotic arm CAD, isometric view of full assembly",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v3-sensor-underside.png",
           alt: "V3 gripper underside showing VL53L0X ToF sensor in the palm",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v3-gripper-iso.png",
           alt: "V3 gripper isometric close-up with gear linkage and serrated jaws",
-          objectFit: "contain",
         },
       ],
       spec: [
@@ -176,27 +164,22 @@ export const roboticArmCaseStudy: CaseStudyContent = {
         {
           src: "/images/projects/robotic-arm/gripper-v4-arm-front.png",
           alt: "V4 robotic arm CAD, front view on linear rail base",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v4-arm-side.png",
           alt: "V4 robotic arm CAD, side profile view",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v4-arm-iso.png",
           alt: "V4 robotic arm CAD, isometric view of full assembly on rail",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v4-gripper-iso.png",
           alt: "V4 gripper isometric close-up with TIMOTHY-engraved base plate",
-          objectFit: "contain",
         },
         {
           src: "/images/projects/robotic-arm/gripper-v4-sensor-closeup.png",
           alt: "V4 gripper isometric close-up showing VL53L0X ToF sensor and linkage",
-          objectFit: "contain",
         },
       ],
       spec: [
@@ -231,9 +214,7 @@ export const roboticArmCaseStudy: CaseStudyContent = {
       type: "video",
       src: "/videos/robotic-arm/gripper-test.mp4",
       alt: "Gripper movement test on V1 prototype",
-      label: "VID.01, GRIPPER TEST",
-      aspectRatio: "portrait",
-      objectFit: "contain",
+      poster: "/images/projects/robotic-arm/gripper-test-poster.jpg",
     },
   ],
 

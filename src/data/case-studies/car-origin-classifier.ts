@@ -8,18 +8,15 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
     title: "Machine Learning kNN Classifier",
     subtitle:
       "ENDG 319 team research project asking whether a car's specifications reveal where it comes from. We trained a k-nearest neighbours (kNN) model on 392 cars from 1970 to 1982 to predict USA, Europe, or Japan from four measurements. It classified 71.4% of unseen cars correctly.",
-    status: "Completed",
-    statusTone: "success",
     toolsSummary:
       "We worked in Python and Jupyter, using pandas to clean the data, Matplotlib and seaborn to plot it, and scikit-learn to scale the data, train the model, and evaluate it.",
     projectType: "ENDG 319 · CURE team project",
-    heroImage: `${base}/weight-vs-mpg.png`,
-    heroAlt:
-      "Scatter plot of weight against fuel efficiency for 392 cars, coloured by origin",
-    hideHeroImage: true,
+    hero: {
+      src: `${base}/weight-vs-mpg.png`,
+      alt: "Scatter plot of weight against fuel efficiency for 392 cars, coloured by origin",
+      backdrop: "dark",
+    },
   },
-
-  spec: [],
 
   sections: [],
 
@@ -32,8 +29,6 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
         alt: "Pairplot of fuel efficiency, horsepower, weight, and acceleration time. American cars extend into the heavy, high-horsepower range while European and Japanese cars overlap in the light, efficient range.",
         caption:
           "Every pair of inputs, coloured by origin. The diagonal shows how each input is distributed.",
-        width: 1600,
-        height: 1375,
       },
     },
     {
@@ -51,8 +46,6 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
         alt: "Training and test accuracy for k from 1 to 30 with MinMaxScaler and StandardScaler. The chosen model, k = 4 with StandardScaler, reaches 71.4 percent test accuracy.",
         caption:
           "Accuracy for each k. The gap between the lines at low k is the model memorizing its training data.",
-        width: 1600,
-        height: 737,
       },
     },
     {
@@ -69,9 +62,6 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
         alt: "Confusion matrix. Actual USA: 50 predicted USA, 6 Europe, 1 Japan. Actual Europe: 8 USA, 12 Europe, 4 Japan. Actual Japan: 4 USA, 5 Europe, 8 Japan.",
         caption:
           "Predictions for the 98 test cars. Each row is a car's actual origin, and the diagonal is correct.",
-        width: 1325,
-        height: 993,
-        narrow: true,
       },
     },
     {

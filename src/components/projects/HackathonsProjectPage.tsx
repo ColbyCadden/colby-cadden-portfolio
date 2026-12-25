@@ -1,210 +1,112 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, Home } from "lucide-react";
 import type { Project } from "@/types";
 import type { HackathonEntry } from "@/types/hackathon";
 import { hackathons } from "@/data/hackathons";
-import { getProjectNavigation } from "@/data/projects";
-import { ProjectCTA } from "@/components/projects/case-study/ProjectCTA";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageShell } from "@/components/layout/PageShell";
+import { Gallery } from "@/components/media/Gallery";
+import { ProjectHero } from "@/components/projects/case-study/ProjectHero";
+import { BulletList } from "@/components/projects/case-study/ProjectSection";
 import { FirstPlaceMedal } from "@/components/ui/FirstPlaceMedal";
 import { SecondPlaceMedal } from "@/components/ui/SecondPlaceMedal";
-import { cn } from "@/lib/utils";
 
-interface HackathonsProjectPageProps {
-  project: Project;
-}
-
-function HackathonBadge({ entry }: { entry: HackathonEntry }) {
-  if (entry.badgeVariant !== "award" && entry.badgeVariant !== "runner-up") {
-    return null;
-  }
-
-  const Medal = entry.badgeVariant === "award" ? FirstPlaceMedal : SecondPlaceMedal;
+function HackathonSection({ entry }: { entry: HackathonEntry }) {
+  const Medal =
+    entry.badgeVariant === "award"
+      ? FirstPlaceMedal
+      : entry.badgeVariant === "runner-up"
+        ? SecondPlaceMedal
+        : null;
 
   return (
-    <div className="flex shrink-0 flex-col items-center" title={entry.badge}>
-      <Medal size="lg" className="drop-shadow-[0_4px_14px_rgba(0,0,0,0.4)]" />
-      <span className="sr-only">{entry.badge}</span>
-    </div>
-  );
-}
-
-function DetailBlock({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <h3 className="text-[10px] font-medium uppercase tracking-[0.12em] text-accent-gold/70">
-        {title}
-      </h3>
-      <div className="mt-2">{children}</div>
-    </div>
-  );
-}
-
-function HackathonCard({ entry }: { entry: HackathonEntry }) {
-  return (
-    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface-elevated/25">
-      <header className="border-b border-border-subtle px-5 py-4 sm:px-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="text-lg font-semibold tracking-tight text-text-primary sm:text-xl">
-              {entry.name}
-            </h2>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">
-              {entry.event}
-            </p>
-            <p className="mt-1 text-[12px] text-text-subtle">{entry.year}</p>
+    <section id={entry.id} className="wrap pb-14 lg:pb-20">
+      <div className="grid border-t border-line pt-14 lg:pt-20 gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="leading-snug">
+          <div className="flex items-start gap-4">
+            {Medal && (
+              <div className="shrink-0" title={entry.badge}>
+                <Medal size="lg" />
+                <span className="sr-only">{entry.badge}</span>
+              </div>
+            )}
+            <div>
+              <h2 className="text-xl font-bold">{entry.name}</h2>
+              <p className="mt-1 text-paper-muted">{entry.event}</p>
+            </div>
           </div>
-          {(entry.badgeVariant === "award" || entry.badgeVariant === "runner-up") && (
-            <HackathonBadge entry={entry} />
+          <p className="mt-5 text-base">
+            <span className="font-bold">Team: </span>
+            {entry.team.join(", ")}
+          </p>
+          {entry.sponsors && (
+            <p className="mt-3 text-base text-paper-muted">{entry.sponsors}</p>
           )}
         </div>
-        {entry.sponsors && (
-          <p className="mt-3 text-[12px] leading-relaxed text-text-subtle">
-            {entry.sponsors}
-          </p>
-        )}
-      </header>
 
-      <div className="flex flex-1 flex-col gap-5 px-5 py-5 sm:px-6">
-        {entry.images && entry.images.length > 0 && (
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {entry.images.map((image) => (
-              <div
-                key={image.src}
-                className="relative aspect-[4/3] overflow-hidden rounded-md border border-border-subtle/70 bg-surface-elevated/15"
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  className={cn(
-                    "object-cover",
-                    image.objectPosition === "left" && "object-left",
-                    image.objectPosition === "right" && "object-right",
-                  )}
-                  sizes="(max-width: 640px) 50vw, 240px"
-                />
-              </div>
-            ))}
-          </div>
-        )}
-
-        <DetailBlock title="Project">
-          <p className="text-[14px] font-medium text-text-primary">
-            {entry.projectName}
-          </p>
-          <p className="mt-2 text-[14px] leading-relaxed text-text-muted">
-            {entry.summary}
-          </p>
-        </DetailBlock>
-
-        <DetailBlock title="Role">
-          <ul className="space-y-1.5">
-            {entry.role.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-2.5 text-[13px] leading-relaxed text-text-muted"
-              >
-                <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-accent-cyan/60" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </DetailBlock>
-
-        <DetailBlock title="Team">
-          <p className="text-[13px] leading-relaxed text-text-muted">
-            {entry.team.join(" · ")}
-          </p>
-        </DetailBlock>
-
-        <DetailBlock title="Technical Focus">
-          <p className="text-[13px] leading-relaxed text-text-muted">
-            {entry.technicalSummary ?? entry.technicalFocus.join(", ")}
-          </p>
-        </DetailBlock>
-
-        <DetailBlock title="Key Contributions">
-          <ul className="space-y-1.5">
-            {entry.contributions.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-2.5 text-[13px] leading-relaxed text-text-muted"
-              >
-                <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-accent-cyan/60" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </DetailBlock>
-
-        <DetailBlock title="Result">
-          <p className="text-[13px] leading-relaxed text-text-primary/90">
+        <div>
+          <h3 className="display h-part">{entry.projectName}</h3>
+          <p className="mt-5">{entry.summary}</p>
+          <p className="mt-5 border-t border-line pt-4 text-xl leading-snug font-bold">
             {entry.result}
           </p>
-        </DetailBlock>
+        </div>
       </div>
-    </article>
+
+      {entry.images && entry.images.length > 0 && (
+        <Gallery
+          images={entry.images}
+          desktopRatio={4}
+          className="mt-10 lg:mt-12"
+        />
+      )}
+
+      <div className="mt-10 grid gap-x-14 gap-y-9 lg:mt-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div>
+          <h4 className="mb-3 text-xl font-bold">Key contributions</h4>
+          <BulletList items={entry.contributions} />
+        </div>
+        <div className="space-y-9">
+          <div>
+            <h4 className="mb-3 text-xl font-bold">Role</h4>
+            <BulletList items={entry.role} />
+          </div>
+        </div>
+        <div className="lg:col-span-2">
+          <h4 className="mb-3 text-xl font-bold">Technical focus</h4>
+          <p>{entry.technicalSummary ?? entry.technicalFocus.join(", ")}</p>
+        </div>
+      </div>
+    </section>
   );
 }
 
-export function HackathonsProjectPage({ project }: HackathonsProjectPageProps) {
-  const projectNav = getProjectNavigation(project.slug);
-
+export function HackathonsProjectPage({ project }: { project: Project }) {
   return (
-    <div className="min-h-screen bg-surface-blueprint">
-
-      <header className="relative z-10 border-b border-accent-cyan/10 bg-surface-blueprint/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 lg:px-8">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-accent-cyan"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Projects
-          </Link>
-          <Link
-            href="/#home"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-accent-cyan"
-          >
-            <Home className="h-4 w-4" />
-            Home
-          </Link>
-        </div>
-      </header>
-
-      <main className="relative z-10 mx-auto max-w-5xl px-6 py-12 lg:px-8 lg:py-16">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
-            {project.title}
-          </h1>
-        </div>
-
-        <section className="mt-10" aria-label="Hackathon entries">
-          <SectionHeading
-            title="Competitions"
-            level="subsection"
-            className="mb-6"
-          />
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
+    <PageShell>
+      <article>
+        <ProjectHero
+          title={project.title}
+          image={{
+            src: "/images/projects/hackathons/team-second-place.jpg",
+            alt: "The CityLink team on stage after placing second at the IEEE Industry Hackathon",
+          }}
+        >
+          <ul className="rule-list">
             {hackathons.map((entry) => (
-              <HackathonCard key={entry.id} entry={entry} />
+              <li key={entry.id} className="py-3.5 leading-snug first:pt-0 last:pb-0">
+                <p className="text-xl font-bold">{entry.name}</p>
+                <p className="mt-0.5 text-paper-muted">
+                  {entry.badgeVariant === "build" ? "24-hour build" : entry.badge}, {entry.projectName}
+                </p>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </ProjectHero>
 
-        <ProjectCTA
-          previousProject={projectNav.previousProject}
-          nextProject={projectNav.nextProject}
-        />
-      </main>
-    </div>
+        <div className="pt-10 lg:pt-14">
+          {hackathons.map((entry) => (
+            <HackathonSection key={entry.id} entry={entry} />
+          ))}
+        </div>
+      </article>
+    </PageShell>
   );
 }

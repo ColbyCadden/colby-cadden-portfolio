@@ -27,8 +27,9 @@ export const projects: Project[] = [
       "/images/projects/ssrt-claw/v2-exploded.jpg",
     ],
     card: {
-      image: "/images/projects/ssrt-claw/v4-hero.jpg",
+      image: "/images/projects/ssrt-claw/cutouts/v4-iso.webp",
       alt: "CAD render of the rover claw with two red fingers on a lead screw",
+      backdrop: "bay",
       blurb: "Lead-screw claw for our rover's robotic arm.",
     },
     home: {
@@ -45,7 +46,7 @@ export const projects: Project[] = [
     title: "Sensor-Activated Robotic Arm",
     tagline: "Iterative mechatronics prototyping",
     description:
-      "In-progress robotic arm prototype focused on end-effector accuracy, torque limits, and mechanical iteration across V1–V3 builds.",
+      "In-progress robotic arm prototype focused on end-effector accuracy, torque limits, and mechanical iteration across V1–V4 builds.",
     tags: ["Robotics", "CAD", "Embedded"],
     thumbnail: "/images/projects/robotic-arm/gripper-v4-arm-iso.png",
     heroImage: "/images/projects/robotic-arm/gripper-v1-exploded-nano.png",
@@ -74,6 +75,9 @@ export const projects: Project[] = [
     card: {
       image: "/images/projects/robotic-arm/gripper-v4-arm-iso.png",
       alt: "CAD render of the V4 robotic arm and gripper",
+      backdrop: "bay",
+      objectFit: "cover",
+      position: "78% 50%",
       blurb: "3D printed arm with a sensor-triggered gripper.",
     },
     home: {
@@ -197,7 +201,11 @@ export const projects: Project[] = [
     ],
     card: {
       image: "/images/projects/hackathons/dashboard-presentation-closeup.jpg",
-      alt: "Presenting on stage with a microphone at the IEEE Industry Hackathon",
+      alt: "Speaking into a microphone on stage at the IEEE Industry Hackathon",
+      position: "50% 30%",
+      secondImage: "/images/projects/hackathons/team.png",
+      secondAlt: "The G-Hacks team holding their first-place certificates",
+      secondPosition: "50% 57%",
       blurb: "First place at GeoHacks, second at the IEEE Industry Hackathon.",
     },
     home: {
@@ -312,8 +320,9 @@ export const projects: Project[] = [
       "The site is written in TypeScript with Next.js, styled with Tailwind CSS, animated with Framer Motion, and deployed on Vercel.",
     images: [],
     card: {
-      image: "/images/projects/portfolio-rebuild/home-square.png",
+      image: "/images/projects/portfolio-rebuild/home-2026-12.png",
       alt: "Home page of this website",
+      position: "0% 0%",
       blurb: "This site, built with Next.js and TypeScript.",
     },
     home: {
@@ -329,55 +338,26 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-export interface ProjectNavLink {
-  slug: string;
-  title: string;
-  href: string;
-}
-
-export function getProjectNavigation(slug: string): {
-  previousProject?: ProjectNavLink;
-  nextProject?: ProjectNavLink;
-} {
-  const index = projects.findIndex((project) => project.slug === slug);
-  if (index < 0) return {};
-
-  const toLink = (project: Project): ProjectNavLink => ({
-    slug: project.slug,
-    title: project.title,
-    href: `/projects/${project.slug}`,
-  });
-
-  return {
-    previousProject: index > 0 ? toLink(projects[index - 1]) : undefined,
-    nextProject:
-      index < projects.length - 1 ? toLink(projects[index + 1]) : undefined,
-  };
-}
-
 export function toHomePreview(project: Project): ProjectHomePreview {
   return {
     slug: project.slug,
     title: project.title,
     shortText: project.home.shortText,
     href: `/projects/${project.slug}`,
-    thumbnail: project.thumbnail,
-    layout: project.home.layout,
-    secondaryImage: project.home.secondaryImage,
-    secondaryPosition: project.home.secondaryPosition,
-    splitImage: project.home.splitImage,
     resultLine: project.home.resultLine,
   };
 }
 
 /** Large previews on the home page, in order */
-const highlightedSlugs = ["ssrt-claw", "hackathons", "robotic-arm"];
+const highlightedSlugs = ["ssrt-claw", "hackathons"];
 
-/** Row of three small square cards on the home page */
+/** Scrolling row on the home page */
 const moreSlugs = [
+  "robotic-arm",
   "car-origin-classifier",
   "waterborne-rescue-vessel",
   "bear-spray-quick-release",
+  "portfolio-rebuild",
 ];
 
 function pickProjects(slugs: string[]): Project[] {
