@@ -5,6 +5,8 @@ export interface Picture {
 }
 
 export interface Shot extends Picture {
+  /** A silent looping clip. src is then the still shown before it plays. */
+  video?: string;
   /** Part of a photo to keep in view when it is cropped, like "50% 30%" */
   position?: string;
   /** "whole" never crops it. "fill" keeps a white screenshot from being treated as a render. */

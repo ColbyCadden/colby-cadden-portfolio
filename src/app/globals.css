@@ -497,12 +497,16 @@ dd {
   border-radius: 0.5rem;
 }
 
+.picture.is-clip {
+  aspect-ratio: 1;
+}
+
 @media (max-width: 1023px) {
   .pictures.is-row > li:first-child {
     grid-column: span 2;
   }
 
-  .pictures.is-row > li:first-child .picture {
+  .pictures.is-row > li:first-child .picture:not(.is-clip) {
     aspect-ratio: 16 / 10;
   }
 

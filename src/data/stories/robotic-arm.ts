@@ -103,6 +103,26 @@ export const roboticArm: Story = {
           },
         ],
       },
+      below: [
+        {
+          video: "/videos/robotic-arm/sensor-test.mp4",
+          src: `${img}/sensor-test-poster.jpg`,
+          alt: "A hand moving over a distance sensor while a red servo turns",
+          caption: "Testing the sensor and a servo on my desk. The servo follows my hand.",
+        },
+        {
+          video: "/videos/robotic-arm/gripper-moving.mp4",
+          src: `${img}/gripper-moving-poster.jpg`,
+          alt: "A blue printed gripper opening and closing",
+          caption: "A printed gripper opening and closing.",
+        },
+        {
+          video: "/videos/robotic-arm/motion-study.mp4",
+          src: `${img}/motion-study-poster.jpg`,
+          alt: "The arm bending and gripping in a Fusion 360 motion study",
+          caption: "Working out how the arm should move in Fusion 360.",
+        },
+      ],
     },
     {
       id: "versions",
