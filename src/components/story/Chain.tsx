@@ -23,16 +23,3 @@ export function Chain({ items }: { items: string[] }) {
     </Stage>
   );
 }
-
-/** The icons on their own, for a small preview */
-export function ChainIcons() {
-  return (
-    <span className="stage-dark absolute inset-0 flex flex-wrap place-content-center gap-3">
-      {icons.map((Icon, index) => (
-        <span key={index} className="chain-icon">
-          <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
-        </span>
-      ))}
-    </span>
-  );
-}

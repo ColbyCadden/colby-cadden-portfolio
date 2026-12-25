@@ -1,29 +1,20 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { StoryVersion } from "@/types/story";
 import { ShotImage } from "@/components/story/ShotImage";
 import { Stage } from "@/components/story/Stage";
-import { partOf, type Drive } from "@/components/story/drive";
 import { cn } from "@/lib/utils";
 
-/** Drag along the line, or press a version, to see how the design changed */
-export function Versions({
-  versions,
-  sizes,
-  drive,
-}: {
+interface VersionsProps {
   versions: StoryVersion[];
   sizes: string;
-  drive?: Drive;
-}) {
-  const last = versions.length - 1;
-  const [active, setActive] = useState(drive ? 0 : last);
+}
 
-  useEffect(
-    () => drive?.follow((progress) => setActive(partOf(progress, versions.length))),
-    [drive, versions.length],
-  );
+/** Drag along the line, or press a version, to see how the design changed */
+export function Versions({ versions, sizes }: VersionsProps) {
+  const last = versions.length - 1;
+  const [active, setActive] = useState(last);
 
   return (
     <Stage
@@ -65,13 +56,11 @@ export function Versions({
                   className={cn("timeline-label min-h-11", index === active && "is-active")}
                 >
                   <span className="display block text-[1.75rem]">{version.label}</span>
-                  {version.date && (
-                    <span className="mt-1 block text-[0.9375rem] leading-tight">{version.date}</span>
-                  )}
                 </button>
               </li>
             ))}
           </ol>
+          {/* All lines share one spot, so the page doesn't move when they change */}
           <div className="mt-2 grid leading-snug">
             {versions.map((version, index) => (
               <p

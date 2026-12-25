@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { homeMoreProjects, homeProjectPreviews } from "@/data/projects";
-import { hackathons } from "@/data/hackathons";
 import { projectsContent } from "@/data/content";
 import { ProjectCarousel } from "@/components/projects/ProjectCarousel";
 
@@ -35,10 +34,7 @@ export function ProjectsSection() {
 
 function ClawProject() {
   return (
-    <Link
-      href={claw.href}
-      className="group grid items-center gap-x-16 gap-y-6 lg:grid-cols-[2fr_3fr]"
-    >
+    <Link href={claw.href} className="group grid items-center gap-x-16 gap-y-6 lg:grid-cols-[2fr_3fr]">
       <div className="max-lg:order-2">
         <h3 className={projectTitle}>{claw.title}</h3>
         <p className="mt-1 text-gold">{claw.resultLine}</p>
@@ -70,10 +66,13 @@ const hackathonPhotos = [
   },
 ];
 
-function HackathonProject() {
-  const order = ["geohacks-2026", "ieee-industry-hackathon-2026", "cursor-2026"];
-  const entries = order.flatMap((id) => hackathons.find((entry) => entry.id === id) ?? []);
+const hackathonResults = [
+  { name: "GeoHacks 2026", result: "1st Place" },
+  { name: "IEEE Industry Hackathon 2026", result: "2nd Place" },
+  { name: "Cursor 2026 Hackathon", result: "24-hour build" },
+];
 
+function HackathonProject() {
   return (
     <Link
       href={hackathonPreview.href}
@@ -96,12 +95,10 @@ function HackathonProject() {
       <div>
         <h3 className={projectTitle}>{hackathonPreview.title}</h3>
         <ul className="rule-list mt-5">
-          {entries.map((entry) => (
-            <li key={entry.id} className="flex flex-wrap justify-between gap-x-6 py-2.5 first:pt-0">
-              <span className="font-medium">{entry.name}</span>
-              <span className="text-paper-muted">
-                {entry.badge === "24-Hour Build" ? "24-hour build" : entry.badge}
-              </span>
+          {hackathonResults.map(({ name, result }) => (
+            <li key={name} className="flex flex-wrap justify-between gap-x-6 py-2.5 first:pt-0">
+              <span className="font-medium">{name}</span>
+              <span className="text-paper-muted">{result}</span>
             </li>
           ))}
         </ul>

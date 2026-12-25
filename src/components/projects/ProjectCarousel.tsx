@@ -9,15 +9,17 @@ import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
 const SPEED = 75; // pixels per second
+const HOVER_SPEED = 45;
 const COPIES = [0, 1, 2];
 
 const arrow =
   "grid h-11 w-11 place-items-center text-paper-muted transition-colors hover:text-paper";
 
-/** Row of projects that keeps drifting sideways. Hovering, swiping or tabbing in holds it still. */
+/** Row of projects that keeps drifting sideways. It slows down under the mouse, and holds still for swiping and tabbing in. */
 export function ProjectCarousel({ projects }: { projects: Project[] }) {
   const track = useRef<HTMLUListElement>(null);
   const held = useRef(false);
+  const hovered = useRef(false);
   const resumeAt = useRef(0);
   const [playing, setPlaying] = useState(true);
 
@@ -36,6 +38,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
     let frame = 0;
     let last = 0;
     let position = element.scrollLeft;
+    let speed = SPEED;
     let visible = false;
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -48,7 +51,9 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
       if (!visible || held.current || now < resumeAt.current) {
         position = element.scrollLeft;
       } else {
-        position += (SPEED * elapsed) / 1000;
+        // Ease between the two speeds, so it never jumps
+        speed += ((hovered.current ? HOVER_SPEED : SPEED) - speed) * Math.min(1, elapsed / 220);
+        position += (speed * elapsed) / 1000;
         const width = lap();
         if (width > 0 && position >= width) position -= width;
         element.scrollLeft = position;
@@ -97,16 +102,16 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
       <ul
         ref={track}
         onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") held.current = true;
+          if (event.pointerType === "mouse") hovered.current = true;
         }}
         onPointerLeave={() => {
-          held.current = false;
+          hovered.current = false;
         }}
         onTouchStart={() => wait(60000)}
         onTouchEnd={() => wait(2500)}
         onTouchCancel={() => wait(2500)}
-        onFocus={() => {
-          held.current = true;
+        onFocus={(event) => {
+          held.current = event.target.matches(":focus-visible");
         }}
         onBlur={() => {
           held.current = false;

@@ -1,12 +1,5 @@
 @import "tailwindcss";
 
-/* Beside each other on big screens, and on phones turned sideways */
-@custom-variant wide {
-  @media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) {
-    @slot;
-  }
-}
-
 /*
   Near-black page, warm white text and one gold accent. The light "bay" is the
   studio backdrop of the CAD renders. Red only marks what went wrong.
@@ -161,62 +154,6 @@ dd {
 
   .rule-list > * + * {
     border-top: 1px solid var(--line);
-  }
-}
-
-/*
-  Pictures at their real shape. Phones get one row to swipe through. Bigger
-  screens get rows that add up to the full width, from the Gallery component.
-*/
-.gallery {
-  --gap: 0.75rem;
-  display: flex;
-  gap: var(--gap);
-}
-
-@media (max-width: 767px) {
-  .gallery {
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
-    overflow-x: auto;
-    scroll-padding-inline: 1.25rem;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .gallery::-webkit-scrollbar {
-    display: none;
-  }
-
-  .gallery > li {
-    flex: none;
-    width: min(calc(var(--shape) * 15rem), 80vw);
-    scroll-snap-align: start;
-  }
-
-  .gallery > li:only-of-type {
-    width: min(calc(var(--shape) * 24rem), 100%);
-  }
-
-  .gallery > li[aria-hidden] {
-    display: none;
-  }
-}
-
-@media (min-width: 768px) {
-  .gallery {
-    flex-wrap: wrap;
-    row-gap: 1.25rem;
-  }
-
-  .gallery > li {
-    width: var(--d);
-  }
-
-  .gallery > li[aria-hidden] {
-    width: 100%;
-    height: 0;
-    margin-top: -1.25rem;
   }
 }
 
@@ -391,23 +328,6 @@ dd {
   color: var(--paper);
 }
 
-.timeline-panel {
-  padding-top: 2rem;
-  animation: timeline-panel 320ms ease-out;
-}
-
-@keyframes timeline-panel {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .timeline-panel {
-    padding-top: 2.75rem;
-  }
-}
-
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -417,20 +337,16 @@ dd {
 }
 
 
-/* A picture, animation or demo with its strip of controls. Fills its parent unless it gets a shape. */
+/* A picture, animation or demo with its strip of controls */
 .stage {
-  display: flex;
-  height: 100%;
   min-width: 0;
-  flex-direction: column;
 }
 
 .stage-view {
   position: relative;
-  flex: 1 1 0;
-  min-height: 0;
   overflow: hidden;
   border-radius: 0.5rem;
+  aspect-ratio: var(--phone-shape);
 }
 
 .stage-dark {
@@ -443,19 +359,6 @@ dd {
   align-items: center;
   gap: 1rem;
   padding-top: 0.75rem;
-}
-
-.stage-shaped {
-  --shape: var(--phone-shape);
-}
-
-.stage-shaped .stage {
-  height: auto;
-}
-
-.stage-shaped .stage-view {
-  flex: none;
-  aspect-ratio: var(--shape);
 }
 
 .pop {
@@ -498,384 +401,188 @@ dd {
   color: var(--gold);
 }
 
-/* Heading that opens */
-.fold summary {
-  list-style: none;
+/* Top of a project page: the picture fills the width and fades out behind the words */
+.hero {
+  --side: 1.25rem;
+  position: relative;
+  display: grid;
+  overflow: hidden;
 }
 
-.fold summary::-webkit-details-marker {
-  display: none;
+.hero-picture {
+  position: absolute;
+  inset: 0;
 }
 
-.fold-sign {
-  transition: rotate 200ms;
+.hero-picture img.object-contain {
+  bottom: auto !important;
+  height: 15rem !important;
 }
 
-.fold[open] > summary .fold-sign {
-  rotate: 45deg;
+/* Photos stay clear of the words, so nobody ends up behind them */
+.hero-picture img.object-cover {
+  bottom: auto !important;
+  height: 17.5rem !important;
+  mask-image: linear-gradient(#000 60%, transparent);
 }
 
-.fold summary:hover .fold-sign {
-  color: var(--paper);
+.hero-words {
+  position: relative;
+  min-width: 0;
+  align-self: end;
+  margin-top: 10.5rem;
+  padding: 5.5rem var(--side) 1.5rem;
+  background: linear-gradient(
+    to top,
+    var(--ground),
+    rgb(15 14 13 / 0.88) calc(100% - 5.5rem),
+    transparent
+  );
 }
 
-@supports (interpolate-size: allow-keywords) {
-  .fold {
-    interpolate-size: allow-keywords;
+@media (min-width: 768px) {
+  .hero {
+    --side: max(2.5rem, calc((100vw - 82rem) / 2 + 2.5rem));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-picture img.object-contain,
+  .hero-picture img.object-cover {
+    height: 27rem !important;
   }
 
-  .fold::details-content {
-    height: 0;
-    /* Picture rows may still run to the edge of the screen */
-    overflow: visible clip;
-    transition:
-      height 300ms ease,
-      content-visibility 300ms allow-discrete;
-  }
-
-  .fold[open]::details-content {
-    height: auto;
+  .hero-words {
+    margin-top: 21rem;
   }
 }
 
-/* Layout 1: chapters */
-.chapter-title {
+@media (min-width: 1024px) {
+  .hero {
+    min-height: clamp(32rem, calc((100svh - 4rem) * 0.84), 46rem);
+  }
+
+  .hero-picture img.object-contain {
+    right: 0 !important;
+    left: auto !important;
+    width: 56% !important;
+    height: 100% !important;
+  }
+
+  .hero-picture img.object-cover {
+    right: 0 !important;
+    left: auto !important;
+    width: 58% !important;
+    height: 100% !important;
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
+
+  .hero-words {
+    display: grid;
+    width: 64%;
+    align-self: stretch;
+    align-content: center;
+    margin-top: 0;
+    padding: 3rem 16% 3rem var(--side);
+    background: linear-gradient(to right, var(--ground), rgb(15 14 13 / 0.88) 72%, transparent);
+  }
+}
+
+/* One part of a project: picture beside its title and text, with "More" opening below both */
+.part-title {
   margin-bottom: 1rem;
 }
 
-.chapter-text {
+.part-text {
   margin-top: 0.75rem;
 }
 
-@media (min-width: 1024px) {
-  .stage-shaped {
-    --shape: var(--wide-shape);
-  }
-
-  .chapter {
-    display: grid;
-    grid-template-areas:
-      "picture title"
-      "picture text";
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: 1fr 1.2fr;
-    column-gap: 4rem;
-  }
-
-  .chapter.is-flipped {
-    grid-template-areas:
-      "title picture"
-      "text picture";
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-
-  .chapter-media {
-    grid-area: picture;
-  }
-
-  .chapter-title {
-    grid-area: title;
-    align-self: end;
-  }
-
-  .chapter-text {
-    grid-area: text;
-    margin-top: 0;
-  }
+.more {
+  margin-top: 1rem;
+  border-radius: 0.5rem;
+  background: var(--raised);
+  padding: 1.5rem 1.25rem 0.75rem;
+  overflow: clip;
+  animation: more 260ms ease-out;
 }
 
-/* Layouts that fill the screen leave room for the menu */
-:root {
-  --screen: calc(100svh - 4rem - var(--preview-bar, 0px));
-}
-
-/* Layout 2: slides */
-.deck {
-  display: flex;
-  height: max(32rem, var(--screen));
-  flex-direction: column;
-}
-
-.deck-slide {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  flex: none;
-  flex-direction: column;
-  gap: 1rem;
-  overflow-y: auto;
-  padding: 0.25rem 1.25rem 0.5rem;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-}
-
-.deck-media {
-  position: relative;
-  min-height: 15rem;
-  flex: 1;
-}
-
-@variant wide {
-  .deck {
-    height: max(18rem, var(--screen));
-  }
-
-  .deck-slide {
-    flex-direction: row;
-    align-items: center;
-    gap: clamp(1.5rem, 5vw, 4.5rem);
-    padding: 0.5rem max(2.5rem, calc((100vw - 82rem) / 2 + 2.5rem));
-  }
-
-  .deck-media {
-    height: 100%;
-    min-height: 0;
-    max-height: 46rem;
-    flex: 7;
-  }
-
-  .deck-text {
-    flex: 5;
-  }
-}
-
-/* Layout 3: the picture stays, the words scroll */
-.pin {
-  --stage: calc(var(--screen) * 0.56);
-}
-
-.pin-stage {
-  position: sticky;
-  z-index: 10;
-  top: 4rem;
-  height: var(--stage);
-  background: var(--ground);
-}
-
-/* Words fade out under the picture instead of being cut off */
-.pin-stage::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  height: 1rem;
-  background: linear-gradient(var(--ground), transparent);
-  pointer-events: none;
-}
-
-.pin-step {
-  height: calc(var(--length) * var(--screen));
-}
-
-.pin-words {
-  position: sticky;
-  top: calc(4rem + var(--stage));
-  padding-block: 1.25rem 1rem;
-}
-
-.pin-step:last-child {
-  height: calc((var(--length) - 0.2) * var(--screen));
-}
-
-@variant wide {
-  .pin {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(1.5rem, 5vw, 4.5rem);
-  }
-
-  .pin-stage {
-    height: var(--screen);
-    grid-column: 2;
-    grid-row: 1;
-    padding-block: 1.5rem 2rem;
-  }
-
-  .pin-stage::after {
-    content: none;
-  }
-
-  .pin-text {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .pin-words {
-    top: calc(4rem + var(--screen) * 0.28);
-    padding-block: 0 5rem;
-  }
-}
-
-/* Layout 4: one screen */
-.one-screen {
-  padding-top: 1rem;
-}
-
-.one-screen-tabs {
-  position: relative;
-  display: flex;
-  gap: 0.5rem;
-  margin: 1.25rem -1.25rem 0.75rem;
-  padding: 0.25rem 1.25rem;
-  overflow-x: auto;
-}
-
-.one-screen-stage {
-  height: clamp(21rem, calc(var(--screen) * 0.58), 34rem);
-}
-
-.one-screen-text {
-  padding-top: 1rem;
-}
-
-@media (min-width: 1024px) {
-  .one-screen {
-    display: grid;
-    min-height: min(var(--screen), 52rem);
-    grid-template-areas:
-      "head stage"
-      "tabs stage"
-      "text stage";
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: 4rem;
-    padding-block: 2rem 1rem;
-  }
-
-  .one-screen-head {
-    grid-area: head;
-  }
-
-  .one-screen-tabs {
-    grid-area: tabs;
-    flex-wrap: wrap;
-    margin: 2.5rem 0 1.75rem;
-    padding: 0;
-  }
-
-  .one-screen-stage {
-    height: auto;
-    min-height: 32rem;
-    grid-area: stage;
-  }
-
-  .one-screen-text {
-    grid-area: text;
-    padding-top: 0;
-  }
-}
-
-/* Layout 5: board of pictures and the sheet they open in */
-.board {
+.more-pictures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 0.875rem;
-  margin-top: 1.75rem;
+  gap: 1.25rem 0.875rem;
 }
 
-.board-picture {
+.more-picture {
   position: relative;
   display: block;
   width: 100%;
-  min-height: 0;
-  flex: 1;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 0.5rem;
 }
 
-.board > li:first-child {
-  grid-column: span 2;
-}
-
-.board > li:first-child .board-picture {
-  aspect-ratio: 16 / 10;
-}
-
-.board[data-count="4"] > li:last-child {
-  grid-column: span 2;
-}
-
-.board[data-count="4"] > li:last-child .board-picture {
-  aspect-ratio: 16 / 9;
-}
-
-@media (min-width: 1024px) {
-  .board {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(2, 21rem);
-    gap: 1.75rem 1.5rem;
-    margin-top: 3rem;
-  }
-
-  .board .board-picture {
-    aspect-ratio: auto !important;
-  }
-
-  .board > li:first-child {
-    grid-row: span 2;
-  }
-
-  .board[data-count="3"] > li:not(:first-child) {
+@media (max-width: 1023px) {
+  .more-pictures > li:last-child:nth-child(odd) {
     grid-column: span 2;
   }
-}
 
-.sheet {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  background: var(--ground);
-  color: var(--paper);
-}
-
-.sheet::backdrop {
-  background: rgb(0 0 0 / 0.75);
-}
-
-.sheet-body {
-  min-height: 0;
-  flex: 1;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 1.25rem;
-}
-
-.sheet-media {
-  height: clamp(19rem, 48dvh, 34rem);
-}
-
-.sheet-text {
-  padding-top: 1.25rem;
+  .more-pictures > li:last-child:nth-child(odd) .more-picture {
+    aspect-ratio: 16 / 10;
+  }
 }
 
 @media (min-width: 1024px) {
-  .sheet {
-    width: min(88vw, 82rem);
-    height: min(86dvh, 48rem);
-    margin: auto;
-    border: 1px solid var(--line);
+  .more-pictures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 
-  .sheet-body {
+  /* One or two pictures get more room */
+  .more-pictures:not(:has(> li:nth-child(3))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@keyframes more {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage-view {
+    aspect-ratio: var(--wide-shape);
+  }
+
+  .part {
     display: grid;
+    grid-template-areas:
+      "picture title"
+      "picture text"
+      "more more";
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
-    gap: 3.5rem;
-    padding: 2rem;
+    grid-template-rows: 1fr 1.2fr auto;
+    column-gap: 4rem;
   }
 
-  .sheet-media {
-    height: 100%;
-    min-height: 26rem;
+  .part-media {
+    grid-area: picture;
   }
 
-  .sheet-text {
-    padding-top: 0;
+  .part-title {
+    grid-area: title;
+    align-self: end;
+  }
+
+  .part-text {
+    grid-area: text;
+    margin-top: 0;
+  }
+
+  .more {
+    grid-area: more;
+    margin-top: 1.75rem;
+    padding: 2.25rem 2.25rem 1.25rem;
   }
 }

@@ -65,15 +65,19 @@ export interface ProjectHomePreview {
   resultLine?: string;
 }
 
+export type AchievementGroup = "awards" | "academics" | "certificates";
+
 export interface Achievement {
   id: string;
+  group: AchievementGroup;
   title: string;
-  subtitle?: string;
-  description?: string;
-  tier: "premier" | "standard";
+  /** What it is, in one short line */
+  about: string;
+  /** Who gives it */
+  from: string;
+  date?: string;
   /** Square logo of the organization that gives it */
   logo: string;
-  proofImage?: string;
 }
 
 export interface SiteConfig {
@@ -91,5 +95,3 @@ export interface SiteConfig {
   githubUrl: string;
   navItems: NavItem[];
 }
-
-export type { CaseStudyContent, CaseStudyMeta } from "./case-study";

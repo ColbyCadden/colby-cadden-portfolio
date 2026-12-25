@@ -74,8 +74,8 @@ function ballSprite(core: string, mid: string, edge: string) {
   return sprite;
 }
 
-/** The claw's see-through ball carriage riding its rail. "bare" is only the moving picture. */
-export function CarriageView({ bare }: { bare?: boolean }) {
+/** The claw's see-through ball carriage riding its rail. */
+export function CarriageView() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const sprites = useRef<HTMLCanvasElement[]>([]);
   const position = useRef(0.5);
@@ -195,22 +195,6 @@ export function CarriageView({ bare }: { bare?: boolean }) {
     return () => observer.disconnect();
   }, [draw]);
 
-  const surface = (
-    <canvas
-      ref={canvas}
-      aria-hidden
-      className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
-    />
-  );
-
-  if (bare) {
-    return (
-      <div ref={figure} className="stage-dark absolute inset-0">
-        {surface}
-      </div>
-    );
-  }
-
   return (
     <Stage
       backdrop="dark"
@@ -226,7 +210,11 @@ export function CarriageView({ bare }: { bare?: boolean }) {
         </>
       }
     >
-      {surface}
+      <canvas
+        ref={canvas}
+        aria-hidden
+        className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
+      />
       <input
         ref={input}
         type="range"

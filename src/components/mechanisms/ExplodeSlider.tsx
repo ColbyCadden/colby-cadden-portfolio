@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { Stage } from "@/components/story/Stage";
-import type { Drive } from "@/components/story/drive";
 import { prefersStill } from "@/components/story/useInView";
 import { assetUrl } from "@/lib/asset";
 
@@ -33,7 +32,7 @@ function cameraAt(frame: number): number[] {
 }
 
 /** The claw in its working colours. Dragging takes it apart one group of parts at a time. */
-export function ExplodeSlider({ drive }: { drive?: Drive }) {
+export function ExplodeSlider() {
   const view = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -134,12 +133,10 @@ export function ExplodeSlider({ drive }: { drive?: Drive }) {
     };
   }, [draw]);
 
-  useEffect(() => drive?.follow((progress) => move(Math.min(1, progress * 1.25))), [drive, move]);
-
   // Comes apart once by itself, so people can see what the slider does
   useEffect(() => {
     const element = view.current;
-    if (!element || drive || prefersStill()) return;
+    if (!element || prefersStill()) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -157,7 +154,7 @@ export function ExplodeSlider({ drive }: { drive?: Drive }) {
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [drive, move]);
+  }, [move]);
 
   return (
     <Stage

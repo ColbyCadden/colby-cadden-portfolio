@@ -1,16 +1,33 @@
-import type { Picture } from "./case-study";
+export interface Picture {
+  src: string;
+  alt: string;
+  caption?: string;
+}
 
 export interface Shot extends Picture {
-  /** Short line under the picture and in the full screen view */
-  caption?: string;
   /** Part of a photo to keep in view when it is cropped, like "50% 30%" */
   position?: string;
   /** "whole" never crops it. Renders on white and charts do this on their own. */
   fit?: "whole";
 }
 
-/** What a step shows. Every step has exactly one thing to look at. */
+/** What opens under a "More" button */
+export interface More {
+  text?: string[];
+  points?: string[];
+  pictures?: Shot[];
+}
+
+export interface StoryVersion {
+  label: string;
+  /** What changed, in a few words */
+  line: string;
+  shot: Shot;
+}
+
+/** What a part shows. Every part has one thing to look at. */
 export type StepMedia =
+  /** One picture, or a few to swipe through */
   | { kind: "shots"; shots: Shot[]; tall?: boolean }
   | { kind: "video"; src: string; poster: string; alt: string }
   /** The claw coming apart */
@@ -23,29 +40,16 @@ export type StepMedia =
   | { kind: "coverage" }
   /** Short list drawn as a chain, for things with no picture */
   | { kind: "chain"; items: string[] }
-  /** Drag through the versions */
+  /** Drag through the versions. */
   | { kind: "versions"; versions: StoryVersion[] };
-
-export interface StoryVersion {
-  label: string;
-  date?: string;
-  /** What changed, in a few words */
-  line: string;
-  shot: Shot;
-}
 
 export interface StoryStep {
   id: string;
-  /** One to three words, for tabs and tiles */
-  label: string;
   title: string;
-  /** Two or three plain sentences. No jargon that is not explained. */
+  /** Two or three plain sentences */
   text: string;
   media: StepMedia;
-  /** Still picture that stands in for moving or empty media on a tile */
-  still?: Shot;
-  /** For people who want the numbers */
-  detail?: string[];
+  more?: More;
 }
 
 export interface Story {
@@ -53,10 +57,11 @@ export interface Story {
   title: string;
   /** Team or course */
   context: string;
-  /** What it is, in one sentence anyone understands */
-  pitch: string;
+  /** One or two sentences: what it is and what it's for */
+  intro: string;
   cover: Shot;
-  facts: { label: string; value: string }[];
+  /** The longer description, under the intro */
+  more?: More;
   steps: StoryStep[];
   /** Where it ended up, or what is next */
   outcome: { title: string; text: string };

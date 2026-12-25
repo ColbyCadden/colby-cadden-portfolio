@@ -6,9 +6,7 @@ export function HeroSection() {
     <section id="home" className="wrap pt-10 pb-14 lg:pt-20 lg:pb-20">
       <div className="flex items-center justify-between gap-6 lg:gap-16">
         <div className="min-w-0">
-          <h1 className="display text-[clamp(3.25rem,9.4vw,8.5rem)] leading-[0.92]">
-            {heroContent.name}
-          </h1>
+          <h1 className="display text-[clamp(3.25rem,9.4vw,8.5rem)] leading-[0.92]">{heroContent.name}</h1>
           <div className="mt-6 text-paper-muted lg:mt-9 lg:text-xl">
             <p>{heroContent.programs.join(" + ")}</p>
             <p>{heroContent.school}</p>

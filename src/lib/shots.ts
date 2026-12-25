@@ -1,5 +1,5 @@
 import type { Shot } from "@/types/story";
-import { hasWhiteBackground, imageSize } from "@/lib/gallery-layout";
+import { hasWhiteBackground, imageSize } from "@/lib/images";
 
 export type ShotLook = "render" | "chart" | "photo";
 

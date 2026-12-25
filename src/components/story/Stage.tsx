@@ -10,10 +10,7 @@ interface StageProps {
   viewRef?: Ref<HTMLDivElement>;
 }
 
-/**
- * Every picture, animation and demo sits in one of these: a view with a strip of
- * controls below it. It fills its parent, or takes the shape in --stage-shape.
- */
+/** Every picture, animation and demo sits in one of these: a view with a strip of controls below it */
 export function Stage({ backdrop = "none", children, bar, viewRef }: StageProps) {
   return (
     <div className="stage">

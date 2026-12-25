@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { achievements } from "@/data/achievements";
 import { aboutContent } from "@/data/content";
-import { AchievementList } from "@/components/ui/AchievementProof";
+import { AchievementBlock } from "@/components/achievements/AchievementBlock";
+import { AboutBlock } from "@/components/sections/AboutBlock";
 import { ResumeCard } from "@/components/ui/ResumeCard";
 
 export function AboutSection() {
@@ -39,9 +39,7 @@ export function AboutSection() {
           </ul>
         </AboutBlock>
 
-        <AboutBlock title="Achievements">
-          <AchievementList achievements={achievements} />
-        </AboutBlock>
+        <AchievementBlock />
 
         <div className="mt-14 border-t border-line pt-8 lg:mt-16 lg:pt-10">
           <h3 className="display h-part mb-6">Resume</h3>
@@ -60,23 +58,12 @@ export function AboutSection() {
                   <p className="mt-1">{entry.place}</p>
                   {entry.detail && <p className="mt-2 text-paper-muted">{entry.detail}</p>}
                 </div>
-                <p className="text-paper-muted max-sm:order-first max-sm:text-base sm:pt-1">
-                  {entry.dates}
-                </p>
+                <p className="text-paper-muted max-sm:order-first max-sm:text-base sm:pt-1">{entry.dates}</p>
               </li>
             ))}
           </ul>
         </AboutBlock>
       </div>
     </section>
-  );
-}
-
-function AboutBlock({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="mt-14 border-t border-line pt-8 lg:mt-16 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-x-12 lg:pt-10">
-      <h3 className="display h-part max-lg:mb-6">{title}</h3>
-      <div className="min-w-0">{children}</div>
-    </div>
   );
 }

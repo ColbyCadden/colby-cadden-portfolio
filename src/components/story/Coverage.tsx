@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Stage } from "@/components/story/Stage";
-import type { Drive } from "@/components/story/drive";
 import { useInView } from "@/components/story/useInView";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +12,7 @@ const plans = [
 ];
 
 /** One square for each safety-critical ticket, filled in if a crew gets to it */
-export function Coverage({ drive }: { drive?: Drive }) {
+export function Coverage() {
   const view = useRef<HTMLDivElement>(null);
   const inView = useInView(view, 0.6);
   const touched = useRef(false);
@@ -22,15 +21,13 @@ export function Coverage({ drive }: { drive?: Drive }) {
 
   // Show the old way first, then ours
   useEffect(() => {
-    if (!inView || drive || touched.current) return;
+    if (!inView || touched.current) return;
     const timer = setTimeout(() => {
       touched.current = true;
       setPlan(1);
     }, 1400);
     return () => clearTimeout(timer);
-  }, [inView, drive]);
-
-  useEffect(() => drive?.follow((progress) => setPlan(progress > 0.4 ? 1 : 0)), [drive]);
+  }, [inView]);
 
   return (
     <Stage

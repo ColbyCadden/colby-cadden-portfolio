@@ -3,7 +3,7 @@ import type { Project, ProjectHomePreview } from "@/types";
 export const projects: Project[] = [
   {
     slug: "ssrt-claw",
-    title: "SSRT Rover Claw",
+    title: "Space Rover End Effector",
     tagline: "Robotic arm claw for a student-built rover",
     description:
       "Lead-screw claw for the Schulich Space Rover Team's 2026-27 robotic arm, designed in SolidWorks across four versions.",
@@ -30,11 +30,11 @@ export const projects: Project[] = [
       image: "/images/projects/ssrt-claw/cutouts/v4-iso.webp",
       alt: "CAD render of the rover claw with two red fingers on a lead screw",
       backdrop: "bay",
-      blurb: "The claw our rover will use to pick things up.",
+      blurb: "Linear rail and mitre gearbox claw for our school's rover.",
     },
     home: {
       shortText:
-        "The claw for our rover's robotic arm. One jaw stays still, the other rides a lead screw on a rail I designed and 3D printed.",
+        "A linear rail system and mitre gearbox end effector for our school's Space Rover Team. We're preparing for the Canadian International Rover Challenge in 2027.",
       resultLine: "Schulich Space Rover Team",
       layout: "mechanical",
       secondaryImage: "/images/projects/ssrt-claw/v4-housing-open.jpg",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
       backdrop: "bay",
       objectFit: "cover",
       position: "78% 50%",
-      blurb: "A robot arm that grabs things by itself.",
+      blurb: "3D printed arm with a sensor-triggered gripper.",
     },
     home: {
       shortText:
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     card: {
       image: "/images/projects/waterborne-rescue-vessel/hero-pool-navigation.png",
       alt: "Twin-hull rescue vessel driving in a test pool",
-      blurb: "A remote-controlled boat that carries a load.",
+      blurb: "Remote-controlled boat with two hulls, tested in a pool.",
     },
     home: {
       shortText:
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     card: {
       image: "/images/projects/bear-spray-quick-release/prototype-dovetail-magnet.png",
       alt: "Bear spray canister beside its 3D printed dovetail mount",
-      blurb: "Puts bear spray in your hand in one motion.",
+      blurb: "Quick-release mount for a backpack strap.",
     },
     home: {
       shortText:
@@ -177,7 +177,7 @@ export const projects: Project[] = [
     title: "Hackathons",
     tagline: "Rapid prototyping under pressure",
     description:
-      "Two 24-hour hackathon builds: a first-place GNSS accuracy project at GeoHacks 2026 and PrepDeck, an AI meal-planning app built at the Cursor 2026 Hackathon.",
+      "Three hackathons from 2026: first place at GeoHacks, second place at the IEEE Industry Hackathon, and PrepDeck, a meal-planning app built at the Cursor hackathon.",
     tags: ["Hackathon", "Full-Stack", "GNSS"],
     thumbnail: "/images/projects/hackathons/presenter-closeup.png",
     heroImage: "/images/projects/hackathons/team.png",
@@ -243,7 +243,7 @@ export const projects: Project[] = [
     card: {
       image: "/images/projects/car-origin-classifier/pairplot.png",
       alt: "Pairplot of car fuel efficiency, horsepower, weight, and acceleration, coloured by origin",
-      blurb: "Guesses where a car is from. Right 71% of the time.",
+      blurb: "Predicts where a car is from using four of its specs.",
       objectFit: "contain",
     },
     home: {
