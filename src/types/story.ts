@@ -38,8 +38,6 @@ export type StepMedia =
   | { kind: "neighbours" }
   /** Urgent tickets covered, before and after */
   | { kind: "coverage" }
-  /** Short list drawn as a chain, for things with no picture */
-  | { kind: "chain"; items: string[] }
   /** Drag through the versions. */
   | { kind: "versions"; versions: StoryVersion[] };
 
@@ -50,6 +48,8 @@ export interface StoryStep {
   text: string | string[];
   media: StepMedia;
   more?: More;
+  /** Buttons beside "More", like the live app or its code */
+  links?: { label: string; href: string }[];
   /** Extra pictures always in view, in a row under the rest */
   below?: Shot[];
 }

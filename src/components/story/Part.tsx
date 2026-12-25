@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { useMore } from "@/components/story/MoreButton";
 
 interface PartProps {
@@ -11,12 +12,13 @@ interface PartProps {
   shape: CSSProperties;
   children: ReactNode;
   more?: ReactNode;
+  links?: { label: string; href: string }[];
   /** Always in view, under the rest */
   below?: ReactNode;
 }
 
 /** One part of a project: a title, one thing to look at, a few lines, and "More" */
-export function Part({ id, title, text, shape, children, more, below }: PartProps) {
+export function Part({ id, title, text, shape, children, more, links = [], below }: PartProps) {
   const { place, button, wrap } = useMore(id);
 
   return (
@@ -31,7 +33,21 @@ export function Part({ id, title, text, shape, children, more, below }: PartProp
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        {more && <div className="mt-4 lg:mt-6">{button}</div>}
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 empty:hidden lg:mt-6">
+          {more && button}
+          {links.map(({ label, href }) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link inline-flex min-h-11 items-center gap-1"
+            >
+              {label}
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
+          ))}
+        </div>
       </div>
       {more && wrap(more)}
       {below && <div className="part-below">{below}</div>}

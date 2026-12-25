@@ -22,7 +22,7 @@ function shapeOf(media: Media): React.CSSProperties {
 }
 
 function StoryPart({ step }: { step: StoryStep }) {
-  const { id, title, text, media, more, below } = step;
+  const { id, title, text, media, more, links, below } = step;
   return (
     <Part
       id={id}
@@ -30,6 +30,7 @@ function StoryPart({ step }: { step: StoryStep }) {
       text={text}
       shape={shapeOf(media)}
       more={more && <MoreContent more={more} />}
+      links={links}
       below={below && <PictureGrid shots={below} layout="row" />}
     >
       <StepMedia media={media} sizes={SIZES} />

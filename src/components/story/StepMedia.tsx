@@ -1,7 +1,6 @@
 import type { StepMedia as Media } from "@/types/story";
 import { CarriageView } from "@/components/mechanisms/CarriageView";
 import { ExplodeSlider } from "@/components/mechanisms/ExplodeSlider";
-import { Chain } from "@/components/story/Chain";
 import { Clip } from "@/components/story/Clip";
 import { Coverage } from "@/components/story/Coverage";
 import { Neighbours } from "@/components/story/Neighbours";
@@ -30,7 +29,5 @@ export function StepMedia({ media, sizes }: StepMediaProps) {
       return <Coverage />;
     case "video":
       return <Clip src={media.src} poster={media.poster} alt={media.alt} />;
-    case "chain":
-      return <Chain items={media.items} />;
   }
 }

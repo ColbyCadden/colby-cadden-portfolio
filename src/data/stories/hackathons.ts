@@ -139,16 +139,17 @@ export const hackathons: Story = {
     {
       id: "prepdeck",
       title: "PrepDeck: 24-hour meal planning app",
-      text: "PrepDeck keeps track of the food you already have and plans meals around it. We went from an idea to a working app in one day at the Cursor hackathon.",
+      text: "Swipe through meal cards to save the ones you like, track the food in your kitchen, and shop from a list sorted by store aisle. We went from an idea to a working app in one day at the Cursor hackathon. I worked on the barcode scanner, pantry and shopping list.",
       media: {
-        kind: "chain",
-        items: [
-          "Scan your groceries",
-          "Get recipes that use them",
-          "Build a meal plan",
-          "Buy only what's missing",
-        ],
+        kind: "video",
+        src: "/videos/hackathons/prepdeck-demo.mp4",
+        poster: `${img}/prepdeck-demo-poster.jpg`,
+        alt: "Swiping meals into a collection, then opening the shopping list",
       },
+      links: [
+        { label: "Try the app", href: "https://cursor-hackathon-eight-iota.vercel.app/" },
+        { label: "See the code", href: "https://github.com/ColbyCadden/Cursor_Hackathon" },
+      ],
       more: {
         points: [
           "Built with Next.js, React and TypeScript",
@@ -158,6 +159,30 @@ export const hackathons: Story = {
           "The app tracks ingredients, meal choices and user profiles",
           "Shopping lists are made by comparing the meal plan with what you already have",
           "Scanning uses the browser's own barcode reader, along with the html5-qrcode and ZXing libraries",
+          "50 meal cards, plus a form to make your own",
+          "It works on phones and computers, and saves everything in the browser",
+        ],
+        pictures: [
+          {
+            src: `${img}/prepdeck-start.png`,
+            alt: "The PrepDeck start page with its playing card logo",
+            caption: "The start page.",
+          },
+          {
+            src: `${img}/prepdeck-deck.png`,
+            alt: "A meal card in the deck with its difficulty and price",
+            caption: "Swipe right to save a meal, left to skip it.",
+          },
+          {
+            src: `${img}/prepdeck-pantry.png`,
+            alt: "The pantry page listing food and the portions left",
+            caption: "The pantry counts how many portions are left.",
+          },
+          {
+            src: `${img}/prepdeck-shop.png`,
+            alt: "The shopping list grouped by store aisle",
+            caption: "The shopping list, grouped by aisle.",
+          },
         ],
       },
     },

@@ -373,34 +373,6 @@ dd {
   }
 }
 
-/* Steps joined by a line */
-.chain {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  justify-content: space-evenly;
-  padding: 1rem 1.5rem;
-}
-
-.chain > li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.chain-icon {
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  flex: none;
-  place-items: center;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--gold);
-}
-
 /* Top of a project page: the picture fills the width and fades out behind the words */
 .hero {
   --side: 1.25rem;
