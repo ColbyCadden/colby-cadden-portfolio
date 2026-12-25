@@ -1,8 +1,8 @@
 import type { CaseStudyContent, DevelopmentVersion, ProcessBlock } from "@/types/case-study";
 import { Gallery } from "@/components/media/Gallery";
-import { BulletList, ProjectSection } from "@/components/projects/case-study/ProjectSection";
-import { VersionTimeline } from "@/components/projects/case-study/VersionTimeline";
-import type { PageSection } from "@/components/projects/case-study/CaseStudyPage";
+import { BulletList } from "@/components/projects/write-up/lists";
+import { VersionTimeline } from "@/components/projects/write-up/VersionTimeline";
+import type { WriteUpSection } from "@/components/projects/write-up/WriteUp";
 
 function DevelopmentPanel({ version }: { version: DevelopmentVersion }) {
   const columns = [
@@ -13,13 +13,13 @@ function DevelopmentPanel({ version }: { version: DevelopmentVersion }) {
 
   return (
     <>
-      <h3 className="display h-part mb-5 lg:mb-7">{version.title}</h3>
+      <h4 className="display h-part mb-5 lg:mb-7">{version.title}</h4>
       <Gallery images={version.images} desktopRatio={3.2} />
       <p className="mt-6 text-xl leading-normal lg:mt-8">{version.summary}</p>
       <div className="mt-6 grid gap-x-10 gap-y-7 md:grid-cols-3">
         {columns.map(({ title, items, issue }) => (
           <div key={title}>
-            <h3 className={issue ? "mb-2 font-bold text-red-on-dark" : "mb-2 font-bold"}>{title}</h3>
+            <h5 className={issue ? "mb-2 font-bold text-red-on-dark" : "mb-2 font-bold"}>{title}</h5>
             <BulletList items={items} />
           </div>
         ))}
@@ -34,12 +34,12 @@ function DevelopmentPanel({ version }: { version: DevelopmentVersion }) {
 
 function ProcessContent({ block, outcome }: { block: ProcessBlock; outcome?: string }) {
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       {block.bullets && <BulletList items={block.bullets} />}
       {block.images && <Gallery images={block.images} showCaptions desktopRatio={3.6} />}
       {block.imageGroups?.map((group) => (
         <div key={group.id}>
-          <h3 className="mb-4 text-xl font-bold">{group.title}</h3>
+          <h4 className="mb-4 text-xl font-bold">{group.title}</h4>
           <Gallery images={group.images} desktopRatio={group.id.startsWith("design") ? 4.7 : 3} />
           {group.bullets && <BulletList items={group.bullets} className="mt-5 gap-x-14 lg:columns-2" />}
         </div>
@@ -55,20 +55,17 @@ function ProcessContent({ block, outcome }: { block: ProcessBlock; outcome?: str
 }
 
 /** Sections for projects told through design, build, testing and a development timeline */
-export function vesselSections(content: CaseStudyContent): PageSection[] {
+export function vesselSections(content: CaseStudyContent): WriteUpSection[] {
   const { sections, overviewImages, processBlocks = [], developmentVersions = [], logbook } = content;
   const objective = sections.find((s) => s.id === "engineering-problem");
-  const list: PageSection[] = [];
+  const list: WriteUpSection[] = [];
 
   if (objective) {
     list.push({
       id: "objective",
       title: objective.label,
-      content: (
-        <ProjectSection id="objective" title={objective.label} intro={objective.body}>
-          <Gallery images={overviewImages ?? []} desktopRatio={4} />
-        </ProjectSection>
-      ),
+      intro: objective.body,
+      content: <Gallery images={overviewImages ?? []} desktopRatio={4} />,
     });
   }
 
@@ -76,13 +73,12 @@ export function vesselSections(content: CaseStudyContent): PageSection[] {
     list.push({
       id: block.id,
       title: block.title,
+      intro: block.intro,
       content: (
-        <ProjectSection id={block.id} title={block.title} intro={block.intro}>
-          <ProcessContent
-            block={block}
-            outcome={block.id === "testing-validation" ? logbook?.statusNote : undefined}
-          />
-        </ProjectSection>
+        <ProcessContent
+          block={block}
+          outcome={block.id === "testing-validation" ? logbook?.statusNote : undefined}
+        />
       ),
     });
   }
@@ -91,20 +87,15 @@ export function vesselSections(content: CaseStudyContent): PageSection[] {
     list.push({
       id: "timeline",
       title: "Development timeline",
+      intro: "Four major iterations from concept sketch to pool-validated prototype.",
       content: (
-        <ProjectSection
-          id="timeline"
-          title="Development timeline"
-          intro="Four major iterations from concept sketch to pool-validated prototype."
-        >
-          <VersionTimeline
-            label="Versions"
-            stops={developmentVersions.map(({ id, label, title }) => ({ id, version: label, title }))}
-            panels={developmentVersions.map((version) => (
-              <DevelopmentPanel key={version.id} version={version} />
-            ))}
-          />
-        </ProjectSection>
+        <VersionTimeline
+          label="Versions"
+          stops={developmentVersions.map(({ id, label, title }) => ({ id, version: label, title }))}
+          panels={developmentVersions.map((version) => (
+            <DevelopmentPanel key={version.id} version={version} />
+          ))}
+        />
       ),
     });
   }

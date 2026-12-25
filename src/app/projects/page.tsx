@@ -12,13 +12,7 @@ export const metadata: Metadata = {
 };
 
 /** Column spans on a 12-column grid. Each row adds up to 12. */
-const spans = [7, 5, 5, 7, 4, 4, 4];
-const spanClass: Record<number, string> = {
-  4: "md:col-span-4",
-  5: "md:col-span-5",
-  7: "md:col-span-7",
-  12: "md:col-span-12",
-};
+const spans = [7, 5, 5, 7, 7, 5];
 
 export default function ProjectsPage() {
   return (
@@ -26,21 +20,24 @@ export default function ProjectsPage() {
       <div className="wrap pt-8 pb-20 lg:pt-12 lg:pb-28">
         <h1 className="display text-[clamp(4.5rem,11vw,10rem)]">{projectsContent.title}</h1>
 
-        <div className="mt-8 grid gap-x-4 gap-y-12 md:grid-cols-12 md:gap-x-6 lg:mt-10 lg:gap-x-8 lg:gap-y-16">
+        <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-9 md:grid-cols-12 md:gap-x-6 md:gap-y-12 lg:mt-10 lg:gap-x-8 lg:gap-y-16">
           {allProjects.map((project, index) => {
-            const span = spans[index] ?? 4;
+            const span = spans[index] ?? 6;
+            // Phones show the first two large and the rest in pairs
+            const large = index < 2;
             return (
-              <div key={project.slug} className={cn("min-w-0", spanClass[span])}>
+              <div
+                key={project.slug}
+                className={cn("min-w-0 md:[grid-column:var(--span)]", large && "max-md:col-span-2")}
+                style={{ "--span": `span ${span}` } as React.CSSProperties}
+              >
                 <ProjectCard
                   project={project}
                   heading="h2"
-                  preload={index < 2}
-                  sizes={`(max-width: 767px) 94vw, ${Math.ceil((span / 12) * 94)}vw`}
-                  pictureClass={
-                    span === 4
-                      ? "aspect-square"
-                      : "aspect-[4/3] md:aspect-auto md:h-[clamp(20rem,36vw,31rem)]"
-                  }
+                  preload={large}
+                  compact={!large}
+                  sizes={`(max-width: 767px) ${large ? 94 : 46}vw, ${Math.ceil((span / 12) * 94)}vw`}
+                  pictureClass={cn("md:aspect-auto md:h-[clamp(20rem,36vw,31rem)]", large ? "aspect-[4/3]" : "aspect-square")}
                 />
               </div>
             );

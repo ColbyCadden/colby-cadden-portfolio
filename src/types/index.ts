@@ -7,8 +7,7 @@ export type ProjectPreviewLayout =
   | "mechanical"
   | "vessel"
   | "hackathon"
-  | "data"
-  | "portfolio";
+  | "data";
 
 export interface ProjectHomeFields {
   shortText: string;
@@ -52,18 +51,9 @@ export interface Project {
   overview: string;
   highlights: string[];
   techStack: string[];
-  /** Plain sentence describing the tools used */
-  stackSummary?: string;
   images: string[];
   card: ProjectCardContent;
   home: ProjectHomeFields;
-  /** No hero or gallery images, for meta projects like this site */
-  textOnly?: boolean;
-  /** Short project narrative, portfolio rebuild page */
-  writeup?: string;
-  /** One-line context above architecture specs */
-  architectureIntro?: string;
-  specs?: { label: string; value: string }[];
 }
 
 /** What the home page shows for a highlighted project */

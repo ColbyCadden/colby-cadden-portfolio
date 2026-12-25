@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { PlayButton } from "@/components/mechanisms/PlayButton";
 import { useGlide } from "@/components/mechanisms/useGlide";
+import { Stage } from "@/components/story/Stage";
 import { ballsAt, CARRIAGE } from "@/lib/ball-loop";
 
 type Point = [number, number];
@@ -20,14 +21,41 @@ const project = (l: number, x: number, z: number): Point => [
 const depth = (l: number, x: number, z: number) => -l * sinA * cosE + x * cosA * cosE + z * sinE;
 
 /* Cross-sections measured off the CAD, right half from the top down: [out, up] */
-const RAIL_SIDE: Point[] = [[13.9, 0.3], [13.9, -10], [11.9, -12], [11.9, -19], [13.9, -21.5], [13.9, -25]];
+const RAIL_SIDE: Point[] = [
+  [13.9, 0.3],
+  [13.9, -10],
+  [11.9, -12],
+  [11.9, -19],
+  [13.9, -21.5],
+  [13.9, -25],
+];
 const SHELL: Point[] = [
-  [-22, 10.3], [22, 10.3], [26, 6.3], [26, -16.6], [22, -20.6], [16, -20.6], [12.4, -17.5], [12.4, -10.5],
-  [14.4, -9], [14.4, 0.8], [-14.4, 0.8], [-14.4, -9], [-12.4, -10.5], [-12.4, -17.5], [-16, -20.6],
-  [-22, -20.6], [-26, -16.6], [-26, 6.3],
+  [-22, 10.3],
+  [22, 10.3],
+  [26, 6.3],
+  [26, -16.6],
+  [22, -20.6],
+  [16, -20.6],
+  [12.4, -17.5],
+  [12.4, -10.5],
+  [14.4, -9],
+  [14.4, 0.8],
+  [-14.4, 0.8],
+  [-14.4, -9],
+  [-12.4, -10.5],
+  [-12.4, -17.5],
+  [-16, -20.6],
+  [-22, -20.6],
+  [-26, -16.6],
+  [-26, 6.3],
 ];
 /** Which way each loop's return row sits from its loaded row: [side, up or down] */
-const LOOPS: Point[] = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+const LOOPS: Point[] = [
+  [-1, -1],
+  [-1, 1],
+  [1, -1],
+  [1, 1],
+];
 const RAIL_SHADES = ["#2b2e31", "#1f2123", "#17191a", "#202224", "#292c2f"];
 const TRAVEL = 44;
 
@@ -46,8 +74,8 @@ function ballSprite(core: string, mid: string, edge: string) {
   return sprite;
 }
 
-/** The claw's see-through ball carriage riding its rail */
-export function CarriageView() {
+/** The claw's see-through ball carriage riding its rail. "bare" is only the moving picture. */
+export function CarriageView({ bare }: { bare?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const sprites = useRef<HTMLCanvasElement[]>([]);
   const position = useRef(0.5);
@@ -167,29 +195,49 @@ export function CarriageView() {
     return () => observer.disconnect();
   }, [draw]);
 
-  return (
-    <figure className="mb-10 min-w-0">
-      <div ref={figure} className="relative aspect-[5/4] w-full sm:aspect-[3/2] lg:aspect-[2/1]">
-        <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]" />
-        <input
-          ref={input}
-          type="range"
-          min={0}
-          max={100}
-          step={0.5}
-          defaultValue={50}
-          onChange={(event) => drag(Number(event.target.value) / 100)}
-          aria-label="Slide the ball carriage along its rail"
-          className="scrubber absolute inset-0 h-full w-full"
-        />
+  const surface = (
+    <canvas
+      ref={canvas}
+      aria-hidden
+      className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
+    />
+  );
+
+  if (bare) {
+    return (
+      <div ref={figure} className="stage-dark absolute inset-0">
+        {surface}
       </div>
-      <figcaption className="flex items-center gap-3 text-base leading-snug text-paper-muted">
-        <PlayButton playing={playing} onToggle={() => setPlaying(!playing)} label="the carriage" />
-        <span>
-          The carriage riding its rail. Orange balls carry the load, silver ones roll back around.
-          Drag to slide it.
-        </span>
-      </figcaption>
-    </figure>
+    );
+  }
+
+  return (
+    <Stage
+      backdrop="dark"
+      viewRef={figure}
+      bar={
+        <>
+          <span className="-mr-2 -ml-3">
+            <PlayButton playing={playing} onToggle={() => setPlaying(!playing)} label="the carriage" />
+          </span>
+          <p className="text-base leading-snug text-paper-muted">
+            Orange balls carry the load, silver ones roll back around. Drag to slide it.
+          </p>
+        </>
+      }
+    >
+      {surface}
+      <input
+        ref={input}
+        type="range"
+        min={0}
+        max={100}
+        step={0.5}
+        defaultValue={50}
+        onChange={(event) => drag(Number(event.target.value) / 100)}
+        aria-label="Slide the ball carriage along its rail"
+        className="scrubber absolute inset-0 h-full w-full focus-visible:-outline-offset-3"
+      />
+    </Stage>
   );
 }

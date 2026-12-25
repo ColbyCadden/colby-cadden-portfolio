@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 interface ProjectCardProps {
   project: Project;
   sizes: string;
-  /** Smaller text for narrow cards, with the blurb hidden on phones */
+  /** Smaller text on phones, for two cards side by side */
   compact?: boolean;
   /** Shape of the picture, square by default */
   pictureClass?: string;
@@ -30,14 +30,14 @@ export function ProjectCard({
     <Link href={`/projects/${project.slug}`} className="group block min-w-0">
       <div
         className={cn(
-          "relative overflow-hidden",
+          "relative overflow-hidden rounded-lg",
           card.backdrop === "bay" ? "bay" : "bg-raised",
           card.objectFit === "contain" && "bg-ground outline-1 -outline-offset-1 outline-line",
           pictureClass,
         )}
       >
         {card.secondImage && (
-          <div className="absolute inset-0 bottom-1/2">
+          <div className="absolute inset-0 max-md:right-[calc(50%+2px)] md:bottom-[calc(50%+2px)]">
             <Image
               src={card.secondImage}
               alt={card.secondAlt ?? ""}
@@ -49,7 +49,7 @@ export function ProjectCard({
             />
           </div>
         )}
-        <div className={cn("absolute inset-0", card.secondImage && "top-1/2")}>
+        <div className={cn("absolute inset-0", card.secondImage && "max-md:left-[calc(50%+2px)] md:top-[calc(50%+2px)]")}>
           <Image
             src={card.image}
             alt={card.alt}
@@ -67,7 +67,7 @@ export function ProjectCard({
           />
         </div>
       </div>
-      <Heading className={cn("display mt-4", compact ? "text-xl sm:text-3xl" : "h-item sm:text-4xl")}>
+      <Heading className={cn("display", compact ? "mt-3 text-[1.4rem] leading-[1.05] sm:mt-4 sm:text-4xl" : "h-item mt-4 sm:text-4xl")}>
         <span className="decoration-2 underline-offset-[0.15em] group-hover:underline">
           {project.title}
         </span>
@@ -75,7 +75,7 @@ export function ProjectCard({
       <p
         className={cn(
           "mt-1.5 leading-snug text-paper-muted",
-          compact && "hidden sm:block",
+          compact && "max-sm:text-[0.9375rem]",
         )}
       >
         {card.blurb}

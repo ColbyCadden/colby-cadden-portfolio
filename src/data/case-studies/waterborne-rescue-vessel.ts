@@ -8,11 +8,6 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
     title: "Waterborne Rescue Vessel",
     subtitle: "",
     projectType: "ENGG 200 design project",
-    hero: {
-      src: `${base}/hero-pool-navigation.png`,
-      alt: "Twin-hull rescue vessel navigating a test pool with simulated obstacles",
-      position: "60% 60%",
-    },
     toolsSummary:
       "The hull, roof, and propulsion were modelled in Fusion 360 and 3D printed for each iteration. The electronics run on a Raspberry Pi Pico programmed in Python, with Bluetooth remote control, servo actuation, and hand-soldered wiring for the motors and drivers.",
   },
@@ -381,7 +376,6 @@ export const waterborneRescueVesselCaseStudy: CaseStudyContent = {
 
   versions: [],
   v3Direction: { label: "", focus: [] },
-  visuals: [],
 
   logbook: {
     label: "Outcome",

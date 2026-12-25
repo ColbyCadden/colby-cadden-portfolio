@@ -13,7 +13,6 @@ interface GalleryProps {
   showCaptions?: boolean;
   /** Combined width-to-height ratio of a row. Higher means more pictures per row. */
   desktopRatio?: number;
-  mobileRatio?: number;
   /** Tallest a row may get, in pixels */
   maxHeight?: number;
   /** Always use the full width, for galleries in a narrow column */
@@ -26,7 +25,6 @@ export function Gallery({
   images,
   showCaptions,
   desktopRatio,
-  mobileRatio,
   maxHeight,
   fill,
   className,
@@ -35,7 +33,7 @@ export function Gallery({
 
   const cells = layoutGallery(
     images.map((image) => image.src),
-    { desktopRatio, mobileRatio, maxHeight, fill },
+    { desktopRatio, maxHeight, fill },
   );
 
   return (

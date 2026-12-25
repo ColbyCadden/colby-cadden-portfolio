@@ -21,7 +21,7 @@ export function GalleryViewer({ items, showCaptions, className }: GalleryViewerP
       <ul className={cn("gallery", className)}>
         {items.map((item, index) => (
           <Fragment key={item.src}>
-            <li style={{ "--m": item.cell.mobile, "--d": item.cell.desktop } as CSSProperties}>
+            <li style={{ "--shape": item.width / item.height, "--d": item.cell.desktop } as CSSProperties}>
               <figure>
                 <button
                   type="button"
@@ -38,7 +38,7 @@ export function GalleryViewer({ items, showCaptions, className }: GalleryViewerP
                     width={item.width}
                     height={item.height}
                     className={cn("h-auto w-full", item.white && "on-bay")}
-                    sizes={`(max-width: 767px) ${Math.ceil(item.cell.mobileShare * 94)}vw, (max-width: 1312px) ${Math.ceil(item.cell.desktopShare * 94)}vw, ${Math.ceil(item.cell.desktopShare * 1232)}px`}
+                    sizes={`(max-width: 767px) 80vw, (max-width: 1312px) ${Math.ceil(item.cell.desktopShare * 94)}vw, ${Math.ceil(item.cell.desktopShare * 1232)}px`}
                   />
                   <span className="absolute right-2 bottom-2 grid h-8 w-8 place-items-center bg-ground/85 text-paper opacity-80 transition-opacity group-hover:opacity-100">
                     <Maximize2 className="h-4 w-4" aria-hidden />

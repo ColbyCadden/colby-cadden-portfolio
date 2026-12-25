@@ -30,7 +30,7 @@ export const projects: Project[] = [
       image: "/images/projects/ssrt-claw/cutouts/v4-iso.webp",
       alt: "CAD render of the rover claw with two red fingers on a lead screw",
       backdrop: "bay",
-      blurb: "Lead-screw claw for our rover's robotic arm.",
+      blurb: "The claw our rover will use to pick things up.",
     },
     home: {
       shortText:
@@ -78,7 +78,7 @@ export const projects: Project[] = [
       backdrop: "bay",
       objectFit: "cover",
       position: "78% 50%",
-      blurb: "3D printed arm with a sensor-triggered gripper.",
+      blurb: "A robot arm that grabs things by itself.",
     },
     home: {
       shortText:
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     card: {
       image: "/images/projects/waterborne-rescue-vessel/hero-pool-navigation.png",
       alt: "Twin-hull rescue vessel driving in a test pool",
-      blurb: "Remote-controlled twin-hull boat, tested in a pool.",
+      blurb: "A remote-controlled boat that carries a load.",
     },
     home: {
       shortText:
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     card: {
       image: "/images/projects/bear-spray-quick-release/prototype-dovetail-magnet.png",
       alt: "Bear spray canister beside its 3D printed dovetail mount",
-      blurb: "Quick-release mount for a backpack strap.",
+      blurb: "Puts bear spray in your hand in one motion.",
     },
     home: {
       shortText:
@@ -243,7 +243,7 @@ export const projects: Project[] = [
     card: {
       image: "/images/projects/car-origin-classifier/pairplot.png",
       alt: "Pairplot of car fuel efficiency, horsepower, weight, and acceleration, coloured by origin",
-      blurb: "Predicts a car's origin from four specs, with 71.4% test accuracy.",
+      blurb: "Guesses where a car is from. Right 71% of the time.",
       objectFit: "contain",
     },
     home: {
@@ -251,85 +251,6 @@ export const projects: Project[] = [
         "Machine learning model that predicts whether a car is American, European, or Japanese from four specifications, with 71.4% accuracy on unseen cars.",
       resultLine: "ENDG 319 Team Research Project",
       layout: "data",
-    },
-  },
-  {
-    slug: "portfolio-rebuild",
-    title: "Portfolio Website",
-    tagline: "A custom portfolio built to present engineering, software, and leadership work",
-    description:
-      "A ground-up rebuild of this portfolio site with a premium dark aesthetic, modular project pages, and content-driven architecture.",
-    tags: ["Next.js", "Design", "Frontend"],
-    thumbnail: "/images/projects/portfolio-rebuild/thumbnail.svg",
-    heroImage: "/images/projects/portfolio-rebuild/thumbnail.svg",
-    featured: false,
-    year: "2026",
-    role: "Designer & Developer",
-    textOnly: true,
-    writeup:
-      "Using Cursor IDE, I built this site with Next.js, TypeScript, Tailwind CSS, and Framer Motion, a modern stack chosen for fast performance, clean structure, and subtle motion. The goal was a portfolio that could grow with my work. I use this website to display engineering projects, skills progressions, and career story.",
-    overview: "",
-    highlights: [],
-    architectureIntro:
-      "Built as a fast, static engineering portfolio with reusable project templates.",
-    specs: [
-      {
-        label: "Framework",
-        value: "Next.js App Router with statically generated project pages",
-      },
-      {
-        label: "Language",
-        value:
-          "TypeScript with typed project schemas, shared component props, and strict mode",
-      },
-      {
-        label: "Styling",
-        value: "Tailwind CSS v4 with custom color, typography, and surface tokens",
-      },
-      {
-        label: "Motion",
-        value: "Framer Motion with prefers-reduced-motion support",
-      },
-      {
-        label: "Content Model",
-        value:
-          "Project content stored as typed data and rendered through reusable templates",
-      },
-      {
-        label: "Routing",
-        value: "One-page homepage plus dynamic /projects/[slug] case-study routes",
-      },
-      {
-        label: "Deployment",
-        value: "Vercel with GitHub-connected preview deployments",
-      },
-      {
-        label: "Accessibility",
-        value:
-          "Keyboard-friendly navigation, semantic sections, reduced-motion support",
-      },
-    ],
-    techStack: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Vercel",
-    ],
-    stackSummary:
-      "The site is written in TypeScript with Next.js, styled with Tailwind CSS, animated with Framer Motion, and deployed on Vercel.",
-    images: [],
-    card: {
-      image: "/images/projects/portfolio-rebuild/home-2026-12.png",
-      alt: "Home page of this website",
-      position: "0% 0%",
-      blurb: "This site, built with Next.js and TypeScript.",
-    },
-    home: {
-      shortText:
-        "A custom portfolio system built to present engineering, software, finance, and leadership work through interactive storytelling.",
-      resultLine: "Personal Software Project",
-      layout: "portfolio",
     },
   },
 ];
@@ -357,7 +278,6 @@ const moreSlugs = [
   "car-origin-classifier",
   "waterborne-rescue-vessel",
   "bear-spray-quick-release",
-  "portfolio-rebuild",
 ];
 
 function pickProjects(slugs: string[]): Project[] {

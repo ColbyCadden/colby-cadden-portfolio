@@ -11,11 +11,6 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
     toolsSummary:
       "We worked in Python and Jupyter, using pandas to clean the data, Matplotlib and seaborn to plot it, and scikit-learn to scale the data, train the model, and evaluate it.",
     projectType: "ENDG 319 · CURE team project",
-    hero: {
-      src: `${base}/weight-vs-mpg.png`,
-      alt: "Scatter plot of weight against fuel efficiency for 392 cars, coloured by origin",
-      backdrop: "dark",
-    },
   },
 
   sections: [],
@@ -80,6 +75,4 @@ export const carOriginClassifierCaseStudy: CaseStudyContent = {
   versions: [],
 
   v3Direction: { label: "", focus: [] },
-
-  visuals: [],
 };

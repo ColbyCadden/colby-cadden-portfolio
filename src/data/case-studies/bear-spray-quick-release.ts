@@ -14,11 +14,6 @@ export const bearSprayQuickReleaseCaseStudy: CaseStudyContent = {
     toolsSummary:
       "We modelled the holder in SolidWorks and printed the prototype in PLA, designing each part to print without supports. The mount attaches to a shoulder strap with Velcro and releases through a dovetail joint.",
     projectType: "ENME 101 · Team mini-project",
-    hero: {
-      src: `${base}/prototype-worn-hero.png`,
-      alt: "Colby wearing the bear spray holder on a backpack shoulder strap",
-      position: "50% 6%",
-    },
   },
 
   sections: [
@@ -149,6 +144,4 @@ export const bearSprayQuickReleaseCaseStudy: CaseStudyContent = {
       "Emergency responders who need quick, reliable tool access on the move",
     ],
   },
-
-  visuals: [],
 };

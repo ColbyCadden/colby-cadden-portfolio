@@ -37,11 +37,9 @@ function splitIntoRows(ratios: number[], target: number): number[][] {
 const PAGE_WIDTH = 1230;
 
 export interface GalleryCell {
-  /** CSS width on phones and on larger screens */
-  mobile: string;
+  /** CSS width on larger screens. Phones show a row to swipe instead. */
   desktop: string;
   /** Rough share of the screen, for picking a file size */
-  mobileShare: number;
   desktopShare: number;
   /** The row does not fill the width, so the next picture must not slide up */
   breakAfter: boolean;
@@ -49,7 +47,7 @@ export interface GalleryCell {
 
 export function layoutGallery(
   sources: string[],
-  { desktopRatio = 3, mobileRatio = 1.5, maxHeight = 640, fill = false } = {},
+  { desktopRatio = 3, maxHeight = 640, fill = false } = {},
 ): GalleryCell[] {
   const images = sources.map(imageSize);
   const ratios = images.map(({ width, height }) => width / height);
@@ -57,14 +55,6 @@ export function layoutGallery(
 
   const width = (count: number, share: number) =>
     `calc((100% - ${count - 1} * var(--gap)) * ${share.toFixed(5)} - 0.1px)`;
-
-  for (const row of splitIntoRows(ratios, mobileRatio)) {
-    const sum = row.reduce((total, i) => total + ratios[i], 0);
-    for (const i of row) {
-      cells[i].mobileShare = ratios[i] / sum;
-      cells[i].mobile = width(row.length, ratios[i] / sum);
-    }
-  }
 
   for (const row of splitIntoRows(ratios, desktopRatio)) {
     const sum = row.reduce((total, i) => total + ratios[i], 0);

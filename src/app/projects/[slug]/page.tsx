@@ -1,12 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { ProjectPage } from "@/components/projects/ProjectPage";
 import { getProjectBySlug, projects } from "@/data/projects";
-import { getCaseStudy } from "@/data/case-studies/registry";
-import { CaseStudyPage } from "@/components/projects/case-study/CaseStudyPage";
-import { PortfolioProjectPage } from "@/components/projects/PortfolioProjectPage";
-import { HackathonsProjectPage } from "@/components/projects/HackathonsProjectPage";
+import { getStory } from "@/data/stories";
 
-interface ProjectPageProps {
+interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
@@ -16,9 +14,7 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: ProjectPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
@@ -30,13 +26,10 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectPage({ params }: ProjectPageProps) {
+export default async function Page({ params }: PageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
-  if (!project) notFound();
+  const story = getStory(slug);
+  if (!story) notFound();
 
-  const caseStudy = getCaseStudy(slug);
-  if (caseStudy) return <CaseStudyPage content={caseStudy} />;
-  if (project.home.layout === "hackathon") return <HackathonsProjectPage project={project} />;
-  return <PortfolioProjectPage project={project} />;
+  return <ProjectPage story={story} />;
 }

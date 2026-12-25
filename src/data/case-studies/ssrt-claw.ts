@@ -11,11 +11,6 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     toolsSummary:
       "This design focuses on lightweight, printed parts, and TPU claws to allow for a wide range of applications. As I continue with this project, I plan on working with the entire Mech Arm assembly, and running FEA to ensure the design specs meet competition requirements.",
     projectType: "Schulich Space Rover Team · Claw team",
-    hero: {
-      src: `${base}/cutouts/v4-iso.webp`,
-      alt: "V4 rover claw CAD render with black body and red fingers",
-      backdrop: "bay",
-    },
   },
 
   sections: [
@@ -125,14 +120,9 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
     },
   ],
 
-  explodedView: "Drag the slider to take V4 apart, down to the bolts.",
-
-  buildBeforeStory: "sketches",
-
   storySections: [
     {
       id: "ball-carriage",
-      interactive: "ball-carriage",
       title: "The ball carriage",
       intro: "Steel balls rolling in printed plastic. This is the part that held up in testing.",
       showCaptions: true,
@@ -185,6 +175,4 @@ export const ssrtClawCaseStudy: CaseStudyContent = {
   ],
 
   v3Direction: { label: "", focus: [] },
-
-  visuals: [],
 };

@@ -12,11 +12,6 @@ export const roboticArmCaseStudy: CaseStudyContent = {
     toolsSummary:
       "Every part is modelled in Fusion 360 and 3D printed in PLA. The control code is written in C++ with PlatformIO in VS Code and runs on an ESP32 and an Arduino Nano, with a time-of-flight distance sensor triggering the gripper and servos driving each joint.",
     projectType: "Passion project / mechatronics prototype",
-    hero: {
-      src: "/images/projects/robotic-arm/gripper-v4-arm-iso.png",
-      alt: "CAD render of the V4 robotic arm standing on its linear rail",
-      backdrop: "bay",
-    },
   },
 
   sections: [
@@ -207,15 +202,4 @@ export const roboticArmCaseStudy: CaseStudyContent = {
     label: "Next development focus",
     focus: [],
   },
-
-  visuals: [
-    {
-      id: "gripper-video",
-      type: "video",
-      src: "/videos/robotic-arm/gripper-test.mp4",
-      alt: "Gripper movement test on V1 prototype",
-      poster: "/images/projects/robotic-arm/gripper-test-poster.jpg",
-    },
-  ],
-
 };

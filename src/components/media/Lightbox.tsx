@@ -61,8 +61,14 @@ export function Lightbox({ items, index, onChange, onClose }: LightboxProps) {
   return (
     <dialog
       ref={dialog}
-      onClose={onClose}
+      onClose={(event) => {
+        event.stopPropagation();
+        onClose();
+      }}
+      onCancel={(event) => event.stopPropagation()}
       onKeyDown={(event) => {
+        // Arrow keys belong to the pictures, not to whatever is behind them
+        event.stopPropagation();
         if (event.key === "ArrowRight") step(1);
         if (event.key === "ArrowLeft") step(-1);
       }}

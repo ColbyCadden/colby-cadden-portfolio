@@ -1,50 +1,101 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { Stage } from "@/components/story/Stage";
+import type { Drive } from "@/components/story/drive";
+import { prefersStill } from "@/components/story/useInView";
 import { assetUrl } from "@/lib/asset";
 
 const FRAMES = 55;
-const WIDTH = 1330;
-const HEIGHT = 908;
 const frameUrl = (index: number) =>
   assetUrl(`/images/projects/ssrt-claw/explode/${String(index).padStart(2, "0")}.webp`);
 
+/** Area the parts take up in some of the frames: [frame, left, top, right, bottom] */
+const REACH = [
+  [0, 287, 305, 1021, 737],
+  [7, 23, 305, 1021, 885],
+  [15, 23, 170, 1021, 885],
+  [25, 23, 150, 1267, 885],
+  [32, 23, 22, 1307, 885],
+  [54, 23, 22, 1307, 885],
+];
+
+/** Keeps the claw as large as it can be while the parts spread out */
+function cameraAt(frame: number): number[] {
+  const next = Math.max(
+    1,
+    REACH.findIndex(([at]) => at >= frame),
+  );
+  const [from, to] = [REACH[next - 1], REACH[next]];
+  const t = (frame - from[0]) / (to[0] - from[0]);
+  const eased = t * t * (3 - 2 * t);
+  return from.slice(1).map((value, k) => value + (to[k + 1] - value) * eased);
+}
+
 /** The claw in its working colours. Dragging takes it apart one group of parts at a time. */
-export function ExplodeSlider() {
-  const figure = useRef<HTMLElement>(null);
+export function ExplodeSlider({ drive }: { drive?: Drive }) {
+  const view = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const images = useRef<(HTMLImageElement | undefined)[]>([]);
   const target = useRef(0);
   const shown = useRef(0);
   const request = useRef(0);
+  const demo = useRef(0);
 
   const draw = useCallback(() => {
-    const c = canvas.current?.getContext("2d");
-    if (!c) return;
+    const element = canvas.current;
+    const c = element?.getContext("2d");
+    if (!element || !c || element.width === 0) return;
+    const position = shown.current * (FRAMES - 1);
     // The closest frame that has arrived
-    const wanted = Math.round(shown.current * (FRAMES - 1));
-    for (let gap = 0; gap < FRAMES; gap++) {
-      const image = [wanted - gap, wanted + gap].map((i) => images.current[i]).find(Boolean);
-      if (!image) continue;
-      c.drawImage(image, 0, 0, WIDTH, HEIGHT);
-      return;
+    const wanted = Math.round(position);
+    let image: HTMLImageElement | undefined;
+    for (let gap = 0; gap < FRAMES && !image; gap++) {
+      image = images.current[wanted - gap] ?? images.current[wanted + gap];
     }
+    if (!image) return;
+
+    const [left, top, right, bottom] = cameraAt(position);
+    const { width, height } = element;
+    const scale = Math.min(width / ((right - left) * 1.1), height / ((bottom - top) * 1.1));
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, width, height);
+    c.imageSmoothingQuality = "high";
+    c.setTransform(
+      scale,
+      0,
+      0,
+      scale,
+      width / 2 - ((left + right) / 2) * scale,
+      height / 2 - ((top + bottom) / 2) * scale,
+    );
+    c.drawImage(image, 0, 0);
   }, []);
 
-  const glide = useCallback(() => {
-    cancelAnimationFrame(request.current);
-    const step = () => {
-      const left = target.current - shown.current;
-      shown.current = Math.abs(left) < 0.004 ? target.current : shown.current + left * 0.22;
-      draw();
-      if (shown.current !== target.current) request.current = requestAnimationFrame(step);
-    };
-    step();
-  }, [draw]);
+  const move = useCallback(
+    (value: number) => {
+      target.current = value;
+      track.current?.style.setProperty("--share", String(value));
+      if (input.current) input.current.value = String(value);
+      if (prefersStill()) shown.current = value;
+      cancelAnimationFrame(request.current);
+      const step = () => {
+        const left = target.current - shown.current;
+        shown.current = Math.abs(left) < 0.004 ? target.current : shown.current + left * 0.22;
+        draw();
+        if (shown.current !== target.current) request.current = requestAnimationFrame(step);
+      };
+      step();
+    },
+    [draw],
+  );
 
   useEffect(() => {
-    const element = figure.current;
-    if (!element) return;
+    const element = view.current;
+    const surface = canvas.current;
+    if (!element || !surface) return;
     let live = true;
     const load = (index: number) => {
       const image = new Image();
@@ -55,10 +106,10 @@ export function ExplodeSlider() {
       };
       image.src = frameUrl(index);
     };
-    const observer = new IntersectionObserver(
+    const near = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        observer.disconnect();
+        near.disconnect();
         // Coarse frames first, so the slider works straight away
         const order = [...Array(FRAMES).keys()];
         order.filter((i) => i % 6 === 0).forEach(load);
@@ -66,50 +117,83 @@ export function ExplodeSlider() {
       },
       { rootMargin: "900px" },
     );
-    observer.observe(element);
+    near.observe(element);
+    const resize = new ResizeObserver(() => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      surface.width = Math.round(surface.clientWidth * ratio);
+      surface.height = Math.round(surface.clientHeight * ratio);
+      draw();
+    });
+    resize.observe(surface);
     return () => {
       live = false;
-      observer.disconnect();
+      near.disconnect();
+      resize.disconnect();
       cancelAnimationFrame(request.current);
+      cancelAnimationFrame(demo.current);
     };
   }, [draw]);
 
-  const move = (value: number) => {
-    target.current = value;
-    figure.current?.style.setProperty("--share", String(value));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) shown.current = value;
-    glide();
-  };
+  useEffect(() => drive?.follow((progress) => move(Math.min(1, progress * 1.25))), [drive, move]);
+
+  // Comes apart once by itself, so people can see what the slider does
+  useEffect(() => {
+    const element = view.current;
+    if (!element || drive || prefersStill()) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        let start = 0;
+        const tick = (now: number) => {
+          start ||= now;
+          const t = Math.min(1, (now - start - 500) / 2800);
+          if (t > 0) move(t * t * (3 - 2 * t));
+          if (t < 1) demo.current = requestAnimationFrame(tick);
+        };
+        demo.current = requestAnimationFrame(tick);
+      },
+      { threshold: 0.7 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [drive, move]);
 
   return (
-    <figure ref={figure} className="bay explode">
-      <div className="mx-auto max-w-[62rem] px-4 pt-6 lg:pt-10">
-        <canvas
-          ref={canvas}
-          width={WIDTH}
-          height={HEIGHT}
-          role="img"
-          aria-label="CAD model of the V4 claw in blue and grey, coming apart into its fingers, housing, motor, lead screw, moving jaw, carriage, rail and bolts"
-          className="on-bay h-auto w-full"
-        />
-      </div>
-      <div className="mx-auto flex max-w-3xl items-center gap-4 px-5 pt-2 pb-6 font-semibold sm:gap-6 lg:pb-9">
-        <span>Assembled</span>
-        <div className="explode-track">
-          <span className="explode-handle" />
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.001}
-            defaultValue={0}
-            onChange={(event) => move(Number(event.target.value))}
-            aria-label="Take the claw apart"
-            className="timeline-input"
-          />
+    <Stage
+      backdrop="bay"
+      viewRef={view}
+      bar={
+        <div className="flex w-full items-center gap-4 text-base font-semibold sm:gap-6">
+          <span>Assembled</span>
+          <div ref={track} className="explode-track">
+            <span className="explode-handle" />
+            <input
+              ref={input}
+              type="range"
+              min={0}
+              max={1}
+              step={0.001}
+              defaultValue={0}
+              onPointerDown={() => cancelAnimationFrame(demo.current)}
+              onChange={(event) => {
+                cancelAnimationFrame(demo.current);
+                move(Number(event.target.value));
+              }}
+              aria-label="Take the claw apart"
+              className="timeline-input"
+            />
+          </div>
+          <span>Exploded</span>
         </div>
-        <span>Exploded</span>
-      </div>
-    </figure>
+      }
+    >
+      <canvas
+        ref={canvas}
+        role="img"
+        aria-label="CAD model of the V4 claw in blue and grey, coming apart into its fingers, housing, motor, lead screw, moving jaw, carriage, rail and bolts"
+        className="on-bay absolute inset-0 h-full w-full"
+      />
+    </Stage>
   );
 }
