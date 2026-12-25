@@ -66,10 +66,10 @@ const hackathonPhotos = [
   },
 ];
 
-const hackathonResults = [
+const hackathonResults: { name: string; result?: string }[] = [
   { name: "GeoHacks 2026", result: "1st Place" },
   { name: "IEEE Industry Hackathon 2026", result: "2nd Place" },
-  { name: "Cursor 2026 Hackathon", result: "24-hour build" },
+  { name: "Cursor 2026 Hackathon" },
 ];
 
 function HackathonProject() {
