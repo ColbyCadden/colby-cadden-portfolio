@@ -57,6 +57,31 @@ export const hackathons: Story = {
       title: "CityLink: 2nd of 200+ people",
       text: "When people report problems to Calgary's 311 line, the oldest request goes first. We built a scheduler that puts dangerous ones at the front and replans if a crew drops out. I built the scoring, the crew planning and the dashboard.",
       media: { kind: "coverage" },
+      links: [
+        { label: "Demo video", href: "https://www.loom.com/share/2ce1e6e3a2ad4423a2ba3e72450df7fa" },
+        { label: "Code", href: "https://github.com/ColbyCadden/IEEE-Industry-Hackathon---Dispatch-agent" },
+        { label: "Submission", href: "https://github.com/nagusubra/industry-hackathon-lab/issues/29" },
+      ],
+      below: [
+        {
+          src: `${img}/citylink-plan.png`,
+          alt: "The CityLink dashboard with a map of Calgary and eight crews in different colours",
+          caption: "The morning plan. Each colour is a crew, and large dots are safety jobs.",
+          fit: "fill",
+        },
+        {
+          src: `${img}/citylink-crew.png`,
+          alt: "One crew selected, with its jobs on the map and in a list",
+          caption: "One crew's jobs for the day, most urgent first.",
+          fit: "fill",
+        },
+        {
+          src: `${img}/citylink-replan.png`,
+          alt: "The plan after crew 4 calls in sick, with a written summary of what changed",
+          caption: "The new plan after a crew calls in sick.",
+          fit: "fill",
+        },
+      ],
       more: {
         points: [
           "Cleaned 200 raw tickets from Calgary's open data down to 99 real field jobs",
@@ -68,6 +93,10 @@ export const hackathons: Story = {
           "Result: 30 of 30 safety-critical jobs reached, against 16 when the oldest goes first",
           "An AI model (Claude API) turns plain-language crew updates into data. The scheduling itself is ordinary, repeatable code",
           "The live dashboard was built in Streamlit and shows why each job was picked",
+          "48 jobs planned instead of 40, with the same 32 workers",
+          "Average driving went from 4.2 km to 2.8 km per job, measured in a straight line",
+          "When we took crew 4 out, 6 jobs moved to nearby crews and 6 were deferred. None of those 6 were safety jobs",
+          "Supervisors can type an update or say it on a voice call, using ElevenLabs",
         ],
         pictures: [
           {

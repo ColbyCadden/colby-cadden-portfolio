@@ -5,6 +5,7 @@ export type ShotLook = "render" | "chart" | "photo";
 
 /** Renders sit whole on the light backdrop, charts sit whole on dark, photos fill the frame */
 export function shotLook(shot: Shot): ShotLook {
+  if (shot.fit === "fill") return "photo";
   if (hasWhiteBackground(shot.src)) return "render";
   return shot.fit === "whole" ? "chart" : "photo";
 }
