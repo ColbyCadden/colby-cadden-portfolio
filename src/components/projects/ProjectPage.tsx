@@ -3,6 +3,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Intro } from "@/components/story/Intro";
 import { MoreContent } from "@/components/story/MoreContent";
 import { Part } from "@/components/story/Part";
+import { PictureGrid } from "@/components/story/PictureGrid";
 import { StepMedia } from "@/components/story/StepMedia";
 import { imageSize } from "@/lib/images";
 
@@ -21,7 +22,7 @@ function shapeOf(media: Media): React.CSSProperties {
 }
 
 function StoryPart({ step }: { step: StoryStep }) {
-  const { id, title, text, media, more } = step;
+  const { id, title, text, media, more, below } = step;
   return (
     <Part
       id={id}
@@ -29,6 +30,7 @@ function StoryPart({ step }: { step: StoryStep }) {
       text={text}
       shape={shapeOf(media)}
       more={more && <MoreContent more={more} />}
+      below={below && <PictureGrid shots={below} layout="row" />}
     >
       <StepMedia media={media} sizes={SIZES} />
     </Part>

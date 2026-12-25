@@ -29,8 +29,6 @@ export interface StoryVersion {
 export type StepMedia =
   /** One picture, or a few to swipe through */
   | { kind: "shots"; shots: Shot[]; tall?: boolean }
-  /** One large picture with smaller ones under it, all in view */
-  | { kind: "pictures"; shots: Shot[] }
   | { kind: "video"; src: string; poster: string; alt: string }
   /** The claw coming apart */
   | { kind: "explode" }
@@ -48,10 +46,12 @@ export type StepMedia =
 export interface StoryStep {
   id: string;
   title: string;
-  /** Two or three plain sentences */
-  text: string;
+  /** Two or three plain sentences, or a list of short paragraphs */
+  text: string | string[];
   media: StepMedia;
   more?: More;
+  /** Extra pictures always in view, in a row under the rest */
+  below?: Shot[];
 }
 
 export interface Story {

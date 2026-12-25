@@ -98,63 +98,6 @@ export const ssrtClaw: Story = {
       },
     },
     {
-      id: "job",
-      title: "What the claw has to do",
-      text: "We won't know what the rover has to pick up until we get there. So I aimed for something simple: it opens about 90 mm, is designed for 2.5 kg, and has soft fingers that bend around whatever they grab.",
-      media: {
-        kind: "pictures",
-        shots: [
-          {
-            src: `${img}/cutouts/v4-hero.webp`,
-            alt: "The claw from above with both fingers pointing down",
-            caption: "Version 4, the current design.",
-          },
-          {
-            src: `${img}/cutouts/v4-underside.webp`,
-            alt: "The claw from behind, showing the rail and lead screw",
-            caption: "From behind, with the rail it slides on.",
-          },
-          {
-            src: `${img}/v4-section-full.jpg`,
-            alt: "The claw cut in half and seen from above, with the ribs inside both fingers showing",
-            caption: "Cut in half, to show the ribs that let the fingers bend.",
-          },
-        ],
-      },
-      more: {
-        points: [
-          "Competition: Canadian International Rover Challenge (CIRC) 2027",
-          "Budget: the whole claw has to come in under about $400",
-          "Fingers printed in TPU, each on a dovetail so they can be swapped",
-          "Ribs inside each finger let it bend around whatever it grabs, instead of only touching at one point",
-          "The finger went from 140 mm long in version 1 to 112 mm in version 2",
-          "The 2.5 kg load is a design target. Only the finger has been simulated so far, and no real weight has been hung on it yet",
-        ],
-        pictures: [
-          {
-            src: `${img}/sketch-01-drive-ideas.jpg`,
-            alt: "First notes on how the motor turns the screw and how the jaw moves",
-            caption: "First notes on how the motor turns the screw and how the jaw moves.",
-          },
-          {
-            src: `${img}/sketch-03-mounts-and-housing.jpg`,
-            alt: "Finger mounts and motor housing, drawn right on top of the CAD",
-            caption: "Finger mounts and motor housing, drawn right on top of the CAD.",
-          },
-          {
-            src: `${img}/v1-side.jpg`,
-            alt: "The ribbed finger in version 1",
-            caption: "The ribbed finger in version 1.",
-          },
-          {
-            src: `${img}/v4-technical-iso.jpg`,
-            alt: "Version 4. Grey-blue parts are printed, silver ones are bought",
-            caption: "Version 4. Grey-blue parts are printed, silver ones are bought.",
-          },
-        ],
-      },
-    },
-    {
       id: "print",
       title: "Print and testing",
       text: "I printed version 3 and pushed on it from every angle I could, and the balls kept rolling. The weak spot was the piece that joins the finger to the rail, so I redesigned it. Then I ran the finger in simulation. No real weight has been hung on it yet.",
@@ -227,7 +170,10 @@ export const ssrtClaw: Story = {
     {
       id: "versions",
       title: "Design versions",
-      text: "Each one fixes what was wrong with the one before.",
+      text: [
+        "Each one fixes what was wrong with the one before.",
+        "We won't know what the rover has to pick up until we get there. So I aimed for something simple: it opens about 90 mm, is designed for 2.5 kg, and has soft fingers that bend around whatever they grab.",
+      ],
       media: {
         kind: "versions",
         versions: [
@@ -253,12 +199,35 @@ export const ssrtClaw: Story = {
           },
         ],
       },
+      below: [
+        {
+          src: `${img}/cutouts/v4-underside.webp`,
+          alt: "The claw from behind, showing the rail and lead screw",
+          caption: "From behind, with the rail it slides on.",
+        },
+        {
+          src: `${img}/cutouts/v4-hero.webp`,
+          alt: "The claw from above with both fingers pointing down",
+          caption: "Version 4, the current design.",
+        },
+        {
+          src: `${img}/v4-section-full.jpg`,
+          alt: "The claw cut in half and seen from above, with the ribs inside both fingers showing",
+          caption: "Cut in half, to show the ribs that let the fingers bend.",
+        },
+      ],
       more: {
         points: [
           "V1: McMaster-Carr rail, one 140 mm finger and a lead screw with no motor. I printed a small copy to check how the parts fit",
           "V2: my own 180 mm printed rail, with 4 mm chrome steel balls in four loops. Still nothing turning the screw",
           "V3: stepper motor and 1:1 mitre gears added. The ball loop worked, but the finger joint was weak and the gears were exposed",
           "V4: nearly every part redrawn, with two swappable fingers, a closed housing and a bearing at each end of the screw",
+          "Competition: Canadian International Rover Challenge (CIRC) 2027",
+          "Budget: the whole claw has to come in under about $400",
+          "Fingers printed in TPU, each on a dovetail so they can be swapped",
+          "Ribs inside each finger let it bend around whatever it grabs, instead of only touching at one point",
+          "The finger went from 140 mm long in version 1 to 112 mm in version 2",
+          "The 2.5 kg load is a design target. Only the finger has been simulated so far, and no real weight has been hung on it yet",
         ],
         pictures: [
           { src: `${img}/v1-exploded.jpg`, alt: "V1 taken apart", caption: "V1 taken apart." },
@@ -272,6 +241,26 @@ export const ssrtClaw: Story = {
             src: `${img}/v4-moving-jaw.jpg`,
             alt: "Close-up of the redesigned moving jaw in V4",
             caption: "The stronger joint in V4.",
+          },
+          {
+            src: `${img}/sketch-01-drive-ideas.jpg`,
+            alt: "First notes on how the motor turns the screw and how the jaw moves",
+            caption: "First notes on how the motor turns the screw and how the jaw moves.",
+          },
+          {
+            src: `${img}/sketch-03-mounts-and-housing.jpg`,
+            alt: "Finger mounts and motor housing, drawn right on top of the CAD",
+            caption: "Finger mounts and motor housing, drawn right on top of the CAD.",
+          },
+          {
+            src: `${img}/v1-side.jpg`,
+            alt: "The ribbed finger in version 1",
+            caption: "The ribbed finger in version 1.",
+          },
+          {
+            src: `${img}/v4-technical-iso.jpg`,
+            alt: "Version 4. Grey-blue parts are printed, silver ones are bought",
+            caption: "Version 4. Grey-blue parts are printed, silver ones are bought.",
           },
         ],
       },
